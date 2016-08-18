@@ -1,0 +1,1 @@
+rm -f *.bbl *.out *.bcf *.run.xml *.blg *.spl *.log *.backup *.aux *.logged *~

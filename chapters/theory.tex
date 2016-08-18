@@ -1,0 +1,756 @@
+\chapter{\D{3} edge Theory}
+\label{cha:theory}
+
+\begin{displayquote}\itshape
+The content of this chapter was published in \cite{weyens2014theory} under the name \textit{Three-dimensional linear peeling-ballooning theory in magnetic fusion devices} and reproduced here, with the permission of AIP Publishing. The typography has been adapted to the style of this document
+\end{displayquote}
+
+\startchap{The} creation of ideal linear high-n theory for \D{3} edge toroidal magnetic configurations is the first major task of this work. The derivation is described in this chapter. Use is made of the extended energy principle, where the perturbation is described through Fourier modes in the angular variables. The flutedness of the modes then leads to the condition $nq-m \sim \mathcal{O}\left(1\right)$, while both $n\gg 1$ and $m \gg $, which is used to order the terms of the potential and kinetic energy.
+
+An important consequence of the flutedness of the perturbation is that only modes that correspond to the same field line can be assumed to couple, so that the result for different field lines can be calculated independently. This reduces the complexity of the mathematical problem so that ultimately it is of the same order as for the axisymmetric case.
+
+To find the normal mode eigenvalues and eigenvectors, use is then made of the Rayleigh-Quotient, which is defined as the ratio between the potential energy and the kinetic energy, and the stationary values of which correspond to the Eigenvalues. In a first step the perturbation is decomposed in the normal direction (to the flux surfaces), the parallel direction (to the magnetic field) and the geodesic direction, perpendicular to both, and the parallel and geodesic components of the different Fourier modes are minimized as a function of the normal components. Euler minimization is then employed to calculate the minimized energy, with the end result being a coupled set of second-order ordinary differential equations in the normal components of the Fourier modes of the perturbation that contain an Eigenvalue. This has to be solved numerically.
+
+\clearpage
+
+\section*{Abstract}
+\begin{displayquote}
+ Ideal Magnetohydrodynamics (MHD) theory is extended to fully 3D magnetic configurations to investigate the linear stability of intermediate to high-$n$ peeling-ballooning modes, with $n$ the toroidal mode number. These are are thought to be important for the behavior of Edge Localized Modes (ELMs) and for the limit of the size of the pedestal that governs the high confinement H-mode. The end point of the derivation is a set of coupled second order ordinary differential equations with appropriate boundary conditions that minimize the perturbed energy and that can be solved to find the growth rate of the perturbations. This theory allows of the evaluation of 3D effects on edge plasma stability in tokamaks such as those associated with the toroidal ripple due to the finite number of toroidal field coils, the application of external 3D fields for ELM control, local modification of the magnetic field in the vicinity  of ferromagnetic components such as the test blanket modules (TBMs) in ITER, etc.
+\end{displayquote}
+
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+% INTRODUCTION
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+\section{Introduction}\label{sec:introtheory}
+The magnetohydrodynamic (MHD) model is inherently limited in scope and applicability by the strong assumptions behind it. Yet, despite its relative simplicity, it has been shown to be surprisingly applicable, mainly due to the strong anisotropy between the parallel and perpendicular dynamics. Furthermore, MHD theory can generally be used as a baseline for the behavior of plasma dynamics \cite{goedbloed2004principles}. Important here are the MHD instabilities that may ultimately limit the peformance of fusion devices.
+
+There is a variety of MHD instabilities that can occur in plasma and they can be categorized in various ways: One of them is the distinction between internal instabilities, that do not disturb the plasma boundary, and external ones, that do. Alternatively, they can be global, spanning an extended range within the plasma, or localized. Lastly, another way of classification instabilities is by considering the main mechanism that drives them. These turn out to be the parallel current and the pressure gradient, hence the denotation ``current driven''\index{current-driven mode} or ``pressure driven''\index{pressure-driven mode} \cite{freidberg1987mhd,Wesson1987Stability}. 
+
+Two important modes of instabilities that have been identified in current devices are the \textit{peeling mode}, which is a global, current driven mode that can be thought of as a limiting case of the external interchange mode \cite{wilson1999access}, and the \textit{ballooning mode}, which is a localized pressure driven mode. Note, however, that here and henceforth the words local and global indicate a localization around particular field lines versus delocalization in the entire flux surface, respectively, and are not directly connected to the radial extent. Coupled, the peeling-ballooning modes are thought to be important for the limiting behavior of some modern devices, as they are able to cause periodically erupting \textit{edge localized modes} (ELMs). These limit the size of the pressure gradient in the \textit{pedestal}, which is one of the main characteristics of the high confinement \textit{H-mode} \cite{snyder2002peelingballooning}. Therefore, it is of importance to correctly understand the physics behind the peeling-ballooning mode and to be able to simulate it accurately.
+
+There exist fairly complete analytical theories for both the localized, pressure driven ballooning mode \cite{Connor1979ballooning,connor1998ballooningext} and the global, current driven peeling mode \cite{lortz1975peeling}. Since the main interest for ELMs lies in describing the instabilities of the outer layers of the plasma, these theories take into account the approximate effect of the perturbation of the plasma edge. However, bringing these two theories together required some effort, since the theory of peeling modes is formulated for global modes, whereas the theory of ballooning modes employs an asymptotic, so-called ``high-$n$'' (where $n$ refers to the toroidal mode number) ordering that is valid only for localized modes, and breaks down for more extended modes. It is clear, then, that a purely analytical theory is difficult to conceive and one has to resort to simulations.
+
+One strategy has been to drop the high-$n$ ordering which, though useful for analytical understanding of the ballooning modes, cannot easily describe the peeling modes, and to simulate the plasma with the full MHD model without approximation in the toroidal mode number. Codes such as MISHKA \cite{mikhailovskii1997optimization} and KINX \cite{Degtyarev1997kinx} are very successful at describing the phenomena of peeling-ballooning modes and accurate results have been obtained \cite{huysmans2005elms}. However, since these codes are not very fast, they are not always suitable for parameter studies, so a main step in this domain has been the development of the linear numerical code ELITE, that indeed employs a high-n ordering at the plasma edge, but also keeps higher order terms to correctly describe the intermediate $n$ peeling-ballooning modes \cite{wilson2002elite}.
+
+ELITE has been successful at describing peeling-ballooning phenomena and has allowed the subsequent study of the linear properties of ELMs \cite{snyder2002peelingballooning,snyder2004elms,webster2012magnetohydrodynamic}. However, the main limitation of ELITE and the theory behind it, is the fact that it is valid only for \textit{axisymmetric} configurations. This allows for many simplifications, yet it can present an important limitation to the generality of the predicted results. For example, stellerators are inherently 3D and thus need 3D theory to be accurately described. But also tokamaks, that can be approximated quite well by the assumption of axisymmetry, experience some degree of three dimensionality. The ripple due to the discrete toroidal coils, for example, breaks axisymmetry. Also, in recent years, the effects of resonant 3D fields on the edge of tokamak plasmas have received increased attention because of their capability to control the energy losses and power fluxes to plasma facing components caused by ELMs, which can lead to unacceptable erosion rates of these components in tokamak fusion reactors such as ITER \cite{evans2006edge}.
+
+In this worlk a full 3D theory is developed in the same spirit as the axisymmetric theory behind ELITE, yet without employing the limiting axisymmetric assumption. It differs from pure analytical 3D ballooning mode theory and 3D peeling mode theory in two ways. Firstly, no assumptions are made on the form of the plasma perturbation, such as the \textit{ballooning description} used to derive the general 3D ballooning mode equation \cite{correa1982resistive}. Secondly, the treatment of the plasma edge is not done in an approximate fashion, as in \cite{connor1998ballooningext} for 2D ballooning modes, \cite{correa1999resistive} for 3D ballooning modes or \cite{lortz1975peeling} for peeling modes: The inclusion of the effects due to the perturbation of the plasma surface is done as in ELITE, through the actual calculation of the perturbed energy of the plasma boundary and the surrounding vacuum, employing the extended energy principle \cite{bernstein1958energy}.
+
+The structure of this paper is as follows: In the next section, the major analytical derivation of the 3D peeling-ballooning theory is developed. This is done in steps, described in various subsections. The results, which consist of a coupled set of second-order linear differential equations whose solution provides the growth rate of the system, are then discussed in section \ref{sec:disc} and interesting features are pointed out, as well as the parallels with the 2D work performed earlier. After that, in section \ref{sec:conc}, conclusions are stated and finally, appendices give more details about longer derivations.
+
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+% DERIVATION
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+\section{Derivation}\label{sec:deriv}
+
+\subsection{Preliminaries}\label{subsec:prelim}
+The starting point is the extended energy principle, which describes the system as if consisting of a body of plasma, separated from a conducting wall by a vacuum layer \cite{bernstein1958energy}. The energy of the whole system, comprised of kinetic energy and potential energy of the plasma, a possible edge current at the plasma surface and the magnetic energy of the surrounding vacuum, is perturbed linearly and the eigenvalues corresponding to this perturbation can be found from the stationary values of the \textit{Rayleigh quotient}:
+\begin{equation}\label{eq:rayleigh}
+ \Lambda\left[\bm{\xi},\vec{Q}_\text{v}\right] \equiv \frac{\delta W\left[\bm{\xi},\vec{Q}_\text{v}\right]}{K \left[\bm{\xi}\right]} \equiv \frac{\delta W_\text{p} \left[\bm{\xi}\right] + \delta W_\text{s} \left[\xi_n\right] + \delta W_\text{v} \left[\vec{Q}_\text{v}\right]}{\frac{1}{2}\int_{\text{p}} \rho \left|\bm{\xi}\right|^2 \d{\vec{r}}} \ .
+\end{equation}
+
+The different terms are given by \cite{goedbloed2004principles}:
+ \begin{equation}\label{eq:deltaW_V_standard}
+  \left\{ 
+  \begin{aligned}
+   \delta W_F \left(\bm{\xi}\right) &= \frac{1}{2} \int_\text{p} \d{\vec{r}} \left[ \frac{\left| \vec{Q} \right|^2}{\mu_0} - {\bm\xi}^* \cdot \vec{j}\times\vec{Q}   + \gamma p \left| \nabla \cdot {\bm \xi} \right|^2 + \right. \\
+    &\left. \phantom{\frac{\left| \vec{Q} \right|^2}{\mu_0}} + \left({\bm\xi} \cdot\nabla p\right) \nabla \cdot {\bm\xi}^* \right] \\ 
+   \delta W_\text{s} \left(\xi_n\right) &= \frac{1}{2} \int_\text{s} \d{S} \left[ \left|\vec{n}\cdot\bm{\xi} \right|^2 \vec{n} \cdot  \left\llbracket \nabla \left( \mu_0 p + \frac{B^2}{2} \right)  \right\rrbracket \right]_\text{s} \\
+   \delta W_\text{v} \left(\vec{Q}_\text{v}\right)&= \frac{1}{2} \int_\text{v} \d{\vec{r}} \left[ \frac{ \left| \vec{Q}_\text{v} \right|^2 }{\mu_0} \right] \ ,
+  \end{aligned}
+  \right.
+ \end{equation} 
+where $\left\llbracket \cdot \right\rrbracket$ denotes a jump and $\bm{\xi}$ and $\vec{Q}_\text{v}$ are the plasma displacement and the vacuum magnetic field perturbation, which have to satisfy only the \textit{essential boundary conditions}\index{essential boundary conditions}:
+\begin{equation}\label{eq:essentialBC}
+ \left\{
+  \begin{aligned}
+   & \bm{\xi} \ \text{regular} & \text{(on $V$)} \\
+   & \vec{n}\cdot \nabla \times \left( \bm{\xi} \times \B_\text{v} \right) = \vec{n}\cdot \vec{Q}_\text{v} & \text{(on S)} \\
+   & \vec{n} \cdot \vec{Q}_\text{v} = 0 & \text{(on exterior wall $W_\text{v}$)} \ .
+  \end{aligned}
+ \right. 
+\end{equation}
+$\delta \B = \vec{Q} = \nabla \times \left( \bm{\xi} \times \B \right)$ is the perturbation of the plasma magnetic field and all the other symbols have their usual meaning. 
+
+For the plasma potential energy, an equivalent form \cite{Greene1968Interchange} is used:
+\begin{equation}\label{eq:dWintgreene}\begin{split}\index{plasma potential energy}
+ \delta W_F &= \frac{1}{2} \int \d{\vec{r}}  \left[ \frac{1}{\mu_0} \left| \overline{\vec{Q}} \right|^2 + \gamma p \left| \nabla \cdot {\bm \xi} \right|^2  \right.  \\
+    &\quad \left. - 2 \left( {\bm \xi} \cdot \nabla p \right) \left( {\bm \kappa} \cdot {\bm \xi}^* \right) - \sigma \left( {\bm \xi}^* \times \vec{B} \right) \cdot \overline{\vec{Q}} \right] \ ,
+\end{split}\end{equation}
+where $\bm{\kappa} = \hat{b} \cdot \nabla \hat{b} = \frac{1}{B^2}\nabla_\bot \left( \mu_0 p + \frac{B^2}{2} \right)$ is the curvature, $\sigma \equiv \frac{J_\parallel}{B}$\index{parallel current} is proportional to the parallel current and $\overline{\vec{Q}}$ is defined as follows:
+\begin{equation}\label{eq:relationQ}
+ \overline{\vec{Q}} = \vec{Q} - \vec{B} \frac{\mu_0 {\bm \xi}\cdot \nabla p}{B^2} = \vec{Q}_\bot - \vec{B} \left[ \nabla \cdot {\bm\xi}_\bot + 2 {\bm\xi}_\bot \cdot {\bm\kappa} \right] \ .
+\end{equation}
+
+In equation \ref{eq:dWintgreene} the first term can be identified as the stabilizing term due to the perturbation of the magnetic field and the second one due to the perturbation of the plasma. The other two terms show the main driving terms for instabilities, due to the pressure gradient and the parallel current, as discussed in section \ref{sec:introtheory}.
+
+\subsection{Plasma perturbation and other quantities}
+In what follows, the same flux coordinates $(\psi,\theta,\zeta)$\index{flux coordinates} as in \cite{dewar1983ballooning} are used:
+\begin{equation}\label{eq:B_flux}
+ \B = \nabla \zeta \times \nabla \psi + q(\psi) \nabla \psi \times \nabla \theta \ ,
+\end{equation}
+which, by defining the field line label $\alpha = \zeta - q(\psi) \theta$, can be brought into Clebsch form in the new $(\alpha,\psi,\theta)$ coordinate system:
+\begin{equation}\label{eq:B_dewar}\index{magnetic field}
+ \B = \nabla \alpha \times \nabla \psi \ ,
+\end{equation}
+where the Jacobian $\J(\alpha,\psi,\theta)$ is identical to the Jacobian in the flux coordinates $\J(\psi,\theta,\zeta)$. In this coordinate system, the parallel derivative reduces to $\B\cdot \nabla = \frac{1}{\J} \dd{}{\theta}$. Note that $\theta$ has lost its immediate poloidal significance and now rather means ``along the magnetic field line''.
+
+In the spirit of \cite[eq. A.6]{Greene1968Interchange}, the \textit{plasma perturbation} $\bm{\xi}$ is decomposed in a normal, a geodesic and a parallel component:
+\begin{equation}\label{eq:perturb}\index{plasma perturbation}
+ \bm{\xi} = X \frac{\nabla \psi}{\left|\nabla \psi\right|^2} + U \frac{\nabla \psi \times \B}{B^2} + W \B \ .
+\end{equation}
+
+Employing this, the three components of $\overline{\vec{Q}}$, defined in \ref{eq:relationQ}, are given by:
+\begin{equation}\label{eq:Qcomponents}
+ \left\{\begin{aligned}
+  \nabla \psi \cdot\overline{\vec{Q}} &= \frac{1}{\J} \dd{X}{\theta} \\
+  \frac{\nabla \psi \times \B}{\p^2} \cdot\overline{\vec{Q}} &= \frac{1}{\J} \dd{U}{\theta} - S X \\
+  \B \cdot \overline{\vec{Q}} &= - B^2 \left[ \nabla \cdot \bm{\xi}_\bot + 2 \bm{\xi}\cdot \bm{\kappa} \right] \ .
+ \end{aligned}\right.
+\end{equation}
+with the total (or local) shear $S$ \cite{Greene1968Interchange} in the $(\alpha,\psi,\theta)$ coordinate system:
+\begin{equation}\begin{split}\label{eq:shear}\index{shear}
+ S &= -  \frac{\nabla \psi \times \B}{\p^2} \cdot \nabla \times \left(  \frac{\nabla \psi \times \B}{\p^2} \right) \\
+  &= - \frac{1}{\J}\dd{\Theta^\alpha}{\theta} \ ,
+\end{split}\end{equation}
+where $B_i=\B \cdot \ee{i}{}$ and $\Theta^i = \frac{\nabla \psi}{\left| \nabla \psi \right|^2}  \cdot \nabla u^i$, with $u^i$ one of the coordinates $(\psi,\theta,\zeta)$.
+
+The curvature lacks a parallel component and, aiming for later compactness of results, the normal and geodesic components are defined as follows:
+\begin{equation}\label{eq:curvature}\index{curvature}
+ \left\{\begin{aligned}
+  \kappa_n &= \frac{\nabla \psi}{\p^2} \cdot \bm{\kappa} = \frac{\nabla \psi}{\p^2 B^2} \cdot \nabla \left( \mu_0 p + \frac{B^2}{2} \right) \\
+  \kappa_g &= \frac{\nabla \psi \times \B}{B^2} \cdot \bm{\kappa} = - \frac{1}{2 p'} \frac{1}{\J} \dd{\sigma}{\theta} \ ,
+ \end{aligned}\right.
+\end{equation}
+with $\sigma = \frac{\B}{B^2} \cdot \frac{\nabla \times \B}{\mu_0}$ proportional to the parallel current. Use is made of the fact that the current is divergence-free, implying:
+\begin{equation}\begin{split}
+ \nabla \cdot \left( \vec{B}\sigma \right) - \frac{2}{B^4} \nabla \left( \frac{B^2}{2} \right) \cdot \vec{B}\times\nabla p = 0 \ .
+\end{split}\end{equation}
+
+\subsection{Fourier representation of the perturbation}
+As mentioned in section \ref{sec:introtheory}, the modes considered in this work are intermediate to high-$n$ in nature. More specifically, this means that these modes are assumed to have a spectral content that is much higher than the spectral content of the equilibrium quantities. This condition is used further on to make key simplifications. 
+
+In this work, a Fourier representation is used, of which the advantages are, on the one hand, that the periodicity constraints that the modes have to comply with are inherently satisfied, and, on the other hand, that the separation of spectra of the equilibrium and the perturbation can be performed mathematically. Furthermore, a Fourier representation does not fail near the plasma edge, as is the case for the higher orders of theory using the ballooning representation, frequently used in theoretical studies \cite{hazeltine2003plasma,Connor1979ballooning}.
+
+To avoid large stabilization of the plasma potential energy due to excitation of Alfv\`en and fast magnetosonic waves (the term containing $\overline{\vec{Q}}$ in equation \ref{eq:dWintgreene}), the allowable perturbations have to approximately follow the magnetic field and thus have a \textit{fluted shape}\index{fluted perturbation}, similarly to the case of normal ballooning modes. Mathematically, this translates in the condition that the parallel derivate be of order 1 and thus:
+\begin{equation}
+ \dd{}{\theta} \sim \mathcal{O}\left(1\right) \ .
+\end{equation}
+This reduces the order of the normal and geodesic components of $\overline{\vec{Q}}$ to $\mathcal{O}\left(1\right)$ and the only remaining term of order $\mathcal{O}\left(\epsilon^{-1}\right)$ is $\nabla \cdot {\bm \xi}_\bot$, with $\epsilon$ a small parameter that will be defined later. Clearly, not both the derivates in $\alpha$ and $\psi$ can be chosen of order $\mathcal{O}\left(1\right)$, as this would prevent the perturbations from being localized at all. However, their combination in the divergence can indeed be of order $\mathcal{O}\left(1\right)$.
+
+Subsequently, the stabilizing term due to sound waves that compress the plasma (the term containing $\nabla \cdot {\bm \xi}$ in equation \ref{eq:dWintgreene}) is assumed to be minimized to zero by correctly adjusting the parallel component of the perturbation to cancel out the contribution $\nabla \cdot \bm{\xi}_\bot$ due to the perpendicular components (all of order $\mathcal{O}\left(1\right)$), though strictly speaking there exist theoretical cases where this is not possible, such as the Z-pinch \cite{freidberg1982review}. Thus, the plasma is assumed to be incompressible, supressing the stabilizing sound waves.
+
+To derive the corresponding criteria relating the two components $X$ and $U$ of $\bm{\xi}_\bot$, in the $(\psi,\theta,\zeta)$ coordinate system, the Fourier representation in the variables $\epsilon^{-1} \alpha$ and $\epsilon^{-1} \theta$ is presented, with $n$ the toroidal and $m$ the poloidal mode number:
+\begin{equation}
+ \left\{ \begin{aligned}
+  &X \left( \psi, \epsilon^{-1}\theta, \epsilon^{-1}\zeta \right) = \sum_{m,n} \oldhat{X}_{m,n} \left( \psi \right) e^{\imath \left[ n \zeta - m \theta \right]} \\
+  &U \left( \psi, \epsilon^{-1}\theta, \epsilon^{-1}\zeta | \theta, \zeta \right) = \sum_{m,n} \oldhat{U}_{m,n} \left( \psi | \theta,\zeta \right) e^{\imath \left[ n \zeta - m \theta \right]} \ ,
+ \end{aligned}
+\right.\end{equation}
+where the notation $\left( \psi, \epsilon^{-1}\theta, \epsilon^{-1}\zeta | \theta, \zeta \right)$ means that an additional periodic slow variation of the Fourier amplitude $U_{m,n}$ is allowed, as is customary in \textit{multiple-scale analysis} \cite{bender1999advanced}. It will be seen that this is necessary to cancel secular terms that will appear to ultimately yield a solution that is indeed periodic. 
+
+Transforming to the $(\alpha,\psi,\theta)$ coordinate system, yields
+\begin{equation}
+ e^{\imath \left[ n \zeta - m \theta \right]} \rightarrow e^{\imath \left[ n \alpha + \left( nq- m\right) \theta \right]} \ ,
+\end{equation}
+which means that the condition that the parallel derivatives be of order $\mathcal{O}\left(1\right)$ reduces to
+\begin{equation}
+ nq-m \sim \mathcal{O}\left(1\right) \ ,
+\end{equation}
+with $q$ the safety factor.
+
+This has the consequence that the perturbations, though with both $m\sim\mathcal{O}\left(\epsilon^{-1}\right)$ and $n\sim\mathcal{O}\left(\epsilon^{-1}\right)$, lie clustered around the line with slope $q$, as seen in figure \ref{fig:spectra}, which represents the separation between the spectral content of the equilibrium quantities and the perturbation. This anisotropy has an important implication: The modes do not couple for different magnetic field lines (represented by the coordinate $\alpha$), but only along magnetic field lines (represented by $\theta$), so the double summation reduces to a single summation over $m$.
+\begin{figure}[htb]
+ \centering
+ \includegraphics{figures/spectra-1.pdf}
+ \caption[assumed equilibrium and perturbation spectra]{A sketch of the assumed spectra of the equilibrium quantities ({\color{blue} blue}) and the perturbation ({\color{red} red}, hatched). The horizontal axis indicates the toroidal wave number $n$ and the vertical axis the poloidal wave number $m$.\label{fig:spectra}}
+\end{figure}
+
+This result can be indicated symbolically by considering the following representation for the plasma potential energy that explicitely shows the coupling between a mode with mode numbers $n$ and $m$ and a mode with $n'$ and $m'$, and where $A = A\left(\alpha,\psi,\theta\right)$ represents equilibrium quantities:
+\begin{equation}\begin{split}
+    &\sum_{m,n} \left[ \int \d{\theta} \int \d{\alpha} A e^{\imath \left[ n-n' \right]\alpha} e^{\imath \left[\left(nq-m\right)-\left(n'q-m'\right) \right]\theta } \right] X_{m,n} X_{m',n'}^* \\
+    &= \sum_{m,n} \left[ \int \d{\theta} \left[ \int\d{\alpha} A e^{\imath \left[ n-n' \right]\alpha} \right] e^{\imath \left[\left(nq-m\right)-\left(n'q-m'\right) \right]\theta } \right] X_{m,n} X_{m',n'}^* \\
+    &\approx \frac{1}{2 \pi} \sum_{m,n} \left[  \int \d{\theta}  A \delta_n^{n'} e^{\imath \left[\left(nq-m\right)-\left(n'q-m'\right) \right]\theta } \right] X_{m,n} X_{m',n'}^* \\
+    &\approx \left. \frac{1}{2 \pi} \sum_m \left[ \int \d{\theta} A e^{\imath \left(m'-m\right)\theta} \right] X_{m} X_{m'}^*\right|_{n=n'} , 
+\end{split}\end{equation}
+implying that, though the equilibrium quantities vary across the magnetic field lines, in the coordinate $\alpha$, they are quasi-constant in the $n \alpha$ scales on which the perturbations vary, effectively removing $A$ from the integral in $\alpha$. The same cannot be done for the integral along the magnetic field lines in $\theta$, since the perturbations vary as slowly as the equilibrium quantities due to their flutedness. 
+
+Note that the integral along $\theta$ is a field-line average: \textit{Toroidal information about the equilibrium is preserved}, since the magnetic field line varies toroidally. This in contrast to the axisymetric case where the line average can be reduced to an average in the poloidal angle, as in \cite{wilson2002elite}.
+
+Therefore, ultimately, the Fourier representations for $X$ and $U$ used are:
+\begin{equation}\label{eq:fourier}\index{Fourier representation}
+ \left\{\begin{aligned}
+  X &= \sum_m \oldhat{X}_m \left( \psi \right) e^{\imath \left[ n \alpha + \left(nq-m\right) \theta \right]} \\
+  U &= \sum_m \oldhat{U}_m \left( \psi | \alpha,\theta \right) e^{\imath \left[ n \alpha + \left(nq-m\right) \theta \right]} \ ,
+ \end{aligned}\right.
+\end{equation}
+with the exponents containing both terms of order $\mathcal{O}\left(1\right)$ and of order $\mathcal{O}\left(n\right)$ with $\epsilon$ from now on chosen to be equal to $n^{-1}$.
+
+\subsection{Minimizing plasma perturbation}\label{subsec:minpert}
+In a first step, the fast variation across the magnetic field lines, in the coordinate $n \alpha$ is introduced by inserting only the fast part of the full Fourier representations of equation \ref{eq:fourier}
+\begin{equation}\label{eq:fourieralpha}
+ \left\{\begin{aligned}
+  &X = \oldhat{X}\left(\psi,\theta\right)e^{\imath n \alpha} \\
+  &U = \oldhat{U}\left(\psi,\theta | \alpha, \theta\right)e^{\imath n \alpha} \ ,
+ \end{aligned}\right.
+\end{equation}
+into the condition $\nabla \cdot \bm{\xi}_\bot \sim \mathcal{O}\left(1\right)$. To this end, an ordering technique for the normal perturbation $X$ is applied as follows:
+\begin{equation}\label{eq:ordering}
+ X = X^{(0)} + X^{(1)} + \ldots \ ,
+\end{equation}
+with $\left|X^{(k)}\right| / \left|X^{(k+1)}\right| \sim \mathcal{O}\left(n\right)$. Doing the same for the other components, a condition for the first orders $X^{(0)}$ and $U^{(0)}$ is derived:
+\begin{equation}\label{eq:condition0F}
+ \oldhat{U}^{(0)} = \left( - \Theta^\alpha + \frac{\imath}{n} \left(\dd{}{\psi} + \Theta^\theta \dd{}{\theta}\right) \right) \oldhat{X}^{(0)} \ .
+\end{equation}
+[Note that the $\theta$ component has been included for the term in $X$, even though it is formally of lower order than the other two. This is done in hindsight by realizing that it is the most convenient way for the geodesic perturbation to be periodic (see further below), simplifying the two-scale analysis. The same result could be obtained by considering the problem in the unmodified flux coordinates $\left(\psi,\theta,\zeta\right)$, but would require a little bit more work.]
+
+Subsequently, the second order can be minimized as well making use of the first order result. Collecting terms in the divergence and combining them with the curvature term yields an expression correct up to order $\sim \mathcal{O}\left(n^{-1}\right)$
+\begin{equation}\label{eq:U}
+ 0 = \left( \imath n \Theta^\alpha + \dd{}{\psi} + \Theta^\theta \dd{}{\theta} \right) \oldhat{X} + \imath n \oldhat{U} + \oldhat{Q} \left( \oldhat{X} \right) \ ,
+\end{equation}
+where the second-order operator $\oldhat{Q}$ is defined as:
+\begin{equation}\begin{split}\label{eq:Q}
+ \oldhat{Q} &\left( \beta \right) = \left[ \frac{1}{\J} \dd{}{u^i} \left( \J \Theta^i \right) + 2 \kappa_n \right] \beta \\
+ &+ \left[ 2 \kappa_g + \frac{1}{\J}\dd{\J}{\alpha} - \frac{1}{\J} \dd{}{\theta} \left( \frac{B_\alpha}{B^2} \right) -\frac{1}{\J} \frac{B_\alpha}{B^2} \dd{}{\theta} + \dd{}{\alpha} \right] \times \\
+ &\times \left[\left( - \Theta^\alpha + \frac{\imath}{n} \left(\dd{}{\psi} + \Theta^\theta \dd{}{\theta}\right) \right) \beta \right] \ .
+\end{split}\end{equation}
+This eliminates the parallel component of the magnetic terms and reduces the entire stabilizing magnetic term to order $\sim \mathcal{O}\left(1\right)$. 
+
+In a second step, the previous expression for $Q$ is now simplified by inserting the remainder of the Fourier representation for the coordinate $\left(nq-m\right)\theta$, the slow coordinate along the magnetic field:
+
+\begin{equation}\label{eq:fouriertheta}
+ \left\{\begin{aligned}
+  &\oldhat{X} = \sum_m \oldhat{X}_m \left( \psi\right) e^{\imath \left(nq-m\right)\theta} \\
+  &\oldhat{U} = \sum_m \oldhat{U}_m \left( \psi | \alpha, \theta \right) e^{\imath \left(nq-m\right)\theta} \ ,
+ \end{aligned}\right.
+\end{equation}
+
+For ease of notation, in what follows, the hat is left out and it is to be understood implicitely that Fourier modes are treated. In any case, the presence of a subscript $m$ denotes a (complete) Fourier mode.
+
+Using above, the condition \ref{eq:U} becomes: 
+\begin{equation}\label{eq:condition1F}
+ U_m = \left( - \Theta^\zeta + \frac{m}{n}\Theta^\theta + \frac{\imath}{n} \dd{}{\psi} \right) X_m + \frac{\imath}{n} Q_m(X_m) \ ,
+\end{equation}
+relating $U_m$ to $X_m$, with $\Theta^\zeta \equiv \Theta^\alpha + q' \theta + \Theta^\theta q$ and
+\begin{equation}
+ Q_m(X_m) = \left( Q_m^0 + Q_m^1 \frac{\imath}{n} \frac{\d{}}{\d{\psi}} \right) \left( X_m \right) \ ,
+\end{equation}
+where $Q_m^0$ and $Q_m^1$ only depend on equilibrium quantities. They are calculated in the appendix:
+\begin{equation}\label{eq:Qm}
+ \left\{\begin{aligned}
+  Q_m^0 &= \frac{B_\alpha q' + \J \mu_0 p'}{B_\theta} + \left( - \Theta^\zeta + \Theta^\theta \frac{m}{n} \right) Q_m^1 \\ 
+   &\quad + \frac{nq-m}{n} \frac{\J \B \cdot \nabla \psi \times \nabla \Theta^\theta}{B_\theta}  \\
+  Q_m^1 &= - \imath \left( n q - m \right) \frac{B_\alpha}{B_\theta} \ .
+ \end{aligned}\right.
+\end{equation}
+
+Note that the term proportional to $Q_m$ in equation \ref{eq:condition1F} is an order of magnitude smaller than the other terms and that $U_m$ indeed has a slow-varying component in the coordinates $\alpha$ and $\theta$. Also note that the relative strength of the dependence on $\psi$ is not important. Inserting the expression thus obtained for the modes $U_m$ into equation \ref{eq:dWintgreene} then yields an expression for the plasma potential energy, as a function of the normal displacement $X_m$ only, correct up to second order in $n$. 
+
+Summarizing, by first requiring the entire stabilizing magnetic energy to be finite and of order $\mathcal{O}\left(1\right)$, leading to fluted modes, and subsequently minimizing the magnetic compressional energy to zero, above expression for the geodesic component of the Fourier modes $U_m$ was derived, expressed as a function of $X_m$ (eq. \ref{eq:condition1F}). This allowed for the complete description of the plasma potential energy as a function of the normal component $X_m$.
+
+Finally, mixing the different orders of the terms, this expression can be split into a linear part and a part corresponding to the first derivative:
+\begin{equation}
+ U_m = \left( U_m^0 + U_m^1 \frac{i}{n} \dd{}{\psi} \right) \left( X_m \right) \ , 
+\end{equation}
+with:
+\begin{equation}\label{eq:Um}
+ \left\{
+  \begin{aligned}
+   U_m^0 &= - \Theta^\zeta + \Theta^\theta \frac{m}{n} + \frac{\imath}{n} Q_m^0\\
+   U_m^1 &= 1 + \frac{\imath}{n} Q_m^1 \ ,
+  \end{aligned}
+ \right.
+\end{equation}
+where $Q_m^{0}$ and $Q_m^{1}$ are defined in equation \ref{eq:Qm}. $U_m$ can thus be seen as a linear differential operator, acting on the modes of the normal perturbation. In what follows, it is found useful to assign a symbol to the parallel derivative of $U$ in $\theta$, which can be written out compactly:
+\begin{equation}\label{eq:DUm}
+ \dd{U_m}{\theta} = \left( DU_m^0 + DU_m^1 \frac{\imath}{n} \dd{}{\psi} \right) \left(X_m\right) \ ,
+\end{equation}
+with
+\begin{equation}
+ \left\{
+  \begin{aligned}
+   DU_m^0 &= \imath \left(nq-m\right) U_m^0 + \dd{U_m^0}{\theta} \\
+   DU_m^1 &= \imath \left(nq-m\right) U_m^1 + \dd{U_m^1}{\theta} \ .
+  \end{aligned}
+ \right.
+\end{equation}
+
+\subsection{Minimization of plasma potential energy}\label{subsec:minenergy}
+To obtain the expression for the plasma potential energy it is useful to define the adjoint of the linear operator $U_k^*$:
+\begin{equation}\label{eq:adjoint}
+ \left< U_k\left(\alpha\right) , \beta \right>_\psi = \left< \alpha , U_k^T\left( \beta \right) \right> - \left[ \J \frac{\imath}{n} U_k^{1*} \alpha^* \beta \right]_{\psi_\text{a}}^{\psi_\text{s}} \ ,
+\end{equation}
+where the boundary term, with $\psi_\text{a}$ a flux surface deep inside the plasma and $\psi_\text{s}$ at the plasma edge, arises from the fact that external modes are considered, which do not necessarily vanish at the limits of integration. The inner product is defined as:
+\begin{equation}
+ \left< \alpha , \beta \right>_\psi = \int_{\psi_a}^{\psi_\text{s}} \J \alpha^* \beta \d{\psi} \ ,
+\end{equation}
+and the operator $U_k^T$ as:
+\begin{equation}
+ U_k^T \left( \beta \right) = \left( U_k^{T,0} + U_k^{T,1} \frac{i}{n} \dd{}{\psi} \right) \beta \ ,
+\end{equation}
+with
+\begin{equation}\label{eq:UkT}
+ \left\{
+  \begin{aligned}
+   U_k^{T,0} &= U_k^{0*} + \frac{1}{\J} \frac{\imath}{n} \dd{}{\psi} \left( U_k^{1*} \J \right) \\
+   U_k^{T,1} &= U_k^{1*} \ ,
+  \end{aligned}
+ \right.
+\end{equation}
+and equivalently for $DU$ from equation \ref{eq:DUm}.
+
+Now, the series of equation \ref{eq:fourier} is introduced into the plasma potential energy, given by equation \ref{eq:dWintgreene}, making use of the above expression of the adjoint operators $U_k^T$ and $DU_k^T$. In the appendix it is shown that this reduces to a volume integral with three types of terms concerning the coupling of the modes $m$ and $k$ ($\equiv m'$): Those proportional to the amplitude of the mode $X_m$, those proportional to the first derivative in $\psi$ of $X_m$ and those proportional to the second, and all terms also proportional to the amplitude $X_k^*$ of mode $k$. This is accompanied by a surface integral, with two types of terms. The expression for the plasma potential energy then has the form:
+ \begin{equation}\label{eq:euler_lagrange}
+  \frac{1}{2}\sum_{k,m} \int_{\psi_a}^{\psi_\text{s}} \d{\psi} \left[  \int \d{\theta} \J X_k^* e^{\imath\left(k-m\right)\theta} PV_{k,m} \right] X_m  \ ,
+ \end{equation}
+ with $PV_{k,m}$ a $2^\text{nd}$ order differential operator
+ \begin{equation}
+    PV_{k,m} = PV_{k,m}^0 + PV_{k,m}^1 \left(\frac{\imath}{n}\right) \frac{\d{}}{\d{\psi}} + PV_{k,m}^2 \left(\frac{\imath}{n}\right)^2 \frac{\d{}^2}{\d{\psi}^2} \ ,
+ \end{equation}
+ along with a surface term:
+ \begin{equation}\label{eq:euler_lagrange_boundary}
+  \frac{1}{2}\sum_{k,m} \left.  \int \d{\theta} \J X_k^* e^{\imath\left(k-m\right)\theta} PS{k,m} X_m \right|_{\psi_\text{s}} \ ,
+ \end{equation}
+ with
+ \begin{equation}
+    PS_{k,m} = PS_{k,m}^0 + PS_{k,m}^1 \left(\frac{\imath}{n}\right)\frac{\d{}}{\d{\psi}} \ .
+ \end{equation}
+ The coefficients $PV_{k,m}^i$ and $PS_{k,m}^i$ are given by:
+ \begin{equation}\label{eq:PVS}
+  \left\{\begin{aligned}
+   PV_{k,m}^0 &= \widetilde{PV}_{k,m}^0 + \frac{1}{\J}\frac{\imath}{n} \dd{}{\psi}\left(\J \widetilde{PV}_{m,k}^{1*} \right)  \ , \\
+   PV_{k,m}^1 &= \left( \widetilde{PV}_{k,m}^1 + \widetilde{PV}_{m,k}^{1*} \right) + \frac{1}{\J}\frac{\imath}{n} \dd{}{\psi}\left(\J \widetilde{PV}_{k,m}^2 \right)  \ , \\
+   PV_{k,m}^2 &= \widetilde{PV}_{k,m}^2 \ , \\ 
+   PS_{k,m}^0 &= - \frac{\imath}{n} \widetilde{PV}_{m,k}^{1*} \ , \\
+   PS_{k,m}^1 &= - \frac{\imath}{n} \widetilde{PV}_{k,m}^2 \ ,
+  \end{aligned}\right.
+ \end{equation}
+ with 
+ \begin{equation}\label{eq:PVtilde}
+  \left\{\begin{aligned}
+   \widetilde{PV}_{k,m}^0 &= \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left(DU_k^{0*}-\J S\right) \left(DU_m^{0}-\J S\right) + \frac{1}{\J} \dd{\sigma}{\theta} \left( U_k^{0*} + U_m^0 \right) \\ 
+    &\phantom{=} + \frac{\sigma}{\J} \left( \imath \left(nq-m\right) U_k^{0*} - \imath \left(nq-k\right) U_m^{0} \right) + S \sigma - 2 p' \kappa_n \\
+    &\phantom{=} + \frac{1}{\mu_0}\frac{\left(nq-k\right)\left(nq-m\right)}{\J^2 \p^2} \\
+   \widetilde{PV}_{k,m}^1 &= \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left( DU_k^{0*} - \J S \right) DU_m^1 + \frac{U_m^1}{\J} \dd{\sigma}{\theta} - \sigma \frac{U_m^1}{\J} \imath \left( nq-k\right) \\
+   \widetilde{PV}_{k,m}^2 &=  \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} DU_m^1 DU_k^{1*} \ .
+  \end{aligned}\right.
+ \end{equation}
+
+The two derivative terms in $PV_{k,m}^i$ are crucial for Hermiticity of the plasma potential energy. This can best be seen by inserting equations \ref{eq:PVtilde} and \ref{eq:PVS} into equation \ref{eq:euler_lagrange} and cancelling the surface terms from equation \ref{eq:euler_lagrange_boundary}. The integrand of equation \ref{eq:euler_lagrange}, including the double summation, then can be written in tensorial notation:
+\begin{equation}\label{eq:PVtensor}
+  \left(\vec{X}^*\right)^T \ \mtx{P} \ \vec{X}
+\end{equation}
+where a factor $\J/2$ has been left out, with $\vec{X} = \left( X_m e^{-\imath m \theta} \right)^T$ and the elements of the tensor $\mtx{P}$ given by:
+\begin{equation}\begin{split}
+ P_{k,m} =& \widetilde{PV}_{k,m}^0 - \frac{\imath}{n} \overleftarrow{\dd{}{\psi}} \widetilde{PV}_{m,k}^{1*} + \widetilde{PV}_{k,m}^{1} \frac{\imath}{n} \overrightarrow{\dd{}{\psi}} \\
+  & - \frac{\imath}{n} \overleftarrow{\dd{}{\psi}} \widetilde{PV}_{k,m}^{2} \frac{\imath}{n} \overrightarrow{\dd{}{\psi}} \ ,
+\end{split}\end{equation}
+which are indeed Hermitian. The arrows indicate whether the derivatives act on the right or on the left. 
+
+
+\subsection{Edge and vacuum energy}
+The edge term, given in equation \ref{eq:deltaW_V_standard}, is associated with a sheet current $\vec{J}_\text{s}$ running on the edge of the plasma that provokes a discontinuity in the magnetic field on either side of the last flux surface of the plasma and is given by applying Amp\`ere's law:
+\begin{equation}
+ \vec{J}_\text{s} = \hat{n} \times \left\llbracket \B \right\rrbracket \ .
+\end{equation}
+
+Though a theoretical possibility, in practice an equilibrium edge current is unusual and therefore left out \cite{jardin2010computational}. In addition, by considering the essential boundary conditions of equation \ref{eq:essentialBC}, it can be seen that the inclusion of an equilibrium edge current would lead to a highly stabilizing vacuum:
+\begin{equation}
+ \vec{Q}_\text{v} \cdot \nabla \psi = \B_\text{v} \cdot \nabla X \quad  \text{at s} \ .
+\end{equation}
+Indeed, the derivative of $X$ in the direction of $\B_\text{v}$ is of order $\mathcal{O}\left(n\right)$ if $\B \ne \B_\text{v}$, which would imply that the vacuum perturbation $\vec{Q}_\text{v}$ be of that order as well, leading to a large vacuum stabilization. This is to be avoided.
+
+The vacuum energy, also given in equation \ref{eq:deltaW_V_standard}, is always stabilizing and should be minimized while respecting the essential boundary conditions of equation \ref{eq:essentialBC}. Since the vacuum is current-free, the vacuum magnetic perturbation $\vec{Q}_\text{v}$ satisfies
+\begin{equation}\label{eq:conditionQv}
+ \nabla \cdot \vec{Q}_\text{v} = \nabla \times \vec{Q}_\text{v} = 0 \ ,
+\end{equation}
+which implies that it can be represented by a scalar potential $\phi$ that has to obey Laplace's equation:
+\begin{equation}
+ \nabla^2 \phi = 0 \ ,
+\end{equation}
+connected to the plasma by the essential boundary condition and assumed to vanish at infinity:
+\begin{equation}\label{eq:BCQv}
+ \nabla \psi \cdot \nabla \phi = \left\{
+  \begin{aligned}
+   & \B \cdot \nabla X \ & \text{at s} \\
+   & 0 & \text{at w}
+  \end{aligned}
+ \right. \ ,
+\end{equation}
+
+Then, the vacuum energy term can be rewritten as:
+\begin{equation}\begin{split}\label{eq:dW_V}
+ \delta W_\text{v} &= \frac{1}{2\mu_0} \int_\text{v} \d{\vec{r}} \left[ \nabla \cdot \left( \phi \nabla \phi^* \right) \right] \\
+ &= \frac{1}{2\mu_0} \int_{\partial\text{v}} \d{\vec{S}} \cdot \left( \nabla \phi^* \right) \phi \\
+ &= - \frac{1}{2\mu_0} \int_\text{s} \J \left( \B \cdot \nabla X^* \right) \phi \d{\theta} \d{\alpha} \ ,
+\end{split}\end{equation}
+where the negative sign is due to the difference between the definition of the outward normal of the plasma volume and the direction of increasing magnetic flux. The perturbation is assumed to vanish at the surrounding wall, located far away from the plasma, which is justified since peeling-ballooning perturbations are assumed to be radially localized to some extent. $\phi$ is to be solved with Laplace's equation as a function of the plasma perturbation $X$ at the edge.
+
+This is done conveniently using Green's method, based on Green's second identity \cite{jardin2010computational,chance1997vacuum}:
+\begin{equation}
+ \nabla \cdot \left( a \nabla b \right) = a \nabla^2 b + \nabla a \cdot \nabla b \ ,
+\end{equation}
+which, upon interchanging $a$ and $b$, taking the difference between both equations and integrating over a volume yields:
+\begin{equation}
+ \int_\text{v} \left(a \nabla^2 b - b \nabla^2 a \right) \d{V} = \int_{\partial\text{v}} \left(a \nabla b - b \nabla a \right) \cdot \d{\vec{S}} \ .
+\end{equation}
+
+This equation is used by setting $a= \phi \left(\vec{r}\right)$ and $b = G_\text{N}\left(\vec{r},\vec{r}'\right) = \frac{1}{\left|\vec{r}-\vec{r}'\right|} + F\left(\vec{r},\vec{r}'\right)$, a modified Green's function for Neumann boundary conditions \cite{jackson1998classical} for the laplacian in three dimensions, with $\nabla^2 G = -\delta\left(\vec{r}-\vec{r}'\right)$ and $F$ a function that is symmetric in its arguments and satisfies:
+\begin{equation}
+ \left\{\begin{aligned}
+  &\nabla^2 F\left(\vec{r},\vec{r}'\right) = 0 \\
+  &\nabla \psi \cdot \nabla G_\text{N} = - \frac{4 \pi}{\partial \text{v}} \ ,
+ \end{aligned}\right.
+\end{equation}
+
+with $\partial \text{v}$ the total surface surrounding the volume. Choosing this equal to the vacuum volume and evaluating at a point in the plasma edge, this yields an expression for the vacuum potential \cite{arfken2005mathematical}:
+\begin{equation}\label{eq:GreenPhiN}
+ \phi \left(\vec{r}\right) = \left<\phi\right> + \iint_{\partial\text{v}} G_\text{N} \left(\vec{r},\vec{r}'\right) \nabla' \phi \left(\vec{r}'\right) \cdot \d{\vec{S}'} \ ,
+\end{equation}
+where $\left<\phi\right>$ is the average value of the potential over the whole surface.
+
+Since the perturbation is assumed to vanish at the surrounding wall, the more complicated treatment of low $n$ codes such as \textsc{vacuum} \cite{chance1997vacuum}, that take into account the image currents in the surrounding wall, is not needed here. So upon introducing the boundary conditions from equation \ref{eq:BCQv} and realizing that the average potential goes to zero due to the surrounding wall, assumed to be at infinity, equation \ref{eq:GreenPhiN} becomes:
+\begin{equation}\begin{split}
+ \phi \left(\vec{r}\right) &= - \iint_{s} G_\text{N} \left(\vec{r},\vec{r}'\right) \J \B\left(\vec{r}'\right) \cdot \nabla' X\left(\psi\right) \d{\alpha'} \d{\theta'} \ .
+\end{split}\end{equation}
+
+Inserting this relation between the potential and the plasma perturbation $X_{m,s}\left(\psi\right)$ at the edge of the plasma into equation \ref{eq:dW_V} yields:
+ \begin{equation}\label{eq:Wvac}
+  \delta W_\text{v} = \frac{1}{2} \sum_{k,m} X_k^* \left[ \iint_\text{s} \J \d{\theta}\d{\alpha} \iint_\text{s} \J \d{\theta'}\d{\alpha'} VS_{k,m} \right] X_m \ ,
+ \end{equation}
+ with the Hermitian coefficients $VS_{k,m}$ given by:
+ \begin{equation}\begin{aligned}\label{eq:S}\index{vacuum}
+  VS_{k,m} = &\frac{1}{\mu_0}\frac{G_\text{N}\left(\vec{r},\vec{r}'\right)}{\J^2} e^{\imath \left[ n \left(\alpha'-\alpha\right) + \left( nq- m\right) \theta' - \left( nq- k\right) \theta \right]} \times \\
+  &\times \left(nq-m\right)\left(nq-k\right) \ .
+ \end{aligned}\end{equation}
+
+
+\subsection{Kinetic energy}\label{subsec:kin}
+Finally, the last ingredient in the extended spectral variational principle described in subsection \ref{subsec:prelim} is the plasma kinetic energy, given by:
+\begin{equation}\index{vacuum potential energy}
+ K \left[\bm{\xi}\right] = \frac{\omega^2}{2}\int_{\text{p}} \rho \left|\bm{\xi}\right|^2 \d{\vec{r}} \ ,
+\end{equation}
+where $\rho$ is the density of the plasma. 
+
+Now, as stated above, in subsection \ref{subsec:minpert}, the minimization of the plasma compressional energy to zero by adjusting the parallel component is relatively simple, and unaffected by the kinetic energy if the kinetic energy of the parallel component is neglected. Not doing this would raise the complexity of the problem, as the number of equations that has to be solved would double. As the applicability and accuracy of the parallel dynamics of the basic ideal MHD theory are questionable, this is not a major simplification and, in any case, it represents a worst-case scenario since the plasma sound waves are stabilizing \cite{freidberg1982review}.
+
+Since in the (perpendicular) plasma kinetic energy no derivatives of the perturbation appear, these terms do not influence the minimization of the magnetic compression term of the plasma potential energy performed in subsection \ref{subsec:minpert} and the results obtained there relating the geodesic perturbation $U$ to the normal perturbation $X$ are introduced in above formula for the plasma kinetic energy:
+ \begin{equation}\begin{split}\label{eq:Kperp}
+  K_\bot &=  \frac{\omega^2}{2}\int_{\text{p}} \d{\vec{r}} \rho \left[ \frac{1}{\p^2} \left|X\right|^2 + \frac{\p^2}{B^2} \left|U\right|^2 \right] \\
+   &= \frac{\omega^2}{2}\int_{\text{p}} \d{\vec{r}} \rho \sum_{k,m} e^{\imath \left(k-m\right)\theta} \left[ \frac{1}{\p^2} X_k^* X_m + \frac{\p^2}{B^2} U_k^*\left(X_k^*\right) U_m\left(X_m\right) \right] \\
+   &= \frac{\omega^2}{2}\int_{\text{p}} \d{\vec{r}} \sum_{k,m} X_k^* e^{\imath \left(k-m\right)\theta} \left[ \frac{\rho}{\p^2} + U_k^T \frac{\rho \p^2}{B^2} U_m \right] \left( X_m \right) \ , 
+ \end{split}\end{equation} 
+ where the operators work on everything to their right, resulting in volume and surface coefficients equivalent to the ones used equations \ref{eq:euler_lagrange} and \ref{eq:euler_lagrange_boundary}:
+\begin{equation}\label{eq:KVtilde}
+ \left\{\begin{aligned}
+  \widetilde{KV}_{k,m}^0 &= \frac{\rho}{\p^2} + \frac{\p^2}{B^2} U_k^{0*} U_m^{0} \rho \\
+  \widetilde{KV}_{k,m}^1 &= \frac{\p^2}{ B^2} U_k^{0*}U_m^1 \rho \\
+  \widetilde{KV}_{k,m}^2 &= \frac{\p^2}{B^2} U_k^{1*} U_m^{1} \rho \ .
+ \end{aligned}\right.
+\end{equation}
+
+Using the same arguments as in subsection \ref{subsec:minenergy}, the integrand of the plasma kinetic energy integral can be written in a Hermitian form equivalent to equation \ref{eq:PVtensor}.
+
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+% DISCUSSION
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+\section{Discussion}\label{sec:disc}
+In the previous section, expressions were found for the potential energy due to the plasma, which was described by three volume coefficients $PV_{k,m}^i$ and two surface coefficients $PS_{k,m}^i$, the plasma kinetic energy, described by $KV_{k,m}^0$ and $KS_{k,m}^0$, and the potential energy due to the edge and vacuum, of which the former is neglected and the latter is described by $VS_{k,m}$.
+
+By taking the Euler minimization with respect to each of the $M$ amplitudes of the Fourier modes $X_k^*$, an equation in the $M$ unknowns $X_m$ is obtained. The result can be summarized by the following equation that has to be solved for every field line:
+\begin{equation}\begin{split}
+ \sum_m &\left\{ \left< e^{\imath\left(k-m\right)\theta} V_{k,m}^0\right>_{\theta} + \left< e^{\imath\left(k-m\right)\theta} V_{k,m}^1\right>_{\theta} \left(\frac{\imath}{n}\right)\frac{\d{}}{\d{\psi}} \right. \\
+ &\left.+ \left< e^{\imath\left(k-m\right)\theta} V_{k,m}^2\right>_{\theta} \left(\frac{\imath}{n}\right)^2 \frac{\d{}^2}{\d{\psi}^2} \right\} X_m = 0,
+\end{split}\end{equation}
+for $k = m_0\ldots m_0+M$ and with the \textit{field-line average}\index{field-line average} $\left<\cdot\right>_{\theta}$ defined as:
+\begin{equation}
+ \left< A \right>_{\theta} = \int_{-\infty}^\infty \J A \d{\theta} \ ,
+\end{equation}
+with the coefficients $V_{k,m}^i$ given by:
+\begin{equation}\label{eq:V}
+ V_{k,m}^i = PV_{k,m}^i - \omega^2 KV_{k,m}^i \ ,
+\end{equation}
+from equations \ref{eq:PVS} and an equivalent for $KV_{k,m}^i$. 
+
+The restriction due to the normalization of the plasma kinetic energy using a Lagrange multiplier $\omega^2$ is mathematically equivalent to the minimization of the Rayleigh quotient of equation \ref{eq:rayleigh} with an eigenvalue $\omega^2$ and the appropriate boundary conditions shown below \cite{arfken2005mathematical}.
+
+This is a system of $M$ ordinary differential equations of second degree for the $M$ different amplitudes $X_m$. Two boundary conditions are needed, the first one being the assumption that the perturbation vanishes deep into the plasma. The second boundary condition comes by minimizing the surface contributions from the plasma potential and kinetic energy and from the vacuum term, which leads to $N$ equations:
+\begin{equation}\begin{split}
+ \sum_m & \left\{\left< e^{\imath\left(k-m\right)\theta} S_{k,m}^0 \right> + \left< e^{\imath\left(k-m\right)\theta} S_{k,m}^1\right> \frac{\imath}{n} \dd{}{\psi} + \right.  \\
+  & \left. + \vphantom{\left< e^{\imath\left(k-m\right)\theta} S_{k,m}^0 \right>} \delta^{\text{vac}}_{k,m} \right\} X_m = 0 \ ,
+\end{split}\end{equation}
+where the \textit{surface coefficient} $PS_{k,m}$ are given by equations \ref{eq:PVS} and and equivalent for $KS_{k,m}$ and the vacuum term is given by the integrand of equation \ref{eq:Wvac}. These $M$ equations provide a relation between the plasma perturbation of the $M$ modes at the boundary.
+
+The solution of this system of equations has to be done numerically. This will be the subject of a future paper.
+
+\subsection{Identification of terms}
+The terms due the plasma potential energy, given by equation \ref{eq:PVS}, clearly show the intuitive structure of equation \ref{eq:dWintgreene}, where the stabilizing and potentially destabilizing terms can be identified:
+\begin{itemize}
+ \item The stabilizing magnetic terms, described by $\frac{1}{\mu_0} \left| \overline{\vec{Q}} \right|^2$, have only a normal and a geodesic component, as the parallel component is minimized to zero. The normal component, reflected in the fifth term of $\widetilde{PV}_{k,m}^0$, relates to $\frac{1}{\J} \dd{X}{\theta}$ of equation \ref{eq:Qcomponents} whereas the geodesic component is reflected in the first terms of $\widetilde{PV}_{k,m}^0$, $\widetilde{PV}_{k,m}^1$ and $\widetilde{PV}_{k,m}^2$ and relates to $\frac{1}{\J} \dd{U}{\theta} - S X$ of equation \ref{eq:Qcomponents}.
+ 
+ \item The stabilizing plasma compression term is not present as this is minimized to zero by adjusting the parallel component of the perturbation.
+
+ \item Since the geodesic curvature is related to $\dd{\sigma}{\theta}$ through equation \ref{eq:curvature}, the last term of $\widetilde{PV}_{k,m}^0$, along with the part containing the complex conjugate of the second term of $\widetilde{PV}_{k,m}^0$ and the second term of $\widetilde{PV}_{m,k}^{1*}$ represent the destabilizing term due to the pressure gradient. This is the main driving term of the ballooning instability, $- 2 \left( {\bm \xi} \cdot \nabla p \right) \left( {\bm \kappa} \cdot {\bm \xi}^* \right)$.
+  
+ \item Finally, through equation \ref{eq:kinkAlternative}, the other part of the second term of $\widetilde{PV}_{k,m}^0$, the third and fourth term of $\widetilde{PV}_{k,m}^0$, the second term of $\widetilde{PV}_{k,m}^1$ and the third terms of $\widetilde{PV}_{k,m}^1$ and $\widetilde{PV}_{m,k}^{1*}$ correspond to the destabilizing term due to the parallel current $\sigma$. This is the main driving term of the kink instability, $- \sigma \left( {\bm \xi}^* \times \vec{B} \right) \cdot \overline{\vec{Q}}$.
+\end{itemize}
+
+For the plasma kinetic energy, a similar analysis can be easily made, showing that the first term of $\widetilde{KV}_{k,m}^0$ corresponds to the normal part and all the rest to the geodesic part. The parallel part was neglected.
+
+
+\subsection{Axisymmetric approximation}\label{subsec:axiapp}
+In the axisymmetric approximation, employed in \cite{wilson2002elite} and subsequent papers, a derivation has been done similar to the one in the work presented here, with the major exception that there it is assumed that the plasma equilibrium as well as the perturbations have axisymmetric symmetry. This results in simplifications in the derivations, but also limits the applicability of the results.
+
+The axisymmetric results equivalent to equation \ref{eq:V} from \cite{wilson2002elite} are based on the theory derived in \cite{Connor1979ballooning}. However, the comparison between the results from \cite{wilson2002elite} and the results from this work, with the axisymmetric approximation inserted, is only feasible experimentally, by actually calculating the energy for certain test cases, because the direct axisymmetric results in \cite{wilson2002elite} are not written in a compact and clearly self-adjoint form, and could be written in a virtually unlimited number of similar ways.
+
+What is shown here, however, is a demonstration of the agreement between the results from \cite{Connor1979ballooning}, on which the direct axisymmetric results are based, with equation \ref{eq:dWintgreene}, which is the basis of the 3D theory developed here.
+
+First of all, the ``straight field line angle'' $\omega$ of \cite{wilson2002elite} is identified as the flux coordinate $\theta_\text{F}$ which is related to the measure of the length along the magnetic field, since $\B = \frac{1}{\J_\text{F}} \ee{\theta_\text{F}}{}$ as seen from equation \ref{eq:B_dewar}. Therefore, the following relations between the flux coordinates and the axisymmetric coordinates:
+\begin{equation}
+ \left\{\begin{aligned}
+         \alpha_\text{F} &= \zeta_\text{A} - \int^{\chi_\text{A}} \nu \d{\chi} \\
+         \psi_\text{F} &= \psi_\text{A} \\
+         \theta_\text{F} &= \frac{1}{q} \int^{\chi_\text{A}} \nu \d{\chi} \equiv \omega \ ,
+        \end{aligned}
+ \right.
+\end{equation}
+to transform from the 3D flux coordinate system $\left(\alpha_\text{F}, \psi_\text{F}, \zeta_\text{F} \right)$ used here to the axisymmetric coordinate system $\left(\psi_\text{A}, \chi_\text{A}, \zeta_\text{A} \right)$ used in \cite{Connor1979ballooning} (with the orientation inverted, consistent with subsequent papers), can be found. 
+
+Using this, expression \ref{eq:Qm} is simplified for the axisymmetric case and inserted into the expression for the minimizing geodesic perturbation $U_m$ from equation \ref{eq:condition1F}:
+\begin{equation}\label{eq:Uma}
+ \left\{ \begin{aligned}
+  U_m^0 &= \frac{m}{n} \omega' \left(1 + \frac{nq-m}{nq} \frac{f^2/R^2}{B^2} \right) \\
+   &\quad + \frac{\imath}{n} \left( - \frac{m}{n} \frac{f^2/R^2}{B^2}\frac{1}{\nu} \left( \frac{\nu}{q} \right)' + \frac{1}{\J_\text{A}}\dd{\J_\text{A}}{\psi} + 2 \kappa_n  \right) \\
+  U_m^1 &= 1 + \frac{nq-m}{nq} \frac{f^2/R^2}{B^2} \ .
+ \end{aligned}\right.
+\end{equation}
+
+This expression corresponds to the direct axisymmetric result found in \cite[equation 12]{Connor1979ballooning}, which can be seen by inserting the slow dependence $X = X_m e^{-\imath m \omega}$ and $U = U_m e^{-\imath m \omega}$ (the fast $\zeta$-dependence has already been accounted for) and rewriting it for $U_m$:
+\begin{equation}\label{eq:Umconnor}
+ U_m = \frac{\imath}{n} \dd{X_m}{\psi} + \frac{m}{n} \omega' X_m + e^{\imath m \omega} \frac{\imath}{n} Q_\text{connor} \ ,
+\end{equation}
+with $Q_\text{connor}$ given at the bottom of the same page. Indeed, this yields:
+ \begin{equation}\begin{split}
+  &Q_\text{connor} = \frac{f^2/R^2}{B^2 \nu} \J_\text{A} B k_\parallel \left(\frac{1}{n}\dd{X}{\psi} \right) + X \left( \frac{1}{\J_\text{A}} \dd{\J_\text{A}}{\psi} + 2 \kappa_n \right) \\
+  &\ \ = \left\{ \frac{f^2/R^2}{B^2} \left[ \frac{nq-m}{nq} \dd{}{\psi} - \left( \frac{m}{n} \left(\frac{1}{\nu}\right)\left(\frac{\nu}{q}\right)' + \omega' \imath m \frac{nq-m}{nq} \right) \right] \left( X_m \right) \right. \\
+  &\ \ \quad \left. + \ X_m \left( \frac{1}{\J_\text{A}} \dd{\J_\text{A}}{\psi} + 2 \kappa_n \right) \right\} e^{-\imath m \omega} \ ,
+ \end{split}\end{equation}
+which is equivalent to equation \ref{eq:Uma}.
+
+Subsequently, inserting the minimized $U_m$ into equation \ref{eq:dWintgreene}, assuming axisymmetry and taking the same steps as to get to equation \ref{eq:euler_lagrange}, inserting fast Fourier modes, \cite[equation 1]{wilson2002elite} could be relatively easily derived, which is the starting point of the theory behind ELITE. Introducing the slow Fourier modes then leads to the axisymmetric equivalent to equation \ref{eq:V}. As the original derivation in \cite{Connor1979ballooning} was quite cumbersome, this is a useful alternative that also provides deeper physical insight. The derivation has been verified by the first author but, due to lack of space, is only mentioned here, without reproducing it.
+
+These results hint at the correctness of the 3D theory derived here, at least considering the axisymmetric limit as a verification and the necessary Hermiticity. More thorough comparisons will be the subject of future work.
+
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+% CONCLUSIONS
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+\section{Conclusions}\label{sec:conc}
+Intermediate to high linear $n$ modes in full 3D configurations were investigated theoretically using MHD theory. This is of interest because of peeling-ballooning modes, which are thought to play an important role for the cyclic behavior of ELMs in magnetic fusion reactors and could also clarify some of the issues concerning the limits of the high confinement H-mode observed in many of these devices.
+
+The work presented here builds up on the previous theoretical basis in \cite{Greene1968Interchange} and \cite{wilson2002elite}, which was based in turn on \cite{Connor1979ballooning}. The major innovation in this work is that the condition of axisymmetry is relaxed and thus provides results which are more widely applicable than those from previous studies. 
+
+Thus, a full 3D treatment of the stability of peeling-ballooning modes with intermediate to high-$n$ mode numbers, valid also near the edge of the plasma, was developed making use of a Fourier expansion that included a multiple-scale analysis to separate the spectral content of the equilibrium and the perturbation, based on the extended energy principle first cornered by \cite{bernstein1958energy}.
+
+The results of the theoretical investigation of this work are a concise Hermitian set of $M$ second order linear differential equations for $M$ poloidally coupled modes resulting from the energy minimization. These equations have to obey two boundary conditions each, one of which is the vanishing of the modes deep inside the plasma and the other one is a relation found by minimizing the surface terms of the energy of the plasma and the vacuum. This system of equations has to be solved numerically, which will be the focus of future work.
+
+The 3D equations derived in this study have been applied to the axisymmetric situation and it has been demonstrated that previous results in this approximation can be reproduced, which provides an initial proof of the correctness of the theoretical model developed here. Further simplified verification of the validity of the 3D approach will be carried out when the numerical implementation of the model is developed. Subsequently, the results will be used to investigate various 3D effects, such as toroidal ripple in tokamaks, the behavior of perturbation coils for the control of ELM, the influence of a TBM module, etc.
+
+
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+% ACKNOWLEDGEMENTS
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+\section*{Acknowledgements}\label{sec:ack}
+The authors would like to thank Victor Tribaldos for his input on plasma fusion issues and also Arturo de Pablo for the necessary mathematical interventions. 
+
+This research was sponsored in part by DGICYT (Direcci\'on General de Investigaciones Cient\'ificas y Tecnol\'ogicas) of Spain under Project No. ENE2012-38620-C02-02 and also in part by Comunidad de Madrid Project No. S2009/ENE-1679.
+
+The views and opinions expressed herein do not necessarily reflect those of the ITER Organization.
+
+
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+% APPENDICES
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % 
+ \section{Appendices}
+ \section*{Calculation of $Q$}
+ By using 
+ \begin{equation}\begin{split}
+  &\dd{}{\alpha}\left[ \left( - \Theta^\alpha + \frac{\imath}{n} \left(\dd{}{\psi} + \Theta^\theta \dd{}{\theta}\right) \right) \left(X_m  \left(\psi\right) e^{\imath \left(nq-m\right)\theta}\right) \right] \\
+  &=\dd{}{\alpha}\left[\left(- \left( \Theta^\alpha + q' \theta + \Theta^\theta \frac{nq-m}{n} \right)+ \frac{\imath}{n}\dd{}{\psi}\right)\left(X_m\left(\psi\right)\right) \right] e^{\imath \left(nq-m\right)\theta} \\
+  &= \left[ - \dd{\Theta^\alpha}{\alpha}-\dd{\Theta^\theta}{\alpha}\frac{nq-m}{n} \right] X_m\left(\psi\right) e^{\imath \left(nq-m\right)\theta} \ ,
+ \end{split}\end{equation}
+ equation \ref{eq:Q} can be described, upon introducing the slow Fourier modes defined in equation \ref{eq:fouriertheta}, by the operators $Q_m^0$ and $Q_m^1$ from subsection \ref{subsec:minpert}:
+ \begin{equation}
+  \left\{
+   \begin{aligned}
+    Q_m^0 =&  \left(\dd{}{\theta}-\frac{nq-m}{n}\dd{}{\alpha}\right) \Theta^\theta + \frac{\Theta^i}{\J}\dd{\J}{u^i}  + 2\kappa_n + \\
+        &+ \frac{B_\alpha}{\J B^2} \dd{}{\theta} \left( \Theta^\zeta - \Theta^\theta \frac{m}{n} \right) + \left( - \Theta^\zeta + \Theta^\theta \frac{m}{n} \right) Q_m^1 \\
+    Q_m^1 =&  - \imath \left( n q - m \right) \frac{B_\alpha}{\J B^2} + \frac{1}{\J}\dd{\J}{\alpha} - \frac{1}{\J} \dd{}{\theta} \left( \frac{B_\alpha}{B^2} \right) + 2 \kappa_g \ .
+   \end{aligned}
+  \right.
+ \end{equation}
+ 
+ This can be simplified by expressing the pressure balance and the expressions for the curvature components described in subsection \ref{subsec:prelim}, explicitely in the $(\alpha,\psi,\theta)$ coordinate system, making use of the Clebsch representation for the magnetic field, $\B = \nabla \alpha \times \nabla \psi$. Firstly, the pressure balance becomes:
+ \begin{equation}
+  \mu_0 p' \nabla \psi = \frac{1}{\J} \left( \dd{B_\alpha}{\theta} - \dd{B_\theta}{\alpha} \right) \nabla \alpha + \frac{1}{\J} \left( \dd{B_\psi}{\theta} - \dd{B_\theta}{\psi} \right) \nabla \psi \ ,
+ \end{equation}
+ implying that, since the current lies in the magnetic flux surfaces,
+ \begin{equation}
+  \dd{B_\alpha}{\theta} = \dd{B_\theta}{\alpha} \quad \text{and that} \quad \mu_0 p' = \frac{1}{\J} \left( \dd{B_\psi}{\theta} - \dd{B_\theta}{\psi} \right) \ .
+ \end{equation}
+ Introducing this, and the fact that $B_\theta = B^2 \J$, in the expression for the normal and geodesic curvature:
+ \begin{equation}
+  \left\{\begin{aligned}
+   \kappa_n = &\frac{1}{B_\theta} \dd{B_\psi}{\theta} + \frac{1}{B_\theta}\left(\frac{g^{\alpha \psi}}{g^{\psi\psi}}\dd{}{\alpha} - \dd{}{\psi} + \frac{g^{\theta \psi}}{g^{\psi\psi}}\dd{}{\theta}\right) \left( \frac{B_\theta}{2} \right) - \\
+    &- \frac{1}{\J}\left(\frac{g^{i \psi}}{g^{\psi\psi}}\dd{}{u^i} \right) \left( \frac{\J}{2} \right) \\
+   \kappa_g = &\frac{\J}{B_\theta^2} \left( B_\theta \dd{}{\alpha} - B_\alpha \dd{}{\theta} \right) \left( \frac{B_\theta}{2 \J} \right) \ .  
+  \end{aligned}\right.
+ \end{equation}
+ 
+ Therefore, the operator $Q_m^0$ becomes:
+ \begin{equation}\begin{split}
+  Q_m^0 &= \frac{nq-m}{n} \frac{1}{B_\theta} \left( B_\alpha \dd{}{\theta} - B_\theta \dd{}{\alpha} \right) \Theta^\theta + \dd{\Theta^\theta}{\theta} + \frac{B_\alpha}{B_\theta} \left( \dd{\Theta^\alpha}{\theta} + q' \right) + \\
+   &\quad + \frac{2}{B_\theta} \dd{B_\psi}{\theta} + \frac{1}{B_\theta} \left( \Theta^\alpha \dd{}{\alpha} - \dd{}{\psi} + \Theta^\theta \dd{}{\theta} \right) B_\theta + \\
+   &\quad + \left( - \Theta^\zeta + \Theta^\theta \frac{m}{n} \right) Q_m^1 \\
+   &= \frac{nq-m}{n} \frac{\J}{B_\theta} \B \cdot \nabla \psi \times \nabla \Theta^\theta + q' \frac{B_\alpha}{B_\theta} + \frac{1}{B_\theta} \left( \dd{B_\psi}{\theta} - \dd{B_\theta}{\psi} \right) + \\
+   &\quad + \left( - \Theta^\zeta + \Theta^\theta \frac{m}{n} \right) Q_m^1 \\
+   &= \frac{B_\alpha q' + \J \mu_0 p'}{B_\theta} + \left( - \Theta^\zeta + \Theta^\theta \frac{m}{n} \right) Q_m^1 + \\
+   &\quad + \frac{nq-m}{n} \frac{\J \B \cdot \nabla \psi \times \nabla \Theta^\theta}{B_\theta} \ ,
+ \end{split}\end{equation}
+ with $\Theta^\zeta = \Theta^\alpha + q' \theta + q \Theta^\theta$. using the same technique, the operator $Q_m^1$ simplifies to:
+ \begin{equation}\begin{split}
+  Q_m^1 &= - \imath \left( n q - m \right) \frac{B_\alpha}{B_\theta} \ .
+ \end{split}\end{equation}
+
+The axisymmetric limit of these equations corresponds to the work done by \cite{Connor1979ballooning} and is discussed in subsection \ref{subsec:axiapp}.
+
+
+ \section*{Minimization of plasma potential energy}
+ The series of equation \ref{eq:fourier} is introduced into the plasma potential energy, given by equation \ref{eq:dWintgreene}, making use of the expressions for the adjoint operators $U_k^T$ and $DU_k^T$ of \ref{subsec:minpert}. This is done here term by term. 
+
+ \subsection*{Line bending term}
+ The stabilizing magnetic terms were described in subsection \ref{subsec:prelim} by the term $\frac{1}{\mu_0} \left| Q_\bot \right|^2$. The parallel component, also called the magnetic compression term, was minimized to zero by the condition of equation \ref{eq:condition1F} and the two perpendicular components, also called the line bending terms, are to be calculated independently from
+ \begin{equation}
+  \frac{1}{\mu_0} \left( \frac{1}{\p^2} \left|\frac{1}{\J}\dd{X}{\theta}\right|^2 + \frac{\p^2}{B^2} \left| \frac{1}{\J}\dd{U}{\theta} -S X\right|^2 \right) \ ,
+ \end{equation}
+
+ Inserting the series of equation \ref{eq:fourier} then results in a contribution
+ \begin{equation}
+  \frac{1}{\mu_0}\frac{1}{\J^2 \p^2} \left|\sum_m \imath \left( nq - m \right) X_m e^{\imath \left[ n \alpha + \left(nq-m\right) \theta \right]} \right|^2 \ ,
+ \end{equation}
+ from the normal component, which directly leads to
+ \begin{equation}
+  \frac{1}{\mu_0}\sum_{k,m} X_k^* e^{\imath \left(k-m \right) \theta} \left[ \left\{ \left(nq-k\right)\left(nq-m\right) \frac{1}{\J^2 \p^2} \right\} \right] X_m \ ,
+ \end{equation}
+ and 
+ \begin{equation}
+  \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left| \sum_m \left[ DU_m^0 - \J S + DU_m^1 \frac{\imath}{n} \dd{}{\psi} \right]\left(X_m\right) e^{\imath \left[ n \alpha + \left(nq-m\right) \theta \right]} \right|^2 \ ,
+ \end{equation}
+ from the geodesic component. Extracting the different orders in the $\psi$ derivates:
+ \begin{equation}\begin{aligned}
+  & \frac{1}{\mu_0}\sum_{k,m} X_k^* e^{\imath\left(k-m\right)\theta} \left[ \left( DU_k^{T,0} - \J S + DU_k^{T,1} \frac{\imath}{n} \dd{}{\psi} \right) \vphantom{\frac{\p^2}{\J^2 B^2}} \right. \\
+  &\hspace{0.28\textwidth} \left. \left( \frac{\p^2}{\J^2 B^2} \left( DU_m^0-\J S + DU_m^1 \frac{\imath}{n} \dd{}{\psi} \right) \right) \left(X_m\right) \right] \\
+  =& \frac{1}{\mu_0}\sum_{k,m} X_k^* e^{\imath\left(k-m\right)\theta} \left[ \left\{ DU_k^{T,1} \frac{\p^2}{\J^2 B^2} DU_m^1 \right\} \left( \frac{\imath}{n}\right)^2 \dd{^2}{\psi^2} + \right. \\
+  &\qquad \left. + \left\{ \left( DU_k^{T,0} - \J S \right) \frac{\p^2}{\J^2 B^2} DU_m^1 + DU_k^{T,1} \frac{\p^2}{\J^2 B^2} \left( DU_m^0- \J S \right) + \right. \right. \\
+  & \left. \left. \hspace{0.12\textwidth} + DU_k^{T,1} \frac{\imath}{n} \dd{}{\psi} \left( \frac{\p^2}{\J^2 B^2} DU_m^1 \right) \right\} \left( \frac{\imath}{n}\right) \dd{}{\psi} + \right. \\
+  &\left. \qquad + \left\{ \left(DU_k^{T,0}-\J S\right) \frac{\p^2}{\J^2 B^2} \left( DU_m^0-\J S \right) + \right. \right. \\
+  & \left. \left. \hspace{0.12\textwidth} + DU_k^{T,1} \frac{\imath}{n} \dd{}{\psi} \left( \frac{\p^2}{\J^2 B^2} \left( DU_m^0- \J S \right) \right) \right\} \right] \left( X_m \right) \ ,
+ \end{aligned}\end{equation}
+ with the surface term, discussed in equation \ref{eq:adjoint} for the adjoint operator of $U_k^*$ equal to:
+ \begin{equation}
+  - \frac{1}{\mu_0}\left[ \J \frac{\imath}{n} DU_k^{1*} X_k^* e^{\imath \left(k-m \right) \theta} \frac{\p^2}{\J^2 B^2} \left( DU_m^0-\J S + DU_m^1 \frac{\imath}{n} \dd{}{\psi} \right)\left(X_m\right) \right]_{\psi_a}^{\psi_\text{s}} \ .
+ \end{equation}
+
+ \subsection*{ballooning term}
+ The term that can be driven unstable by a pressure gradient oriented in the opposite direction than the curvature is the origin of the ballooning and interchange instability and has a contribution to the plasma potential energy equal to
+ \begin{equation}
+  -2 X p'\left( X^* \kappa_n + U^* \kappa_g \right) \ ,
+ \end{equation}
+ that leads to 
+ \begin{equation}\begin{aligned}
+  &\sum_{k,m} \left(-2\right) X_k^* e^{\imath \left(k-m \right) \theta} \left[ p' \kappa_n X_m + U_k^T \left( \kappa_g p' X_m \right) \right] \\
+  =& \sum_{k,m} \left(-2\right) X_k^* e^{\imath \left(k-m \right) \theta} \left[ \left\{ \vphantom{\dd{}{\psi}} \kappa_g p' U_k^{T,1} \right\} \frac{\imath}{n} \dd{}{\psi} + \right. \\
+  &\qquad \left. + \left\{ p' \kappa_n + \left(U_k^{T,0} + U_k^{T,1} \frac{\imath}{n} \dd{}{\psi} \right) \left( \kappa_g p' \right) \right\} \right] \left(X_m\right) \ ,
+ \end{aligned}\end{equation}
+ and a surface term
+ \begin{equation}
+  \left[ 2 \J \frac{\imath}{n} U_k^{1*} X_k^* e^{\imath \left(k-m \right) \theta} p' \kappa_g X_m \right]_{\psi_a}^{\psi_\text{s}} \ .
+ \end{equation}
+
+ \subsection*{kink term}
+ The kink term represents the term that can be driven unstable by a parallel current. It has a contribution equal to
+ \begin{equation}\label{eq:kinkAlternative}
+  \frac{1}{\J} \dd{}{\theta} \left( \sigma X^* \right) U + S \sigma X^* X + \sigma \frac{U^*}{\J} \dd{X}{\theta} \ ,
+ \end{equation}
+ which leads to
+ \begin{equation}\begin{aligned}
+  &\sum_{k,m} X_k^* e^{\imath \left(k-m \right) \theta} \left[ \frac{1}{\J} \dd{\sigma}{\theta} U_m\left(X_m\right) - \imath \left(nq-k\right) \frac{\sigma}{\J} U_m\left(X_m\right) + S \sigma X_m + \right. \\
+  &\qquad \left. + U_k^T \left( \frac{\sigma}{\J} \imath \left( nq-m\right) X_m \right) \right] \\
+  &= \sum_{k,m}  X_k^* e^{\imath \left(k-m \right) \theta} \left[  \left\{ \frac{\sigma}{\J} \left( U_k^{T,1} \imath \left(nq-m\right) - U_m^1 \imath \left( nq-k\right) \right) - \right. \right. \\
+  &\hspace{0.12\textwidth} \left.\left. \vphantom{\frac{\sigma}{\J} }- 2 p' \kappa_g U_m^1 \right\} \frac{\imath}{n} \dd{}{\psi} +  \right. \\
+  &\left.  \qquad  +\left\{ \frac{\sigma}{\J} \left( \imath \left(nq-m\right) U_k^{T,0} - \imath \left(nq-k\right) U_m^0 \right) + S \sigma - \right. \right. \\
+  &\hspace{0.12\textwidth} \left. \left. - U_k^{T,1} \frac{1}{n} \dd{}{\psi} \left( \frac{\sigma}{\J} \left(nq-m\right) \right) - 2 p' \kappa_g U_m^0 \right\}  \right] X_m \ ,
+ \end{aligned}\end{equation}
+ and surface term
+ \begin{equation}
+  \left[ \frac{1}{n} U_k^{1*} X_k^* e^{\imath \left(k-m \right) \theta} \sigma \left(nq-m\right) X_m \right]_{\psi_a}^{\psi_\text{s}} \ .
+ \end{equation}
+
+ \subsection*{Hermitian form}
+ Combining the contributions from all the terms, the expression for the plasma potential energy now has the form:
+ \begin{equation}
+  \frac{1}{2}\sum_{k,m} \int_{\psi_a}^{\psi_\text{s}} \d{\psi} \left[  \int \d{\theta} \J X_k^* e^{\imath\left(k-m\right)\theta} PV_{k,m} \right] \left( X_m \right) \ ,
+ \end{equation}
+ with
+ \begin{equation}
+  PV_{k,m} = PV_{k,m}^0 + PV_{k,m}^1 \left(\frac{\imath}{n}\right) \frac{\d{}}{\d{\psi}} + PV_{k,m}^2 \left(\frac{\imath}{n}\right)^2 \frac{\d{}^2}{\d{\psi}^2} \ .
+ \end{equation}
+ where the coefficients $PV_{k,m}^i$ can be simplified to a compact and visibly Hermitian form.
+
+ The coefficient $PV_{k,m}^0$ is given by a part
+ \begin{equation}\begin{aligned}
+  \widetilde{PV}_{k,m}^0 &= \frac{1}{\mu_0}\left\{ \left(nq-k\right)\left(nq-m\right) \frac{1}{\J^2 \p^2} \right\} - \\
+  &\quad - 2  \left\{ p' \kappa_n + \left(U_k^{T,0} + U_k^{T,1} \frac{\imath}{n} \dd{}{\psi} \right) \left( \kappa_g p' \right) \right\} \\
+   &\quad + \frac{1}{\mu_0}\left\{ \left(DU_k^{T,0}-\J S\right) \frac{\p^2}{\J^2 B^2} \left( DU_m^0-\J S \right) + \right. \\
+   &\hspace{0.12\textwidth} \left. + DU_k^{T,1} \frac{\imath}{n} \dd{}{\psi} \left( \frac{\p^2}{\J^2 B^2} \left( DU_m^0- \J S \right) \right) \right\} \\
+   &\quad + \left\{ \frac{\sigma}{\J} \left( \imath \left(nq-m\right) U_k^{T,0} - \imath \left(nq-k\right) U_m^0 \right) + S \sigma - \right. \\
+   &\hspace{0.12\textwidth} \left. - U_k^{T,1} \frac{1}{n} \dd{}{\psi} \left( \frac{\sigma}{\J} \left(nq-m\right) \right) - 2 p' \kappa_g U_m^0  \right\} \\
+   &= \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left(DU_k^{0*}-\J S\right) \left(DU_m^{0}-\J S\right) + \frac{1}{\J} \dd{\sigma}{\theta} \left( U_k^{0*} + U_m^0 \right) + \\
+   &\quad + \frac{\sigma}{\J} \left( \imath \left(nq-m\right) U_k^{0*} - \imath \left(nq-k\right) U_m^{0} \right) - 2 p' \kappa_n + S \sigma + \\
+   &\quad + \frac{1}{\mu_0}\frac{\left(nq-k\right)\left(nq-m\right)}{\J^2 \p^2} \ ,
+ \end{aligned}\end{equation}
+ and some more terms equal to:
+ \begin{equation}\begin{aligned}
+   &\frac{1}{\J} \dd{\sigma}{\theta} \frac{1}{\J} \frac{\imath}{n} \dd{}{\psi} \left( U_k^{1*} \J \right) + U_k^{1*} \frac{\imath}{n} \dd{}{\psi} \left(\frac{1}{\J} \dd{\sigma}{\theta}\right) - \\
+   &\quad  - U_k^{1*} \frac{1}{n} \dd{}{\psi} \left( \frac{\sigma}{\J}\left(nq-m\right)\right) + \frac{DU_k^{1*}}{\mu_0} \frac{\imath}{n} \dd{}{\psi} \left( \frac{\p^2}{\J^2 B^2} \left(DU_m^0-\J S\right) \right) + \\
+   &\quad  + \frac{1}{\J} \frac{\imath}{n} \dd{}{\psi} \left(U_k^{1*} \J \right) \frac{\sigma}{\J} \imath \left(nq-m\right) + \\
+   &\quad  + \frac{1}{\J} \frac{\imath}{n} \dd{}{\psi}\left( DU_k^{1*} \J \right) \left(\frac{1}{\mu_0} \frac{\p^2}{\J^2 B^2} \left(DU_m^0-\J S\right) \right) \\
+  &= \frac{1}{\J}\frac{\imath}{n} \dd{}{\psi} \left( U_k^{1*} \left( \dd{\sigma}{\theta} + \sigma \imath \left(nq-m\right) \right) + DU_k^{1*} \frac{\p^2}{B^2} \left( \frac{DU_m^0}{\J} - S \right) \right) \ ,
+ \end{aligned}\end{equation}
+ which are proportional to the normal derivative of a part of the coefficient $PV_{k,m}^1$, to which the surface term $SV_{k,m}^0$ is proportional as well.
+
+ The coefficient $PV_{k,m}^1$ is given by
+ \begin{equation}\begin{aligned}
+  PV_{k,m}^1 &= \frac{1}{\mu_0}\left\{ \left( DU_k^{T,0} - \J S \right) \frac{\p^2}{\J^2 B^2} DU_m^1 + \right. \\
+   &\hspace{0.12\textwidth} + DU_k^{T,1} \frac{\p^2}{\J^2 B^2} \left( DU_m^0- \J S \right) + \\
+   &\hspace{0.12\textwidth} \left. + DU_k^{T,1} \frac{\imath}{n} \dd{}{\psi} \left( \frac{\p^2}{\J^2 B^2} DU_m^1 \right) \right\} \\
+   &\quad + \left\{ \frac{\sigma}{\J} \left( U_k^{T,1} \imath \left(nq-m\right) - U_m^1 \imath \left( nq-k\right) \right) - 2 p' \kappa_g U_m^1 \right\} \\
+   &\quad -2 \left\{ \vphantom{\dd{}{\psi}} \kappa_g p' U_k^{T,1} \right\} \\
+  &= \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left[ \left( DU_k^{0*} - \J S \right) DU_m^1 + \left( DU_m^{0} - \J S \right) DU_k^{1*} \right] \\
+   &\quad + \frac{1}{\J} \dd{\sigma}{\theta} \left(U_m^1 + U_k^{1*}\right) + \frac{\sigma}{\J} \left( U_k^{1*} \imath \left(nq-m\right) - U_m^1 \imath \left( nq-k\right) \right) \\
+   &\quad + \frac{1}{\mu_0}\frac{1}{\J} \frac{\imath}{n} \dd{}{\psi} \left( \frac{\p^2}{\J B^2} DU_m^1 DU_k^{1*} \right) \ ,
+ \end{aligned}\end{equation}
+ where the last term is proportional to the normal derivative of the coefficient $PV_{k,m}^2$. The other terms of $PV_{k,m}^1$ can be written as the sum of:
+ \begin{equation}
+  \widetilde{PV}_{k,m}^1 = \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left( DU_k^{0*} - \J S \right) DU_m^1 + \frac{U_m^1}{\J} \left(  \dd{\sigma}{\theta} - \sigma \imath \left( nq-k\right) \right) \ ,
+ \end{equation}
+ and its conjugate. Also, the surface term $PS_{k,m}^1$ is proportional to $PV_{k,m}^2$.
+
+
+ The coefficient $PV_{k,m}^2$ is given by
+ \begin{equation}\begin{aligned}
+  PV_{k,m}^2 &= \widetilde{PV}_{k,m}^2 = \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} DU_m^1 DU_k^{1*} \ ,
+ \end{aligned}\end{equation}
+ which cannot be simplified any further.
+
+ Bringing it all together results in the terms $PV_{k,m}^i$ stated in subsection \ref{subsec:minenergy}.
+

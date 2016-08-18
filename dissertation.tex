@@ -1,0 +1,72 @@
+\documentclass[11pt,openright]{book}
+%\documentclass[11pt,openright,draft]{book}
+
+\usepackage{standardsetup}
+
+%%% FOR SPEEDIER COMPILATION
+%%\includeonly{chapters/titlepage}
+
+\begin{document}
+
+\title{Three-dimensional peeling-ballooning theory in magnetic fusion devices}
+\date{2013-2016}
+\author{Toon Weyens}
+
+% FRONT MATTER
+\begin{frontenv}
+    \include{chapters/titlepage}
+
+    \include{chapters/abstract}
+
+    \include{chapters/ack}
+
+    \tableofcontents
+    \label{cha:toc}
+    \addcontentsline{toc}{chapter}{\nameref{cha:toc}}
+    \cleardoublepage
+
+    \listoffigures
+    \label{cha:lof}
+    \addcontentsline{toc}{chapter}{\nameref{cha:lof}}
+    \cleardoublepage
+    
+    \listoftables
+    \label{cha:lot}
+    \addcontentsline{toc}{chapter}{\nameref{cha:lot}}
+    \cleardoublepage
+
+    \include{chapters/symbollist}
+    \cleardoublepage
+\end{frontenv}
+
+% MAIN MATTER
+\begin{mainenv}
+    \include{chapters/introduction}
+    \cleardoublepage
+    
+    \include{chapters/theory}
+    \cleardoublepage
+    
+    \include{chapters/PB3D}
+    \cleardoublepage
+    
+    \include{chapters/app}
+    \cleardoublepage
+    
+    \include{chapters/summary}
+    \cleardoublepage
+    
+    \appendix
+    
+    %%\include{chapters/appendix1}
+    \cleardoublepage
+\end{mainenv}
+
+% BACK MATTER
+\begin{backenv}
+    \printbibliography[heading=bibintoc,title=References]
+    \cleardoublepage
+    
+    \printindex
+\end{backenv}
+\end{document}

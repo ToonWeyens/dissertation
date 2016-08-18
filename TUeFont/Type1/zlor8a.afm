@@ -1,0 +1,59 @@
+StartFontMetrics 2.0
+Comment Copyright Part of TUE Corporate Fonts.
+For exclusive use within Technische Universiteit Eindhoven only.
+The total number of real users may not exceed the maximum number of licensed users.
+Unauthorised use strictly prohibited.
+Comment Panose 0 0 4 0 0 0 0 0 0 0
+FullName TUE Logos VL
+FontName TUELogosVL
+FamilyName TUE Logos VL
+Weight normal
+Notice Copyright (c), 1999 by Visualogik Technology & Design. Exclusively produced for TUE. ALL RIGHTS RESERVED. This product is licensed, not sold. Unauthorised use prohibited. 
+IsFixedPitch false
+ItalicAngle 0.00
+FontBBox 0 -212 3999 784
+Ascender 784
+Descender -213
+XHeight 166
+CapHeight 342
+UnderlinePosition -200
+UnderlineThickness 100
+EncodingScheme AdobeStandardEncoding
+StartCharMetrics 35
+C -1 ; WX 0 ; N null ; B 0 0 0 0 ;
+C -1 ; WX 280 ; N CR ; B 0 0 0 0 ;
+C 32 ; WX 280 ; N space ; B 0 0 0 0 ;
+C 47 ; WX 78 ; N slash ; B 0 -33 78 171 ;
+C 48 ; WX 1 ; N zero ; B 0 0 0 0 ;
+C 49 ; WX 870 ; N one ; B 0 -1 1422 500 ;
+C 50 ; WX 3999 ; N two ; B 0 -101 3999 549 ;
+C 51 ; WX 1430 ; N three ; B 0 -101 1430 549 ;
+C 55 ; WX 579 ; N seven ; B 0 -14 792 784 ;
+C 56 ; WX 579 ; N eight ; B 0 -14 579 564 ;
+C 57 ; WX 579 ; N nine ; B 0 -14 579 564 ;
+C 95 ; WX 556 ; N underscore ; B 0 -125 556 -75 ;
+C 97 ; WX 2453 ; N a ; B 40 -27 2397 165 ;
+C 98 ; WX 1968 ; N b ; B 48 -4 1968 166 ;
+C 99 ; WX 3677 ; N c ; B 0 -47 3677 165 ;
+C 101 ; WX 2358 ; N e ; B 48 -4 2358 165 ;
+C 102 ; WX 1491 ; N f ; B 48 -46 1491 166 ;
+C 104 ; WX 3203 ; N h ; B 14 -27 2912 163 ;
+C 105 ; WX 3580 ; N i ; B 52 -47 3580 164 ;
+C 106 ; WX 1932 ; N j ; B 0 -115 1932 478 ;
+C 107 ; WX 3188 ; N k ; B 48 -4 3188 166 ;
+C 109 ; WX 3097 ; N m ; B 48 -42 3097 166 ;
+C 110 ; WX 3157 ; N n ; B 48 -4 3157 166 ;
+C 115 ; WX 3302 ; N s ; B 48 -42 3302 166 ;
+C 116 ; WX 3294 ; N t ; B 48 -42 3294 165 ;
+C 119 ; WX 2801 ; N w ; B 48 -42 2801 166 ;
+C 149 ; WX 280 ; N bullet ; B 83 199 197 311 ;
+C 182 ; WX 611 ; N paragraph ; B 72 -212 540 700 ;
+C 172 ; WX 633 ; N logicalnot ; B 51 169 581 410 ;
+C 160 ; WX 140 ; N nbspace ; B 0 0 0 0 ;
+C 164 ; WX 712 ; N currency ; B 67 45 645 623 ;
+C 183 ; WX 280 ; N middot ; B 83 199 197 311 ;
+C -1 ; WX 939 ; N apple ; B 80 0 859 779 ;
+C -1 ; WX 280 ; N dotaccent ; B 83 199 197 311 ;
+C -1 ; WX 722 ; N reference ; B 11 -207 646 718 ;
+EndCharMetrics
+EndFontMetrics
