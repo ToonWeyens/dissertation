@@ -3,6 +3,9 @@
 
 \usepackage{standardsetup}
 
+% Cannot put this in standardsetup
+\usetikzlibrary{shapes,arrows,chains}
+
 %%% FOR SPEEDIER COMPILATION
 %%\includeonly{chapters/titlepage}
 
@@ -44,6 +47,9 @@
     \include{chapters/introduction}
     \cleardoublepage
     
+    \include{chapters/overview}
+    \cleardoublepage
+    
     \include{chapters/theory}
     \cleardoublepage
     
@@ -53,7 +59,7 @@
     \include{chapters/app}
     \cleardoublepage
     
-    \include{chapters/summary}
+    \include{chapters/conclusions}
     \cleardoublepage
     
     \appendix
