@@ -1,0 +1,112 @@
+\begin{theindex}
+
+  \item ballooning mode, \hyperpage{9}
+  \item ballooning transform, \hyperpage{10}
+  \item Boltzmann equation, \hyperpage{18}
+  \item Braginskii equations, \hyperpage{20}
+
+  \indexspace
+
+  \item CAS3D, \hyperpage{14}
+  \item CASTOR, \hyperpage{14}
+  \item closure, \hyperpage{19}
+  \item current-driven mode, \hyperpage{27}
+  \item curvature, \hyperpage{32}
+  \item cyclotron motion, \hyperpage{3}
+
+  \indexspace
+
+  \item edge, \hyperpage{9}
+  \item Edge Localized Mode, \hyperindexformat{\see {ELM}}{11}
+  \item Eikonal, \hyperpage{8}
+  \item ELITE, \hyperpage{11}
+  \item ELM, \hyperpage{11}
+  \item energy principle, \hyperpage{22}
+  \item equilibrium, \hyperpage{6}
+  \item essential boundary conditions, \hyperpage{30}
+  \item extended energy principle, 
+		\hyperindexformat{\see {energy principle}}{7}
+
+  \indexspace
+
+  \item field-line average, \hyperpage{44}
+  \item fluid approach, \hyperpage{4}
+  \item fluted perturbation, \hyperpage{7}, \hyperpage{32}
+  \item flux coordinates, \hyperpage{31}
+  \item flux surface, \hyperpage{5}
+  \item force formalism, \hyperpage{6}
+  \item Fourier representation, \hyperpage{35}
+
+  \indexspace
+
+  \item H-mode, \hyperpage{11}
+  \item high confinement, \hyperindexformat{\see {H-mode}}{11}
+  \item high-$n$, \hyperpage{7}
+  \item hot plasma, \hyperpage{18}
+
+  \indexspace
+
+  \item JOREK, \hyperpage{14}
+
+  \indexspace
+
+  \item kinetic theory, \hyperpage{19}
+
+  \indexspace
+
+  \item L-mode, \hyperpage{11}
+  \item linearization, \hyperpage{5}
+  \item Liouville's theorem, \hyperpage{18}
+  \item low confinement, \hyperindexformat{\see {L-mode}}{11}
+
+  \indexspace
+
+  \item magnetic field, \hyperpage{31}
+  \item magnetohydrodynamics, \hyperpage{4}
+  \item Mercier criterion, \hyperpage{9}
+  \item MHD, \hyperpage{21}
+  \item MISHKA, \hyperpage{14}
+
+  \indexspace
+
+  \item normal direction, \hyperpage{5}
+  \item normal mode analysis, \hyperpage{6}
+
+  \indexspace
+
+  \item parallel current, \hyperpage{30}
+  \item peeling mode, \hyperpage{9}
+  \item perturbation, \hyperpage{6}
+  \item phase space, \hyperpage{18}
+  \item plasma perturbation, \hyperpage{31}
+  \item plasma potential energy, \hyperpage{30}
+  \item pressure-driven mode, \hyperpage{27}
+
+  \indexspace
+
+  \item Rayleigh quotient, \hyperpage{23}, \hyperpage{30}
+  \item resonant magnetic perturbation, 
+		\hyperindexformat{\see {RMP}}{11}
+  \item RMP, \hyperpage{11}
+
+  \indexspace
+
+  \item Saha ionization equation, \hyperpage{18}
+  \item scale analysis, \hyperpage{5}
+  \item shear, \hyperpage{31}
+  \item short wavelength, \hyperindexformat{\see {high-$n$}}{7}
+  \item stellarator, \hyperpage{3}
+
+  \indexspace
+
+  \item TBM, \hyperpage{13}
+  \item TERPSICHORE, \hyperpage{14}
+  \item test blanket module, \hyperindexformat{\see {TBM}}{13}
+  \item tokamak, \hyperpage{3}
+
+  \indexspace
+
+  \item vacuum, \hyperpage{42}
+  \item vacuum potential energy, \hyperpage{42}
+
+\end{theindex}
