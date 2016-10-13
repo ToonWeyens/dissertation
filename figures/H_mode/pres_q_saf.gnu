@@ -14,7 +14,7 @@ show margin
 set nokey
 set yzeroaxis
 set xlabel "$s \\left[ \\hphantom{.}\\right]$"
-set ylabel "$p \\left[ \\text{pa} \\right]$"
+set ylabel "$p \\left[ \\text{kpa} \\right]$"
 set y2label "$q \\left[ \\hphantom{.}\\right]$"
 
 scale_fac_pres=1000
@@ -53,16 +53,16 @@ stats "Data/pres_0.4.dat" using 2 nooutput name 'Y_04_'
 stats "Data/pres_0.3.dat" using 2 nooutput name 'Y_03_'
 
 set xrange [-0.1:1]
-set label sprintf("%.1f", 4.0) at -0.06,Y_40_max/scale_fac_pres center
-set label sprintf("%.1f", 2.0) at -0.06,Y_20_max/scale_fac_pres center
-set label sprintf("%.1f", 1.5) at -0.06,Y_15_max/scale_fac_pres center
-set label sprintf("%.1f", 1.0) at -0.06,Y_10_max/scale_fac_pres center
-#set label sprintf("%.1f", 0.8) at -0.06,Y_08_max/scale_fac_pres center
-set label sprintf("%.1f", 0.7) at -0.06,Y_07_max/scale_fac_pres center
-#set label sprintf("%.1f", 0.6) at -0.06,Y_06_max/scale_fac_pres center
-set label sprintf("%.1f", 0.5) at -0.06,Y_05_max/scale_fac_pres center
-#set label sprintf("%.1f", 0.4) at -0.06,Y_04_max/scale_fac_pres center
-set label sprintf("%.1f", 0.3) at -0.06,Y_03_max/scale_fac_pres center
+set label sprintf("%.1f", 4.0) at -0.045,Y_40_max/scale_fac_pres center
+set label sprintf("%.1f", 2.0) at -0.045,Y_20_max/scale_fac_pres center
+set label sprintf("%.1f", 1.5) at -0.045,Y_15_max/scale_fac_pres center
+set label sprintf("%.1f", 1.0) at -0.045,Y_10_max/scale_fac_pres center
+#set label sprintf("%.1f", 0.8) at -0.045,Y_08_max/scale_fac_pres center
+set label sprintf("%.1f", 0.7) at -0.045,Y_07_max/scale_fac_pres center
+#set label sprintf("%.1f", 0.6) at -0.045,Y_06_max/scale_fac_pres center
+set label sprintf("%.1f", 0.5) at -0.045,Y_05_max/scale_fac_pres center
+#set label sprintf("%.1f", 0.4) at -0.045,Y_04_max/scale_fac_pres center
+set label sprintf("%.1f", 0.3) at -0.045,Y_03_max/scale_fac_pres center
 
 set xtics 0,0.2,1 nomirror
 set ytics 0,10,40 nomirror

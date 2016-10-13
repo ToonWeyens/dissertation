@@ -31,11 +31,12 @@ maxZ = amax(Z)
 fig = figure(size=(2590,1920),bgcolor=(1,1,1))
 
 for j in range(0,dims[2]):
-    mesh(X[:,:,j],Y[:,:,j],Z[:,:,j],vmin=minZ,vmax=maxZ,color=(0,0,0.4),figure=fig)
+    mesh(X[:,:,j],Y[:,:,j],Z[:,:,j],vmin=minZ,vmax=maxZ,color=(0.8,0.8,0.8),figure=fig)
 #outline()
 #colorbar()
 #axes()
 view(distance=3,azimuth=45,elevation=90)
+savefig('last_fs_Hmode.png')
 def pause():
     programPause = raw_input("Paused. Press enter...")
-pause()
+#pause()

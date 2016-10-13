@@ -2199,8 +2199,11 @@
     <bcf:citekey order="140">mikhailovskii1997optimization</bcf:citekey>
     <bcf:citekey order="141">goedbloed2010advanced</bcf:citekey>
     <bcf:citekey order="142">weyens2014theory</bcf:citekey>
-    <bcf:citekey order="143">dewar1998stellaratorsymmetry</bcf:citekey>
-    <bcf:citekey order="144">hirshman1983vmec</bcf:citekey>
+    <bcf:citekey order="143">saibene2007dimensionless</bcf:citekey>
+    <bcf:citekey order="144">dewar1998stellaratorsymmetry</bcf:citekey>
+    <bcf:citekey order="145">hirshman1983vmec</bcf:citekey>
+    <bcf:citekey order="146">weyens2014theory</bcf:citekey>
+    <bcf:citekey order="147">sanchez2000cobra</bcf:citekey>
   </bcf:section>
   <bcf:sortlist section="0" name="anyt/global" type="entry" sortscheme="anyt" sortnamekeyscheme="global">
   <bcf:sorting>
