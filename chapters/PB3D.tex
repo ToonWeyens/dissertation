@@ -2,15 +2,14 @@
 \label{cha:PB3D}
 
 \begin{displayquote}\itshape
-ADD THE PERMISSION HERE !!!!!!!!!!!!!!!! The typography has been adapted to the style of this document
+This paper has been accepted for publication in the Journal of Computational Physics and the preprint is reproduced here. The typography has been adapted to the style of this document
 \end{displayquote}
-!!!!!!! FORMAT NOT YET OPTIMIZED. WAITING FOR RESPONSE FROM EDITOR !!!!!
 
 \startchap{In} chapter \ref{cha:theory}, ideal linear high-n theory for \D{3} edge toroidal magnetic configurations has been created, with the end result being a coupled set of second-order ordinary linear differential equations in the normal components of the Fourier modes, containing an eigenvalue. The solution of this system of equations has to be done through numerical means. This is where the new numerical code \textbf{PB3D} (\textbf{P}eeling-\textbf{B}allooning in \textbf{3}-\textbf{D}) comes into play.
 
 This chapter describes how the PB3D code has been designed and implemented. It serves to illustrate the numerical aspects as well, such as the algorithms that were used. Furthermore, the various external libraries are mentioned, of which use is made. All of this is explained through the vision of creating a dedicated, fast code.
 
-Finally, a first small example of the applicability of the code is presented, that serves as a first indication for the usefulness of being able to simulate \D{3} aspects.
+Finally, a first example of the applicability of the code is presented, that serves as a first indication for the usefulness of being able to simulate \D{3} aspects.
 
 \clearpage
 
@@ -22,30 +21,37 @@ A new numerical code \textbf{PB3D} (\textbf{P}eeling-\textbf{B}allooning in \tex
 \textit{keywords:}
 PB3D; ideal linear MHD stability; peeling-ballooning; high-$n$; edge; \D{3}
 
-\section{Introduction}\label{sec:intro}
+\section{Introduction}\label{sec:intro_PB3D}
 %In this section, general ideas necessary for the understanding and situation of the current work are discussed. In a first subsection, the topic concerns some properties of high-$n$ ideal linear MHD. This is then followed by the second subsection where the situation of the work is looked at by considering limitations of current approaches and alternatives.
 
 %\subsection{High-$n$ ideal linear MHD}
-Magnetohydrodynamics (MHD) theory is a mathematically convenient and widely used tool in the study of hot plasmas, such as the ones appearing in toroidal magnetic confinement devices, such as tokamaks and stellarators, even in regions in parameter space where, stricly speaking, the assumptions on which it is based are less valid. Nonetheless, MHD instabilities often lead to a rather hard limit on the stability of toroidal plasma configurations. Hence, it is important to study MHD in detail and the topic of interest in this work is the global ideal linear intermediate-to-high-$n$ MHD stability of edge \D{3} toroidal equilibrium configurations\footnote{In the remainder of this work, the term ``high-$n$'' is understood to include ``intermediate-$n$`` as well.}, where the so-called \textit{peeling-ballooning modes} are among the most important. Among other things, these modes have been shown to be a prime candidate to explain the periodic outbursts observed experimentally, called ELMs \cite{wilson2002elite}, which can cause large power fluxes to the components in fusion devices and detoriate plasma confinement \cite{Loarte2014ELMs}.
+Magnetohydrodynamics (MHD) theory is a mathematically convenient and widely used tool in the study of hot plasmas, such as the ones appearing in toroidal magnetic confinement devices, such as tokamaks and stellarators, even in regions in parameter space where, stricly speaking, the assumptions on which it is based are less valid. Nonetheless, MHD instabilities often lead to a rather hard limit on the stability of toroidal plasma configurations. Hence, it is important to study MHD in detail and the topic of interest in this work is the global ideal linear intermediate-to-high-$n$ MHD stability of edge \D{3} toroidal equilibrium configurations, where $n$ is a measure of localization of the instabilities around the magnetic field lines.
 
-The reason for using the high-$n$ assumption (also called ``short-wavelength''), is that the resulting modes can be easily excited and can grow quickly, while at the same time spanning a large fraction of the plasma cross-section, which can give them the power to couple energy from the hot plasma core to the cold surface \cite[sec. 7]{Greene1968Interchange}. The high-$n$ assumption was pioneered theoretically some time ago in the bulk plasma of axisymmetric configurations \cite{Connor1979ballooning}, after which it was extended to edge configurations \cite{connor1998ballooningext}, and also to bulk \D{3} configurations \cite{dewar1983ballooning}. An important common aspect of these theories, however, is that they all make use of Eikonal formulations for the spatial behavior (and normal modes for the time behavior) of the perturbation vector $\vec{\xi}\left(\vec{r},t\right)$ of the form
+The reason for focusing on the high-$n$ assumption (also called ``short-wavelength''), is that the resulting modes can be easily excited and can grow quickly, while at the same time spanning a large fraction of the plasma cross-section, which can give them the power to couple energy from the hot plasma core to the cold surface \cite[sec. 7]{Greene1968Interchange}. However, modes with more intermediate $n$ numbers can also be important.
+The so-called \textit{peeling-ballooning modes}, for example, are among the most important instabilities, where peeling modes have a distinct intermediate-$n$ nature, whereas ballooning modes are described accurately through high-$n$ theory. Among other things, they have been shown to be a prime candidate to explain the periodic outbursts observed experimentally, called ELMs \cite{wilson2002elite}, which can cause large power fluxes to the components in fusion devices and detoriate plasma confinement \cite{Loarte2014ELMs}.
+
+Here, the term intermediate-to-high-$n$ therefore refers to an expansion in the parameter $n$ accurate not just up to leading order in $n$, but also to second order. To preserve clarity, furthermore, in the remainder of this work, the term ``high-$n$'' is understood to include ``intermediate-$n$`` as well.
+
+The high-$n$ assumption was pioneered theoretically some time ago in the bulk plasma of axisymmetric configurations \cite{Connor1979ballooning}, after which it was extended to edge configurations \cite{connor1998ballooningext}, and also to bulk \D{3} configurations \cite{dewar1983ballooning}. An important common aspect of these theories, however, is that they all make use of Eikonal formulations for the spatial behavior (and normal modes for the time behavior) of the perturbation vector $\bm{\xi}\left(\vec{r},t\right)$ of the form
 \begin{equation}
-    \vec{\xi} \left(\vec{r},t\right) = \vec{\xi} \left(\vec{r}\right) e^{\imath \omega t} = \oldhat{\vec{\xi}}\left(\vec{r}\right) e^{\imath n S\left(\vec{r}\right)} e^{\imath \omega t} \ ,
+    \bm{\xi} \left(\vec{r},t\right) = \bm{\xi} \left(\vec{r}\right) e^{\imath \omega t} = \oldhat{\bm{\xi}}\left(\vec{r}\right) e^{\imath n S\left(\vec{r}\right)} e^{\imath \omega t} \ ,
 \end{equation}
 where $\omega$ is the (complex) frequency of the normal mode and $S$ is the Eikonal, defined through
 \begin{equation}
     \B \cdot \nabla S = 0 \ ,
 \end{equation}
-with $\B$ the magnetic field, which through the large factor $n$ decouples the derivatives into a slow derivative parallel to the magnetic field and a fast derivative perpendicular to it. Subsequently, through judicious choices of the form and behavior of the amplitude $\oldhat{\vec{\xi}}$, this carries on to decoupling of the MHD equations in different orders. Finally, the lowest order is then decoupled for the flux surfaces, and yields an ordinary differential equation\footnote{Or possibly a set of two if the plasma is compressible. \cite{dewar1983ballooning}}, usually known as the \textit{ballooning equation}, that describes the stability for every flux surface separately. Higher orders typically yield the shape of the amplitude function $\hat{\vec{\xi}}$.
+with $\B$ the magnetic field, which through the large factor $n$ decouples the derivatives into a slow derivative parallel to the magnetic field and a fast derivative perpendicular to it. Subsequently, through judicious choices of the form and behavior of the amplitude $\oldhat{\bm{\xi}}$, this carries on to decoupling of the MHD equations in different orders. Finally, the lowest order is then decoupled for the flux surfaces, and yields an ordinary differential equation\footnote{Or possibly a set of two if the plasma is compressible. \cite{dewar1983ballooning}}, usually known as the \textit{ballooning equation}, that describes the stability for every flux surface separately. Higher orders typically yield the shape of the amplitude function $\hat{\bm{\xi}}$.
 
 %\subsection{Eikonal limitations}
 For a full description of a general high-$n$ mode, however, an Eikonal cannot be used easily, as it suffers from important limitations, such as the lack of periodicity \cite{hazeltine2003plasma} which makes it difficult to reconstruct periodic solutions, the assumed shapes for the perturbation amplitudes, and the difficulty of treating the cases in which the edge of the plasma is perturbed.
 
-Because of these reasons, as an alternative, general Fourier modes of the form $\sim \oldhat{\vec{\xi}}\left(\psi\right) \exp{\left[n \zeta - m \theta\right]}$ can be used instead in a $\left(\psi,\theta,\zeta\right)$ coordinate system with $\psi$ a flux coordinate and $\theta$ poloidal and $\zeta$ toroidal angles. A flux coordinate is a function that monotomously varies accross the nested flux surfaces of ideal plasmas (i.e.\ without resistivity), such as enclosed volume or flux; and it is convenient to deform the angular coordinates so that the magnetic field becomes straight \cite{boozer2005review}. Furthermore, the correct treatment of edge-perturbed plasmas is also possible, through formally considering the toroidal system as the union of the plasma and a surrounding vacuum, connected by an edge that in theory can support a jump in the magnetic field through a skin current, and by investigating the perturbed potential and kinetic energy of the whole system; a strategy refered to as the \textit{extended energy principle} \cite{goedbloed2004principles}.
+Because of these reasons, as an alternative, general Fourier modes of the form $\sim \oldhat{\bm{\xi}}\left(\psi\right) \exp{\left[n \zeta - m \theta\right]}$ can be used instead in a $\left(\psi,\theta,\zeta\right)$ coordinate system with $\psi$ a flux coordinate and $\theta$ poloidal and $\zeta$ toroidal angles. A flux coordinate is a function that monotomously varies accross the nested flux surfaces of ideal plasmas (i.e.\ without resistivity), such as enclosed volume or flux; and it is convenient to deform the angular coordinates so that the magnetic field becomes straight \cite{boozer2005review}. Furthermore, the correct treatment of edge-perturbed plasmas is also possible, through formally considering the toroidal system as the union of the plasma and a surrounding vacuum, connected by an edge that in theory can support a jump in the magnetic field through a skin current, and by investigating the perturbed potential and kinetic energy of the whole system; a strategy refered to as the \textit{extended energy principle} \cite{goedbloed2004principles}.
 
-For axisymmetric equilibria, this was the approach followed by the numerical code ELITE \cite{wilson2002elite}. In PB3D the approach is more general, as full \D{3} configurations are considered, and when they are restricted to axisymmetry, this leads to the same range of validity as ELITE. In \D{3}, one would expect greater complexity and computational requirements, but an important finding of the theory behind PB3D \cite{weyens2014theory}, is that the numerical problem to be solved is not substantially more complex than that for the axisymmetric case, as the fluted (see subsec. \ref{subsec:B_and_perturb}) high-$n$ nature of the modes leads naturally to a separation of scales that reduces the dimension of the problem by one.  
+For axisymmetric equilibria, this was the approach followed by the numerical code ELITE \cite{wilson2002elite}. In PB3D the approach is more general, as full \D{3} configurations are considered, and when they are restricted to axisymmetry, this leads to the same range of validity as the original ELITE\footnote{ELITE has recently been extended to include a higher order in the expansion in $n$, not yet present in the PB3D theory.}. In \D{3}, one would expect greater complexity and computational requirements, but an important finding of the theory behind PB3D \cite{weyens2014theory}, is that the numerical problem to be solved is not substantially more complex than that for the axisymmetric case, as the fluted (see subsec. \ref{subsec:B_and_perturb}) high-$n$ nature of the modes leads naturally to a separation of scales that reduces the dimension of the problem by one.  
 
-Apart from this, to motivate the search for a \D{3} solution, some examples of \D{3} configurations include the breaking of axisymmetry, such as due to the usage of ferromagnetic Tritium Breeder Modules in ITER, discrete toroidal field coils in tokamaks that introduce a toroidal field ripple, or axisymmetry-breaking resonance magnetic perturbation (RMP) coils for ELM control that work by explicitely breaking axisymmetry. Additionally, there exist also fully \D{3} configurations such as stellarators, that can also suffer from instability issues.
+Apart from this, to motivate the search for a \D{3} solution, some examples of \D{3} configurations include the breaking of axisymmetry, such as due to the usage of ferromagnetic Tritium Breeder Modules in ITER, discrete toroidal field coils in tokamaks that introduce a toroidal field ripple, or axisymmetry-breaking resonance magnetic perturbation (RMP) coils for ELM control that work by explicitely breaking axisymmetry. Recently, these topics have started attracting ample interest, and mostly so for the RMP coils, as ELM control is becoming very important in the next-generation tokamaks such as ITER.
+
+In \cite{chapman2013towardsunderstanding}, for example, the \D{3} corrugation of the plasma edge was identified as one of the key ingredients in the mechanism of ELM control through RMPs, (the simulation of which is a task for which PB3D would be very well suited). As an alternative to full \D{3} treatments, perturbative approaches to \D{3} effects were used in both \cite{helander2013perturbation} and \cite{hegna2014perturbation}, where the former is geared mostly towards configurations with magnetic islands, and the latter towards \D{3} modifications of otherwise axisymmetric equilibria. Finally, work with the CAS3D code that is able to perform \D{3} stability analysis, but which does not employ the high-$n$ assumption, was presented already in \cite{nuhrenberg1996wendelstein}. That research was geared towards stellarators, which are fully \D{3} configurations, that can also suffer from instability issues, and where perturbative approaches are not possible.
 
 After this introduction to and situation of the current work, the theoretical model derived in \cite{weyens2014theory} is shortly summarized in the next section. Subsequently, in sec. \ref{sec:numerics}, numerical aspects of the new PB3D code, such as the discretization methods and employed algorithms, are discussed. Following this, in sec. \ref{sec:verification} information is given about the verification of PB3D, making use of comparisons with numerical codes MISHKA \cite{mikhailovskii1997optimization} and COBRA \cite{sanchez2000cobra}, as well as checks on physical consistency. Finally, in sec. \ref{sec:sum}, a summary follows.
 
@@ -54,27 +60,27 @@ The theoretical model on which the PB3D code is based, was developed in \cite{we
 
 \subsection{Extended energy principle}
 As discussed in the previous section, the extended principle is used for normal modes with frequency $\omega$. This leads to expressions for the perturbed potential and kinetic energy for the system composed of plasma connected to surrounding vacuum at the plasma edge. It is advantageous to make use of the \textit{Rayleigh Quotient} formulation which identifies eigenvalues $\omega^2$ of the normal modes with stationary values of the quotient $\Lambda$, defined as the ratio of perturbed potential and kinetic energy:
-\begin{equation}\label{eq:rayleigh}
-    \Lambda\left[\vec{\xi},\vec{Q}_\text{v}\right] \equiv \frac{\delta W\left[\vec{\xi},\vec{Q}_\text{v}\right]}{K \left[\vec{\xi}\right]} \equiv \frac{\delta W_\text{p} \left[\vec{\xi}\right] + \delta W_\text{s} \left[\vec{\xi} \right] + \delta W_\text{v} \left[\vec{Q}_\text{v}\right]}{\frac{1}{2}\int_{\text{p}} \rho \left|\vec{\xi}\right|^2 \d{\vec{r}}} \ ,
+\begin{equation}\label{eq:rayleigh_PB3D}
+    \Lambda\left[\bm{\xi},\vec{Q}_\text{v}\right] \equiv \frac{\delta W\left[\bm{\xi},\vec{Q}_\text{v}\right]}{K \left[\bm{\xi}\right]} \equiv \frac{\delta W_\text{p} \left[\bm{\xi}\right] + \delta W_\text{s} \left[\bm{\xi} \right] + \delta W_\text{v} \left[\vec{Q}_\text{v}\right]}{\frac{1}{2}\int_{\text{p}} \rho \left|\bm{\xi}\right|^2 \d{\vec{r}}} \ ,
 \end{equation}
-where $\rho$ is the plasma mass density and $\vec{\xi}$ and $\vec{Q}_\text{v}$ are the plasma, respectively the vacuum magnetic field perturbation, and where it is illustrated that the perturbed potential energy is composed of parts corresponding to the plasma (subscript p), the edge surface (s) and the surrounding vacuum (v):
-\begin{equation}\label{eq:deltaW_V_standard}
+where $\rho$ is the plasma mass density and $\bm{\xi}$ and $\vec{Q}_\text{v}$ are the plasma, respectively the vacuum magnetic field perturbation, and where it is illustrated that the perturbed potential energy is composed of parts corresponding to the plasma (subscript p), the edge surface (s) and the surrounding vacuum (v):
+\begin{equation}\label{eq:deltaW_V_standard_PB3D}
     \left\{\begin{aligned}
-        \delta W_\text{p} \left(\vec{\xi}\right) &= \frac{1}{2} \int_\text{p} \d{\vec{r}} \left[ \frac{\left| \vec{Q} \right|^2}{\mu_0} - {\vec\xi}^* \cdot \vec{J}\times\vec{Q}   + \gamma p \left| \nabla \cdot {\vec \xi} \right|^2 + \left({\vec\xi} \cdot\nabla p\right) \nabla \cdot {\vec\xi}^* \right] \\ 
-        \delta W_\text{s} \left(\vec{\xi} \right) &= \frac{1}{2} \int_\text{s} \d{S} \left[ \left|\vec{n} \cdot \vec{\xi}  \right|^2 \vec{n} \cdot  \left\llbracket \nabla \left( \mu_0 p + \frac{B^2}{2} \right)  \right\rrbracket \right]_\text{s} \\
+        \delta W_\text{p} \left(\bm{\xi}\right) &= \frac{1}{2} \int_\text{p} \d{\vec{r}} \left[ \frac{\left| \vec{Q} \right|^2}{\mu_0} - {\vec\xi}^* \cdot \vec{J}\times\vec{Q}   + \gamma p \left| \nabla \cdot {\vec \xi} \right|^2 + \left({\vec\xi} \cdot\nabla p\right) \nabla \cdot {\vec\xi}^* \right] \\ 
+        \delta W_\text{s} \left(\bm{\xi} \right) &= \frac{1}{2} \int_\text{s} \d{S} \left[ \left|\vec{n} \cdot \bm{\xi}  \right|^2 \vec{n} \cdot  \left\llbracket \nabla \left( \mu_0 p + \frac{B^2}{2} \right)  \right\rrbracket \right]_\text{s} \\
         \delta W_\text{v} \left(\vec{Q}_\text{v}\right)&= \frac{1}{2} \int_\text{v} \d{\vec{r}} \left[ \frac{ \left| \vec{Q}_\text{v} \right|^2 }{\mu_0} \right] \ .
     \end{aligned}\right.
 \end{equation} 
 Here, $\vec{J}$ is the plasma current, defined through $\mu_0 \vec{J} = \nabla \times \B$, $p$ is the plasma pressure, $\gamma$ the adiabatic constant, $\vec{n}$ the unit vector normal to the plasma edge surface and the quantity $\vec{Q}$ is the perturbation of the magnetic field
 \begin{equation}
-    \vec{Q} = \nabla \times \left( \vec{\xi} \times \B \right) \ . 
+    \vec{Q} = \nabla \times \left( \bm{\xi} \times \B \right) \ . 
 \end{equation}
 An advantage of the generalized energy principle, is that the perturbations only need to satisfy the \textit{essential boundary conditions}
-\begin{equation}\label{eq:essentialBC}
+\begin{equation}\label{eq:essentialBC_PB3D}
  \left\{
   \begin{aligned}
-   & \vec{\xi} \ \text{regular} & \text{(on p)} \ , \\
-   & \vec{n}\cdot \nabla \times \left( \vec{\xi} \times \B_\text{v} \right) = \vec{n}\cdot \vec{Q}_\text{v} & \text{(on s)} \ , \\
+   & \bm{\xi} \ \text{regular} & \text{(on p)} \ , \\
+   & \vec{n}\cdot \nabla \times \left( \bm{\xi} \times \B_\text{v} \right) = \vec{n}\cdot \vec{Q}_\text{v} & \text{(on s)} \ , \\
    & \vec{n} \cdot \vec{Q}_\text{v} = 0 & \text{(on exterior wall)} \ ,
   \end{aligned}
  \right. 
@@ -83,7 +89,7 @@ as the natural boundary conditions are already taken into account automatically.
 
 \subsection{Magnetic field and Fourier modes}\label{subsec:B_and_perturb}
 Fourier modes are used in the angular coordinates $\theta$ and $\zeta$, which in this work are chosen so that the magnetic field
-\begin{equation}\label{eq:B_flux}
+\begin{equation}\label{eq:B_flux_PB3D}
     \B = \nabla \zeta \times \nabla \psi + q(\psi) \nabla \psi \times \nabla \theta \ ,
 \end{equation}
 appears straight with its pitch constant on each flux surface and given by the \textit{safety factor} $q\left(\psi\right) = \frac{\d{\zeta}}{\d{\theta}}$, with as flux coordinate the scaled enclosed poloidal flux $\psi = \frac{\psi_\text{pol}}{2\pi}$. To further simplify the situation, the toroidal coordinate, is replaced by the \textit{field line label} $\alpha = \zeta - q \theta$, the resulting magnetic field being proportional to the covariant unit vector in the $\theta$ direction:
@@ -92,13 +98,13 @@ appears straight with its pitch constant on each flux surface and given by the \
 \end{equation}
 with $\J$ the Jacobian, which is why $\theta$ is called the \textit{parallel coordinate} or \textit{magnetic coordinate}.\footnote{This is the for the case when the enclosed poloidal flux is used as normal coordinate. If the toroidal flux is used, the parallel coordinate is not $\theta$ but $\zeta$. PB3D is capable of this, but the rest of the discussion is limited to using the poloidal flux as normal coordinate.} In the resulting $\left(\alpha,\psi,\theta\right)$ coordinate system, the Fourier modes then have the form:
 \begin{equation}\label{eq:Fourier}
-    \vec{\xi}\left(\alpha,\psi,\theta\right) = \oldhat{\vec{\xi}}\left(\psi\right) e^{\imath \left[ \left(nq-m\right) \theta - n \alpha \right]} \ .
+    \bm{\xi}\left(\alpha,\psi,\theta\right) = \oldhat{\bm{\xi}}\left(\psi\right) e^{\imath \left[ \left(nq-m\right) \theta - n \alpha \right]} \ .
 \end{equation}
 
 From basic stability considerations, it can be seen that acceptable high-$n$ modes must be \textit{fluted} \cite[sec. 8.11]{freidberg1987MHD}, meaning that their parallel dependence should be of the same order as the equilibrium variations, as opposed to their fast perpendicular dependence. The introduction of the $\alpha$ coordinate then leads to a natural separation of these two length scales that decouples the modes that belong to different field lines as is illustrated in \cite[fig. 1]{weyens2014theory}. This is expressed in the exponent of eq. \ref{eq:Fourier} through the condition $\frac{nq-m}{n} \ll 1$.
 
 \subsection{Minimized perturbed energy}
-Employing the Fourier form of the perturbations of eq. \ref{eq:Fourier} in the expressions for the perturbed energies of eqs. \ref{eq:deltaW_V_standard}, through the analytical minimization of certain stabilizing term the different components of the perturbation can all be written in terms of the normal component $X = \nabla \psi \cdot \vec{\xi}$, and through the decoupling of modes belonging to different field lines, the mode vector of the perturbation, $\vec{X} = \left(X_1 ,X_2 , \ldots, X_M \right)^T$ contains only $M$ components due to the $\theta$ dimension. The resulting expressions for the perturbed plasma potential and kinetic potential then reduce to integrals over $\psi$ of bilinear form relating the vector of the modes of $\vec{\xi}$ to the perturbed energies:
+Employing the Fourier form of the perturbations of eq. \ref{eq:Fourier} in the expressions for the perturbed energies of eqs. \ref{eq:deltaW_V_standard_PB3D}, through the analytical minimization of certain stabilizing term the different components of the perturbation can all be written in terms of the normal component $X = \nabla \psi \cdot \bm{\xi}$, and through the decoupling of modes belonging to different field lines, the mode vector of the perturbation, $\vec{X} = \left(X_1 ,X_2 , \ldots, X_M \right)^T$ contains only $M$ components due to the $\theta$ dimension. The resulting expressions for the perturbed plasma potential and kinetic potential then reduce to integrals over $\psi$ of bilinear form relating the vector of the modes of $\bm{\xi}$ to the perturbed energies:
 \begin{align}
     \delta W_\text{p} &= \frac{1}{2} \int_\text{v} \vec{X}^* \overline{\mtx{P}} \vec{X} \d{\psi} \ , \label{eq:P_perturb} \\
     K &= \frac{1}{2} \int_\text{v} \vec{X}^* \overline{\mtx{K}} \vec{X} \d{\psi} \ ,  \label{eq:K_perturb}
@@ -136,10 +142,11 @@ with the primes indicating normal derivatives. With $k=1\ldots M$ and $m=1\ldots
 Expressions for the elements of the tensors $P_{k,m}^j$, pertaining to the plasma potential energy $\delta W_\text{p}$, and $K_{k,m}^j$, to the plasma kinetic energy $K$ are given for $j=0\ldots 2$ by:
 \begin{equation}\label{eq:PV}
  \left\{\begin{aligned}
-    P_{k,m}^0 &= \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left(DU_k^{0*}-\J S - \mu_0 \sigma \frac{\J B^2}{\p^2}\right) \left(DU_m^{0}-\J S - \mu_0 \sigma \frac{\J B^2}{\p^2}\right) \\
+    P_{k,m}^0 &= \frac{1}{\mu_0} \frac{\p^2}{\J^2 B^2} \times \\
+    &\quad \times \left(DU_k^{0*}-\J S - \mu_0 \sigma \frac{\J B^2}{\p^2}\right) \left(DU_m^{0}-\J S - \mu_0 \sigma \frac{\J B^2}{\p^2}\right) \\
     &\quad - \frac{\sigma}{\J} \left( \J S + \mu_0 \sigma \frac{\J B^2}{\p^2} \right)+ \frac{\left(nq-k\right)\left(nq-m\right)}{\mu_0 \J^2 \p^2} - 2 p' \kappa_n \\
     P_{k,m}^1 &= \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} \left( DU_k^{0*} - \J S - \mu_0 \sigma \frac{\J B^2}{\p^2} \right) DU_m^1 \\
-    P_{k,m}^2 &=  \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} DU_m^1 DU_k^{1*} \ .
+    P_{k,m}^2 &=  \frac{1}{\mu_0}\frac{\p^2}{\J^2 B^2} DU_m^1 DU_k^{1*} \ ,
  \end{aligned}\right.
 \end{equation}
 and
@@ -161,15 +168,16 @@ making use of the covariant components of the magnetic field $B_i = g_{\theta,i}
 \begin{equation}
     \Theta^i = \frac{\nabla \psi \cdot \nabla u^i}{\nabla \psi \cdot \nabla \psi} \ .
 \end{equation}
-Subsequently, the quantities $U_m^i$ and $DU_m^i$, for $i=0,1$, correspond to the geodesic component of the plasma perturbation $U = \frac{\nabla \psi \times \B}{\p^2} \cdot \vec{\xi}$, minimized as a function of the normal component $X$, and the parallel derivative:
+Subsequently, the quantities $U_m^i$ and $DU_m^i$, for $i=0,1$, correspond to the geodesic component of the plasma perturbation $U = \frac{\nabla \psi \times \B}{\p^2} \cdot \bm{\xi}$, minimized as a function of the normal component $X$, and the parallel derivative:
 \begin{align}
     U_m &= \left[ U_m^0 + U_m^1 \frac{\d{}}{\d{\psi}} \right] \left(X_m\right) \ , \\
     DU_m^i &= \dd{U_m^i}{\theta} + \imath \left(nq-m\right) U_m^i \ ,
 \end{align}
 where
-\begin{equation}\label{eq:Um}
+\begin{equation}\label{eq:Um_PB3D}
     \left\{\begin{aligned}
-        U_m^0 =& -\left( \Theta^\alpha + q' \theta \right) + \frac{\imath}{n} \frac{1}{B_\theta} \left[ B_\alpha q' + \J \mu_0 p' + \imath \left(nq-m\right) \left( B_\alpha q' \theta - B_\psi \right) \right] \\
+        U_m^0 =& -\left( \Theta^\alpha + q' \theta \right) + \\
+        \quad &+\frac{\imath}{n} \frac{1}{B_\theta} \left[ B_\alpha q' + \J \mu_0 p' + \imath \left(nq-m\right) \left( B_\alpha q' \theta - B_\psi \right) \right] \\
         \quad &+ \frac{\imath}{n}\frac{1}{B_\theta}\frac{nq-m}{n} \J \B \cdot \nabla \psi \times \nabla \left(\Theta^\theta e^{\imath \left(nq-m\right) \theta}\right)  e^{-\imath \left(nq-m\right) \theta} \ , \\
         U_m^1 =& \frac{\imath}{n} \left( 1 + \frac{nq-m}{n} \frac{B_\alpha}{B_\theta} \right) \ .
     \end{aligned}\right.
@@ -225,13 +233,13 @@ The matrix $\mtx{L}$ is adapted at the first and last normal position $i=1$ and 
 The stencil at the last position $i=I$ is modified using the boundary condition from eq. \ref{eq:S_final}
 \begin{equation}\label{eq:coeff_disc_BC_1_ED_NUM}
     \begin{array}{ccc}
-        0 &  \frac{1}{2\Delta} \vec{\delta}^\text{vac} & 0 \\
-        \frac{1}{2\Delta} \vec{\delta}^\text{vac} & \mtx{L}_{I}^{0,\text{mod}} & 0 \\
+        0 &  \frac{1}{2\Delta} \bm{\delta}^\text{vac} & 0 \\
+        \frac{1}{2\Delta} \bm{\delta}^\text{vac} & \mtx{L}_{I}^{0,\text{mod}} & 0 \\
         0 & 0 & 0
     \end{array} \ ,
 \end{equation}
 with
-%\footnote{Note that the inverse of the quantity $\mtx{L}_I^2 = \mtx{A}_I^2 - \lambda \mtx{B}_I^2$ appears, which in principle breaks the linearity of the problem. However, $\mtx{V}_i^2$ corresponds to stabilizing line-bending energy, and for the peeling cases, where it is this boundary term that plays an important role, it has been shown that the existence of a low rational flux surface just outside of the plasma edge is essential, because then stabilization due to line bending is minimized \cite{lortz1975peeling}. Indeed, quantifying this by a factor $\epsilon = nq-m \ll 1$, one gets $\mtx{V}_I^1 \sim \mathcal{O}\left(\epsilon\right)$, $\mtx{V}_I^2 \sim \mathcal{O}\left(\epsilon^2\right)$ and $\vec{\delta}^\text{vac} \sim \mathcal{O}\left(\epsilon^2\right)$. Therefore, for these relevant cases the corresponding contributions rom $\mtx{P}_I^1$ and $\mtx{P}_I^2$ to $\mtx{A}$ should be much smaller than the contribution to $\mtx{B}$ due to $\mtx{K}_I^1$ and $\mtx{K}_I^2$. This results in an approximation to the inverse of $\mtx{L}_i^2$ of the form 
+%\footnote{Note that the inverse of the quantity $\mtx{L}_I^2 = \mtx{A}_I^2 - \lambda \mtx{B}_I^2$ appears, which in principle breaks the linearity of the problem. However, $\mtx{V}_i^2$ corresponds to stabilizing line-bending energy, and for the peeling cases, where it is this boundary term that plays an important role, it has been shown that the existence of a low rational flux surface just outside of the plasma edge is essential, because then stabilization due to line bending is minimized \cite{lortz1975peeling}. Indeed, quantifying this by a factor $\epsilon = nq-m \ll 1$, one gets $\mtx{V}_I^1 \sim \mathcal{O}\left(\epsilon\right)$, $\mtx{V}_I^2 \sim \mathcal{O}\left(\epsilon^2\right)$ and $\bm{\delta}^\text{vac} \sim \mathcal{O}\left(\epsilon^2\right)$. Therefore, for these relevant cases the corresponding contributions rom $\mtx{P}_I^1$ and $\mtx{P}_I^2$ to $\mtx{A}$ should be much smaller than the contribution to $\mtx{B}$ due to $\mtx{K}_I^1$ and $\mtx{K}_I^2$. This results in an approximation to the inverse of $\mtx{L}_i^2$ of the form 
 %\begin{equation}
     %\left(\mtx{L}^2_I \right)^{-1} = \frac{1}{\omega^2} \left(\mtx{K}^2_I \right)^{-1} + \mathcal{O}\left(\epsilon^2\right) \ ,
 %\end{equation}
@@ -239,7 +247,7 @@ with
 
 %Alternatively, the boundary conditions could also be implemented in a different fashion, adding a block row and column, but this would break Hermiticity in the discretized problem.}
 \begin{equation}
-    \mtx{L}_{I}^{0,\text{mod}} = \mtx{L}_{I}^0 - \left(  \mtx{L}_{I}^{1}  + \vec{\delta}^\text{vac} \right) \left(  \mtx{L}_{I}^{2}  \right)^{-1} \left(  \mtx{L}_{I}^{1}  + \vec{\delta}^\text{vac} \right)^\dagger \ .
+    \mtx{L}_{I}^{0,\text{mod}} = \mtx{L}_{I}^0 - \left(  \mtx{L}_{I}^{1}  + \bm{\delta}^\text{vac} \right) \left(  \mtx{L}_{I}^{2}  \right)^{-1} \left(  \mtx{L}_{I}^{1}  + \bm{\delta}^\text{vac} \right)^\dagger \ .
 \end{equation}
 
 Finally, it is interesting to note that the stencil from eq. \ref{eq:coeff_disc_1_ED_NUM}, which resulted from the discretization of the Euler equation (eq. \ref{eq:L_final}), can also be interpreted directly as the terms in the Lagrangian by considering the quadratic form $\frac{1}{2}\vec{X}^\dagger \mtx{L} \vec{X}$ as the discretized version of
@@ -255,9 +263,12 @@ The essence of PB3D consists of four major parts called drivers: the \textit{inp
 Figure \ref{fig:flowchart} explains this general structure.
 
 %Figure \ref{fig:flowchart} explains this general structure, which can be summarized very shortly: After processing the input, at every Richardson level, the equilibrium, perturbation and solution drivers are run and it is checked whether the relative error with respect to the previous Richardson level falls below a user-specified threshold. If not, the parallel grid on which the variables are calculated is refined by introducing intermediate grid points; If so, Richardson extrapolation is used to obtain a final optimal approximation of the exact solution \cite{dahlquist2003numerical}.
-\begin{figure}[ht]
- \input{figures/flowchart}
- \caption[PB3D flowchart]{PB3D general flowchart. In every Richardson level, it is checked whether the relative error between successive levels falls below a threshold. If not, the parallel grid is \textit{refined}; If so, Richardson extrapolation (\textit{R.A.}) is applied to get an approximation of higher precision. An explanation for the double arrow labeled \textit{par. jobs} is given below, in the paragraph concerning the equilibrium driver. PB3D outputs the relevant variables using HDF5 at completion of each driver, and reads them in the subsequent drivers, but this is not portrayed here.}
+\begin{figure}[h!]
+ \begin{subfigure}[t]{\textwidth}
+  \input{figures/flowchart}
+  \caption*{(\textit{continued caption}) \CaptionFont If so, Richardson extrapolation (\textit{R.A.}) is applied to get an approximation of higher precision. An explanation for the double arrow labeled \textit{par. jobs} is given below, in the paragraph concerning the equilibrium driver. PB3D outputs the relevant variables using HDF5 at completion of each driver, and reads them in the subsequent drivers, but this is not portrayed here.}
+ \end{subfigure}
+ \caption[PB3D general flowchart]{PB3D general flowchart. In every Richardson level, it is checked whether the relative error between successive levels falls below a threshold. If not, the parallel grid is \textit{refined};}
  \label{fig:flowchart}
 \end{figure}
 
@@ -295,9 +306,10 @@ Finally, in the next paragraphs, some more information is given about the method
 
 \paragraph{Richardson Extrapolation}
 Richardson extrapolation is used in PB3D to get better approximations to the numerical integrals of the field lines averages. Use is made of explicit knowledge of the discretization scheme, so that the results for numerical grids with equal boundaries but different numbers of points are combined to reduce the error further. More exactly, for equidistant step size $\Delta \psi$ and discretization through finite differences of order 1, the difference between the true mathematical operator in eq. \ref{eq:L_final} and the discretized version is indicated by the operator
-\begin{equation}\label{eq:delta_L}
-    \delta \overline{L} \left[ X \right] =  \sum_{l=1}^\infty \frac{\Delta \psi^{2l}}{\left(2l+1\right)!} \left[ \overline{L}^1 X^{\left(2l+1\right)} - \left(\overline{L}^{1\dagger} X\right)^{\left(2l+1\right)} -  \sum_{j=0}^\infty \frac{\Delta \psi^{2 j}}{\left(2j+1\right)!} \left( \overline{L}^2 X^{\left(2j+ 1\right)} \right)^{\left(2 l + 1\right)} \right] \ , 
-\end{equation}
+\begin{equation}\begin{aligned}\label{eq:delta_L}
+    \delta \overline{L} \left[ X \right] &=  \sum_{l=1}^\infty \frac{\Delta \psi^{2l}}{\left(2l+1\right)!} \times \\
+    &\times \left[ \overline{L}^1 X^{\left(2l+1\right)} - \left(\overline{L}^{1\dagger} X\right)^{\left(2l+1\right)} -  \sum_{j=0}^\infty \frac{\Delta \psi^{2 j}}{\left(2j+1\right)!} \left( \overline{L}^2 X^{\left(2j+ 1\right)} \right)^{\left(2 l + 1\right)} \right] \ , 
+\end{aligned}\end{equation}
 where the superscripts indicate normal derivatives. For general discretizaion orders $p$, this can be written as
 \begin{equation}
     \delta \overline{L} = \sum_{l=1}^\infty a_l \Delta \psi^{2pl} \ .
@@ -320,117 +332,138 @@ Finally, the modular structure of PB3D grants the opportunity for restart. A sim
 
 %\paragraph{Post-processing}
 \paragraph{Energy reconstruction}
-POST is a complementary post-processing program for PB3D output. Among other things, it is worth mentioning that in POST \textit{energy reconstruction} is performed, by which the following is meant: The eigenvector can be used to calculate the individual terms that constitute the plasma potential as well as kinetic energy. Not only does this provide a final and thorough check on consistency\footnote{Naturally, these terms do end up in the matrices $\mtx{A}$ and $\mtx{B}$ of the generalized eigenvalue equation (eq. \ref{eq:gen_EV}) through the vectorial and tensorial perturbation variables discussed in the previous paragraphs, but only after algebraic manipulations that do not preserve their individuality.} through checking whether the Rayleigh Quotient $\Lambda$ from eq. \ref{eq:rayleigh} is equal to the eigenvalue $\lambda$, it also allows for the individual inspection of these terms to ascertain their individual strenghts, for example to see whether an instability is current- or pressure-driven.
+POST is a complementary post-processing program for PB3D output. Among other things, it is worth mentioning that in POST \textit{energy reconstruction} is performed, by which the following is meant: The eigenvector can be used to calculate the individual terms that constitute the plasma potential as well as kinetic energy. Not only does this provide a final and thorough check on consistency\footnote{Naturally, these terms do end up in the matrices $\mtx{A}$ and $\mtx{B}$ of the generalized eigenvalue equation (eq. \ref{eq:gen_EV}) through the vectorial and tensorial perturbation variables discussed in the previous paragraphs, but only after algebraic manipulations that do not preserve their individuality.} through checking whether the Rayleigh Quotient $\Lambda$ from eq. \ref{eq:rayleigh_PB3D} is equal to the eigenvalue $\lambda$, it also allows for the individual inspection of these terms to ascertain their individual strenghts, for example to see whether an instability is current- or pressure-driven.
 
 
 \section{Verification}\label{sec:verification}
 The PB3D is verified  by comparing it with other numerical codes, as well as using criteria of physical consistency. In a first subsection, the axisymmetric equilibrium model CBM18 is discussed, which is then used in subsec. \ref{subsec:ver_axi} to perform verification for axisymmetric configurations. Subsequently, this is extended to a \D{3} configuration in subsec. \ref{subsec:ver_3D}.
 
-The numerical codes HELENA \cite{mikhailovskii1997optimization} and VMEC \cite{hirshman1983vmec} yield the equilibrium configuration, where HELENA is axisymmetric and VMEC is \D{3}. For stability comparison, MISHKA \cite{mikhailovskii1997optimization} is used, which is a general-$n$ code that employs axisymmetric HELENA equilibria, as well as COBRA \cite{sanchez2000cobra}, which is an infinity-$n$ stability code that makes use of an Eikonal formulation and investigates the stability of \D{3} VMEC equilibria by solving the Ballooning equation. The numerical tool ELITE \cite{wilson2002elite}, referenced to in the introduction, is not compared with directly, but ELITE has been verified extensively with MISHKA itself.
+The codes HELENA \cite{mikhailovskii1997optimization} and VMEC \cite{hirshman1983vmec} yield the equilibrium configuration, where HELENA is axisymmetric and VMEC is \D{3}. For stability comparison, MISHKA \cite{mikhailovskii1997optimization} is used, which is a general-$n$ code that employs axisymmetric HELENA equilibria, as well as COBRA \cite{sanchez2000cobra}, which is an infinity-$n$ stability code that makes use of an Eikonal formulation and investigates the stability of \D{3} VMEC equilibria by solving the Ballooning equation. The numerical tool ELITE \cite{wilson2002elite}, referenced to in the introduction, is not compared with directly, but ELITE has been verified extensively with MISHKA itself.
 
 Note that all stability results concern the most unstable mode and are stated using MISHKA normalization, using the major radius at the magnetic axis and the toroidal magnetic field on axis.
 
 \subsection{CBM18 Equilibrium Model}\label{subsec:CBM18}
-The axisymmetric circular tokamak model called CBM18 is used, which is designed to be ballooning unstable\footnote{Careful verification using peeling cases has to wait for a correct implementation of the vacuum term $\vec{\xi}^\text{vac}$ subsction \ref{subsec:disc}.} through a steep pressure gradient \cite{ferraro2010ELMbenchmark}. This model is used in HELENA format as well as ported to the VMEC format. Fig. \ref{fig:CBM18_flux_q} shows pressure $p$ and safety factor $q$, that are flux quantities, with dependence only on $\psi$. A poloidal cross-section of this circular tokamak model is shown as well in fig. \ref{fig:CBM18_cross_section}.
-\begin{figure}[htb]
+The axisymmetric circular tokamak model called CBM18 is used, which is designed to be ballooning unstable\footnote{Careful verification using peeling cases has to wait for a correct implementation of the vacuum term $\bm{\xi}^\text{vac}$ subsction \ref{subsec:disc}.} through a steep pressure gradient \cite{ferraro2010ELMbenchmark}. This model is used in HELENA format as well as ported to the VMEC format. Fig. \ref{fig:CBM18_flux_q} shows pressure $p$ and safety factor $q$, that are flux quantities, with dependence only on $\psi$. A poloidal cross-section of this circular tokamak model is shown as well in fig. \ref{fig:CBM18_cross_section}.
+\begin{figure}[h!]
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        \small
         \input{figures/q_saf.tex}
         \caption{The flux quantities safety factor $q$ (solid line) and the pressure $p$ (shaded, normalized to value at magnetic axis).}
         \label{fig:CBM18_flux_q}
     \end{subfigure}
-    \quad
+    \hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
-        \small
         \input{figures/cross_section.tex}
         \caption{Shifted-circle circular cross-section, showing magnetic axis, plasma edge, and seven equidistant internal flux surfaces.}
         \label{fig:CBM18_cross_section}
     \end{subfigure}
-    \caption[CBM18 flux quantities]{Safety factor, pressure profile and cross-section for CBM18.}
+    \caption[CBM18 flux quantities and cross-section]{Safety factor, pressure profile and cross-section for CBM18.}
 \end{figure}
 
 \subsection{Axisymmetric verification}\label{subsec:ver_axi}
 The PB3D results for CBM18 are directly compared to the results given by the numerical code MISHKA. In these simulations, the fast version of PB3D is used with 500 normal grid points, since increasing it beyond that number only marginally changes the results. In the Richardson extrapolation loop, the number of parallel grid points is automatically increased in the fundamental interval $-\pi \ldots \pi$ until a relative error of $10^{-10}$ is reached. The number of poloidal harmonics, on the other hand, is manually increased until convergence of the most unstable eigenvalue was reached. In this axisymmetric case, the field line label $\alpha$ has no influence. Furthermore, COBRA \cite{sanchez2000cobra} is also used to give the limit of $n\rightarrow \infty$. The results are plot in fig. \ref{fig:PB3D_vs_MISHKA}.
-\begin{figure}[htb]
+\begin{figure}[h!]
  \centering
- \small
- \input{figures/PB3D_vs_MISHKA.tex}
- \caption[Axisymmetric verification results]{Comparison between results from PB3D ({\color{blue} squares}), MISHKA ({\color{green} crosses}) and COBRA ({\color{blue} dashed line}). At every value for the primary mode number $n$, the number of secondary modes $m$ is adjusted until convergence is reached, where the fast version of PB3D automatically sets the optimal resonating range.}
+ \begin{subfigure}[t]{\textwidth}
+  \input{figures/PB3D_vs_MISHKA.tex}
+  \caption*{(\textit{continued caption}) \CaptionFont At every value for the primary mode number $n$, the number of secondary modes $m$ is adjusted until convergence is reached, where the fast version of PB3D automatically sets the optimal resonating range.}
+ \end{subfigure}
+  \caption[Axisymmetric verification]{Comparison between results from PB3D ({\color{blue} squares}), MISHKA ({\color{green} crosses}) and COBRA ({\color{blue} dashed line}).}
  \label{fig:PB3D_vs_MISHKA}
 \end{figure}
 
-Between PB3D and MISHKA, there is similar behavior of increasing instability for higher $n$ in both cases, i.e. for more localized modes. This is a consequence of the ability of the mode to become better and better localized in the regions of bad curvature. Furthermore, it can be seen that they have the same marginal point, i.e.\ the mode number $n$ for which there is marginal stability. However, PB3D gives slightly more unstable results, but this is explained by the fact that the problems solved are basically of different nature between the two codes, due to the high-$n$ approximation employed in the former code as compared to the general-$n$ approach in the latter, which affects the different terms in a different way.
+There is good agreement with simulations done with the numerical codes ELITE and GATO in \cite[fig. 6]{ferraro2010ELMbenchmark}, taking into account a factor $1.5$ due to the difference in normalization for the growth rate, due to the usage of $\frac{R}{B} = 1.5\frac{\text{m}}{\text{T}}$ instead of $1.0\frac{\text{m}}{\text{T}}$.
+Furthermore, there is similar behavior of increasing instability for higher $n$ in both cases, i.e. for more localized modes. This is a consequence of the ability of the mode to become better and better localized in the regions of bad curvature. Also, it can be seen that they have the same marginal point, i.e.\ the mode number $n$ for which there is marginal stability. However, PB3D gives slightly more unstable results, but this is explained by the fact that the problems solved are basically of different nature between the two codes, due to the high-$n$ approximation employed in the former code as compared to the general-$n$ approach in the latter, which affects the different terms in a different way.
 %Namely, the high-$n$ approach is geared towards unstable modes of the peeling-ballooning type, and because of this it tends to overestimate instability.
 In fact, the exact same phenomenon can be observed for ELITE, for example in \cite[fig. 4]{wilson2002elite}, with a relative difference similar to the $10\%$ obtained here. Furthermore, COBRA uses the infinite-$n$ assumption, which makes it represent the limiting case, as can be seen from the figure.
 
 Subsequently, fig. \ref{fig:1_EV} shows a comparison of the mode structure between PB3D and MISHKA simulations for a CBM18 run with $n=10$, using 30 Fourier modes with optimally chosen $m$. In fig. \ref{fig:1_EV_midplane}, it can be seen that the individual Fourier mode amplitudes $X_m\left(\psi\right)$ as well as the global envelope show a Maxwellian structure around the pressure drop, as expected from infinity-$n$ theory \cite{Connor1979ballooning}. Furthermore, the destabilizing ballooning effect is obtained through the normal displacement of the individual modes with mode numbers $m$, each resonating on its own rational surface $q\approx \frac{m}{n}$ (not shown). In figs. \ref{fig:X_vec_crop} and \ref{fig:X_vec_MISHKA}, a visual comparison is displayed between PB3D and MISHKA of the global mode structure of $X\left(\psi,\theta\right)$ in a poloidal cross-section.
-\begin{figure}[htb]
+\begin{figure}[h!]
     \begin{subfigure}{.95\textwidth}
         \centering
-        \small
         \input{figures/1_EV_midplane.tex}
         \caption{Modes $X_m$ at midplane and pressure $p$ (shaded, normalized to value at magnetic axis)}
         \label{fig:1_EV_midplane}
         \vspace{0.2cm}
     \end{subfigure}
-    \begin{subfigure}{.5\textwidth}
+    \begin{subfigure}{.48\textwidth}
         \centering
-        \includegraphics[width=0.95\linewidth]{X_vec_crop.jpeg}
-        \caption{Global mode structure in poloidal cut $\zeta=0$ for PB3D.}
+        \includegraphics[width=0.95\linewidth]{figures/X_vec_crop.jpeg}
+        \caption{Global mode structure in poloidal cut $\zeta=$0 for PB3D.}
         \label{fig:X_vec_crop}
     \end{subfigure}
-    \begin{subfigure}{.5\textwidth}
+    \hfill
+    \begin{subfigure}{.48\textwidth}
         \centering
-        \vspace{-0.035\textheight}
-        \includegraphics[width=0.925\linewidth]{X_vec_MISHKA.jpg}
+        \vspace{-0.03\textheight}
+        \includegraphics[width=0.925\linewidth]{figures/X_vec_MISHKA.jpg}
         \caption{And for MISHKA. (G. Huijsmans)}
     \label{fig:X_vec_MISHKA}
     \end{subfigure}
-    \caption[Growth rate as function of mode number for CBM18]{Most unstable mode for a simulation of the stability of CBM18 using $n=10$ and 30 modes $m$.}
+    \caption[Most unstable mode]{Most unstable mode for a simulation of the stability of CBM18 using $n=$10 and 30 modes $m$.}
     \label{fig:1_EV}
 \end{figure}
 
 Finally, the energy reconstruction discussed in the paragraph concerning the post-processing driver, is employed as a check on physical consistency: In fig. \ref{fig:en_rec}, a comparison is made between the calculated eigenvalue $\lambda$ and the ratio of potential to kinetic energies in the Rayleigh Quotient $\Lambda$ through energy reconstruction for different numbers of normal grid points (fig. \ref{fig:en_rec_eq}) and in the discretization of the eigenvector (fig. \ref{fig:en_rec_sol}). It can be seen that the energy reconstruction improves for increasing number of equilibrium grid points, but that the improvement for increasing the grid points of the discretization of the eigenvector only works up to the same order as the number of grid points in the underlying equilibrium model.
-\begin{figure}[htb]
- \begin{subfigure}[t]{.48\textwidth}
+\begin{figure}[h!]
+ \begin{subfigure}[t]{.45\textwidth}
   \centering
-  \small
   \input{figures/ver_n_r_eq.tex}
   \caption{Varying points $I_\text{eq}$ in VMEC equilibrium.}
   \label{fig:en_rec_eq}
  \end{subfigure}
- \quad
- \begin{subfigure}[t]{.48\textwidth}
+ \hfill
+ \begin{subfigure}[t]{.45\textwidth}
   \centering
-  \small
   \input{figures/ver_n_r_sol.tex}
   \caption{Varying points $I_\text{pert}$ in discretization.}
   \label{fig:en_rec_sol}
  \end{subfigure}
- \caption[Energy reconstruction accuracy]{Energy reconstruction as a function of the number of grid points in the VMEC equilibrium model and in the discretization of the eigenvector. The number of grid points of either the discretization of the eigenvector or the VMEC equilibrium that is not varied, is kept constant at 500, and the simulations were done using $n=10$, with 20 modes $m$. At left axis, {\color{blue} squares} show $\gamma = \sqrt{-\lambda}$ and {\color{red} circles} show reconstructed $\Gamma = \sqrt{-\Lambda}$. At right axis, {\color{black} triangles} show the relative difference $\epsilon_\text{rel}$ in logarithmic scale.}
+ \begin{subfigure}[t]{\textwidth}
+  \rule{\textwidth}{0cm}
+  \caption*{(\textit{continued caption}) \CaptionFont The number of grid points of either the discretization of the eigenvector or the VMEC equilibrium that is not varied, is kept constant at 500, and the simulations were done using $n=$10, with 20 modes $m$. At left axis, {\color{blue} squares} show $\gamma = \sqrt{-\lambda}$ and {\color{red} circles} show reconstructed $\Gamma = \sqrt{-\Lambda}$. At right axis, {\color{black} triangles} show the relative difference $\epsilon_\text{rel}$ in logarithmic scale.}
+ \end{subfigure}
+ \caption[Energy reconstruction investigation]{Energy reconstruction as a function of the number of grid points in the VMEC equilibrium model and in the discretization of the eigenvector.}
  \label{fig:en_rec}
 \end{figure}
 
 \subsection{\D{3} verification}\label{subsec:ver_3D}
-The VMEC version of CBM18 has been adapted to a \D{3} version through varying the poloidal cross-section radius $a\left(\zeta\right)$ toroidally by 10\% over the whole toroidal range $\zeta = 0\ldots 2\pi$, meaning that $\frac{\alpha\left(0\right)}{\alpha \left(\pi\right)} = 1.1$. The position of the magnetic axis is left approximately unchanged. Though artificial, what matters is that this test case is \D{3}.
+The VMEC version of CBM18 has been adapted to a \D{3} version through varying the poloidal cross-section radius $a\left(\zeta\right)$ toroidally by 10\% over the whole toroidal range $\zeta = 0\ldots 2\pi$, meaning that $\frac{\alpha\left(0\right)}{\alpha \left(\pi\right)} = 1.1$. The pressure profile and safety factor is unchanged and the position of the magnetic axis approximately so. Admittedly artificial, what matters is that this test case is \D{3}.
 
-This is reflected in a change of most unstable growth rate,\footnote{It should be mentioned that other types of toroidal modifications, such as by squishing and expanding just the height or major radius, or applying a twist, have been tested and confirmed to generally lead to qualitative similar results. The same counts for toroidal modifications with more periods. The physical investigations of these configurations will be a subject of further work.} which is seen in fig. \ref{fig:PB3D_vs_COBRA}, showing the results from PB3D and COBRA, as well as the results copied from the axisymmetric case.
-\begin{figure}[htb]
+This is reflected in a change of most unstable growth rate,\footnote{It should be mentioned that other types of toroidal modifications, such as by squishing and expanding just the height or major radius, or applying a twist, have been tested and confirmed to generally lead to qualitative similar results. The same counts for toroidal modifications with more periods. The physical investigations of these configurations will be a subject of further work.} which is seen in fig. \ref{fig:PB3D_vs_COBRA}, showing the results from PB3D and COBRA, as well as the results copied from the axisymmetric case, which is refered to as the \textit{large} case.
+\begin{figure}[h!]
  \centering
- \small
- \input{figures/PB3D_vs_COBRA.tex}
- \caption[\D{3} verification]{Comparison between \D{3} results from PB3D ({\color{black} triangles}) and COBRA ({\color{black} dashed line}), as well as the original large (L) axisymmetric results (PB3D with {\color{blue} squares} and COBRA with {\color{blue} dashed line} from figure \ref{fig:PB3D_vs_COBRA}), and results for the smaller (S) axisymmetric version (PB3D with {\color{red} circles} and COBRA with {\color{red} dashed line}). Again, the primary mode $n$ is varied and for every value of it, the number of secondary modes $m$ is adjusted until convergence is reached, where the fast version of PB3D automatically sets the most resonating range. The \D{3} result is more unstable than either the small or big CBM18 axisymmetric result.}
+ \begin{subfigure}[t]{\textwidth}
+  \input{figures/PB3D_vs_COBRA.tex}
+  \caption*{(\textit{continued caption}) \CaptionFont Again, the primary mode $n$ is varied and for every value of it, the number of secondary modes $m$ is adjusted until convergence is reached, where the fast version of PB3D automatically sets the most resonating range. The \D{3} result is more unstable than either the small or big CBM18 axisymmetric result.}
+ \end{subfigure}
+ \caption[\D{3} verification]{Comparison between \D{3} results from PB3D ({\color{black} triangles}) and COBRA ({\color{black} dashed line}), as well as the original large (L) axisymmetric results (PB3D with {\color{blue} squares} and COBRA with {\color{blue} dashed line} from figure \ref{fig:PB3D_vs_COBRA}), and results for the smaller (S) axisymmetric version (PB3D with {\color{red} circles} and COBRA with {\color{red} dashed line}).}
  \label{fig:PB3D_vs_COBRA}
 \end{figure}
 
-It can be seen that the PB3D results for the \D{3} equilibrium are more unstable, an effect also observed in COBRA. However, curiously, the results for an additional axisymmetric case that corresponds to the smaller end of the modified \D{3} case, i.e. an axisymmetric configuration entirely with the smaller radius $a\left(\pi\right)$, are also plot. Now, though it might be expected that they are \textit{more} unstable than the original, large CBM18 case, as well as the hybrid \D{3} case, they are clearly \textit{not}. On the contrary, the following holds:
-\begin{equation}
-    \gamma_\text{small CBM18} < \gamma_\text{large CBM18} < \gamma_\text{3-D modified CBM18} \ .
-\end{equation}
-This effect is also observed in the COBRA simulations. Admittedly, this is an artificial test case, but clearly \D{3} results can in some cases deviate strongly from axisymmetric ones and this should be studied. PB3D provides the tool to just that.
+Also, a \textit{small} case is provided, which corresponds to the axisymmetric configuration with a cross section equal to the smaller end of the modified \D{3} case with constant radius equal to $a\left(\pi\right)$ of the \D{3} case. This small case was designed to have the same pressure profile as the large case, and the same safety factor. It is not directly evident why the small case is slightly more unstable in the limit $n\rightarrow \infty$ but with the marginal $n$-value higher than the large case, but in figure \ref{fig:comp_EN} the energy reconstruction is provided. In this figure, the relative contributions of six components of the plasma potential energy are plot, corresponding to the normal and geodesic components of the line-bending energy which is always stabilizing; the ballooning term (proportional to the pressure gradient) and the peeling term (proportional to the parallel current), which can be destabilizing. (See for example \cite[eq. 8.87]{freidberg1987MHD}.) It can be seen that the difference between the large and small case is indeed quantitative.
+%At the flux surface where the pressure gradient is strongest, for example, the small case has a safety factor that is about $25\%$ lower. As the destabilizing factor for asixymmetric ballooning modes can be described through a factor $\alpha \propto q^2 p'$ (see for example \cite[eq. 18]{connor1998ballooningext}, this means that the small case is less unstable, as is also observed.
+
+Now, curiously, it can be seen that the PB3D results for the \D{3} equilibrium are more unstable than either the small and large cases, an effect also observed in COBRA.
+%Though it might be expected that the hybrid \D{3} case is \textit{more} unstable than the original, large CBM18 case, as well as the hybrid \D{3} case, it is clearly \textit{not}. On the contrary, the following holds:
+%\begin{equation}
+    %\gamma_\text{small CBM18} < \gamma_\text{large CBM18} < \gamma_\text{3-D modified CBM18} \ .
+%\end{equation}
+%As stated above, this effect is also observed in the COBRA simulations.
+To investigate this, the energy reconstruction is also displayed in figure \ref{fig:comp_EN}. The main difference now is the large destabilizing normal component of the ballooning term, and the reduced compensation by stabilizing line bending. And though the geodesic components of both the ballooning and kink term are even slightly stabilizing, perhaps contrary to expectations, due to the toroidal change that has been created by merging the two axisymmetric cases, this is a far smaller effect.
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[t]{\textwidth}
+     \includegraphics[width=\textwidth]{figures/comp_EN.pdf}
+     \caption*{(\textit{continued caption}) \CaptionFont This is done for the large (L) and small (S) axisymmetric cases, and the hybrid \D{3} case, described above.}
+    \end{subfigure}
+    \caption[Energy reconstruction comparison for \D{3} modified case]{Comparison of potential energy terms for $n=20$. These consist of the stabilizing line bending energy (LB) and the potentially destabilizing ballooning term (B) and kink term (K), displaying the normal components and geodesic components individually.}
+    \label{fig:comp_EN}
+\end{figure}
+
+Admittedly, it is an artificial test case, but clearly \D{3} results can in some cases deviate strongly from axisymmetric ones PB3D provides the tool to study this.
 
 Finally, contrary to the axisymmetric case, for these \D{3} configurations, a discussion regarding the influence of the field-line label $\alpha$ and the limits $\theta_\text{max}$ on the parallel bounding box $-\theta_\text{max}\le \theta \le \theta_\text{max}$ is important, which will also provide a check on physical consistency: Namely, $\alpha$ can be understood as the base of the magnetic field lines, i.e. the toroidal position $\zeta_0$ at the midplane $\theta = 0$. As the entire flux surface is covered by the field lines, along which is integrated in the magnetic average modes (eq. \ref{eq:magn_av_modes}), the parallel integration should range from $-\infty\ldots \infty$. It should therefore be expected that the field line label $\alpha$ have no influence on the final results.
 
@@ -438,7 +471,6 @@ Fig. \ref{fig:alpha_study_3D} shows how well this is approximated in practice us
 \begin{figure}[h!]
  \begin{subfigure}{.55\textwidth}
   \centering
-  \small
   \input{figures/alpha_study_3D.tex}
   \vspace{-0.6cm}
   \caption{eigenvalues for different field line labels $\alpha$ and different bouding box sizes $\theta_\text{max}$, showing convergence for large box sizes.}
@@ -447,33 +479,24 @@ Fig. \ref{fig:alpha_study_3D} shows how well this is approximated in practice us
  \quad
  \begin{subfigure}{.4\textwidth}
   \centering
-  \small
   \vspace{0.5cm}
   \input{figures/alpha_study_sigma_log.tex}
   \caption{Evolution of the standard deviation $\sigma$ divided by the average $\mu$, as a function of the box size $\theta_\text{max}$.}
   \label{fig:alpha_study_sigma_log}
  \end{subfigure}
- \caption[bounding box influence]{The influence of the bounding box in the parallel direction $\theta_\text{max}$.}
+ \caption[Parallel bounding box influence]{The influence of the bounding box in the parallel direction $\theta_\text{max}$.}
  \label{fig:alpha_study}
 \end{figure}
-
-%\paragraph{Top-Bottom Symmetry}
-%As stated in subsec. \ref{subsec:CBM18}, both the axisymmetric as well as \D{3} model employed here exhibit top-bottom symmetry. Mathematically, this is reflected in the observation that all the Fourier components should be in phase with each other. This provides an opportunity to check for internal consistency: For axisymmetric models the dependence is satisfied up to the precision of the eigenvalue, but for the \D{3} model, it depends on the field line label $\alpha$. However, as expected, it decreases for bigger parallel bounding boxes, and this is also observed in fig. \ref{fig:ver_par}. (DO WE NEED THIS FIGURE?!?)
-%\begin{figure}[htb]
- %\centering
- %\small
- %\input{ver_par.tex}
- %\caption{The ratio between the maximum value of the imagary part of the normal perturbation component $X$ to the real part, at midplane, as a measure of the top-bottom symmetry for the stability results of the \D{3} modified CBM18 model.}
- %\label{fig:ver_par}
-%\end{figure}
 
 \section{Summary}\label{sec:sum}
 The new \D{3} linear ideal high-$n$ MHD stability code PB3D is presented, which simulates the high-$n$ ideal linear MHD stability in \D{3} magnetic configurations including edge effects. Typical high-$n$ modes that appear are peeling-ballooning modes, which have been linked to, for example, ELM cycling phenomena observed, as well as RMP techniques that break the axisymmetry of plasma for controlling them. It is expected that \D{3} configurations offer can offer exciting new insights, such as possible new ranges in parameter space of enhanced stability. Furthermore, it is important that edge effects are taking into account correctly.
 
-This paper focused on verifying the PB3D code using checks on physical consistency as well as by comparing results with MISHKA and COBRA. Good qualitative agreement is found and the quantitative differences are explained through differences in assumptions between these numerical codes. A first proof of the capabilities of the code is thus presented with some non-intuitive results considering \D{3} effects, with the aim of providing a numerical tool that can be used to study them. Further work will focus on the applications of the code and extracting physical results.
+This paper focused on verifying the PB3D code using checks on physical consistency as well as by comparing results with MISHKA and COBRA. Good qualitative agreement is found and the quantitative differences are explained through differences in assumptions between these numerical codes. 
+Furthermore, since MISHKA and COBRA have each been extensively benchmarked with other codes (such as ELITE, GATO for MISHKA, or TERPSICHORE for COBRA), this verification exercise has provided further confirmation of the correctness of the approach used in PB3D and its implementation.
+A first proof of the capabilities of the code is also presented with some non-intuitive results considering \D{3} effects, with the aim of providing a numerical tool that can be used to study them. Further work will focus on the applications of the code and extracting physical results.
 
-\vspace{5mm}
-\textit{ITER is the Nuclear Facility INB no. 174. The views and opinions expressed herein do not necessarily reflect those of the ITER Organization}
+\section*{Acknowledgements}
+\textit{This research was sponsored in part by DGICYT (Dirección General de Investigaciones Científicas y Tecnológicas) of Spain under Project No. ENE2015-68265}
 
 \vspace{3mm}
-\textit{This research was sponsored in part by DGICYT (Dirección General de Investigaciones Científicas y Tecnológicas) of Spain under Project No. ENE2012-38620-C02-02}
+\textit{ITER is the Nuclear Facility INB no. 174. The views and opinions expressed herein do not necessarily reflect those of the ITER Organization}

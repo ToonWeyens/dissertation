@@ -16,41 +16,43 @@
 \defcounter {refsection}{0}\relax 
 \addvspace {10\p@ }
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {4.1}{\ignorespaces PB3D flowchart}}{69}{figure.caption.19}
+\contentsline {figure}{\numberline {4.1}{\ignorespaces PB3D general flowchart}}{69}{figure.caption.19}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {4.2}{\ignorespaces CBM18 flux quantities}}{73}{figure.caption.22}
+\contentsline {figure}{\numberline {4.2}{\ignorespaces CBM18 flux quantities and cross-section}}{73}{figure.caption.22}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Axisymmetric verification results}}{74}{figure.caption.23}
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Axisymmetric verification}}{73}{figure.caption.23}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Growth rate as function of mode number for CBM18}}{77}{figure.caption.24}
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Most unstable mode}}{75}{figure.caption.24}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Energy reconstruction accuracy}}{78}{figure.caption.25}
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Energy reconstruction investigation}}{76}{figure.caption.25}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {4.6}{\ignorespaces \unhbox \voidb@x \hbox {3-D} verification}}{79}{figure.caption.26}
+\contentsline {figure}{\numberline {4.6}{\ignorespaces \unhbox \voidb@x \hbox {3-D} verification}}{76}{figure.caption.26}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {4.7}{\ignorespaces bounding box influence}}{80}{figure.caption.27}
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Energy reconstruction comparison for \unhbox \voidb@x \hbox {3-D} modified case}}{77}{figure.caption.27}
+\defcounter {refsection}{0}\relax 
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Parallel bounding box influence}}{78}{figure.caption.28}
 \defcounter {refsection}{0}\relax 
 \addvspace {10\p@ }
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Axisymmetric H-mode pressure profiles for different pedestal heights}}{86}{figure.caption.29}
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Axisymmetric H-mode pressure profiles for different pedestal heights}}{86}{figure.caption.30}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Axisymmetric H-mode cross-section}}{87}{figure.caption.30}
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Axisymmetric H-mode cross-section}}{87}{figure.caption.31}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Axisymmetric edge surface}}{87}{figure.caption.31}
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Axisymmetric edge surface}}{87}{figure.caption.32}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.4}{\ignorespaces \unhbox \voidb@x \hbox {3-D} modified H-mode cross-section}}{90}{figure.caption.33}
+\contentsline {figure}{\numberline {5.4}{\ignorespaces \unhbox \voidb@x \hbox {3-D} modified H-mode cross-section}}{90}{figure.caption.34}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Edge surface modified by ripple}}{90}{figure.caption.34}
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Edge surface modified by ripple}}{90}{figure.caption.35}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.6}{\ignorespaces Axisymmetric growth rate for different pedestal heights}}{91}{figure.caption.35}
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Axisymmetric growth rate for different pedestal heights}}{91}{figure.caption.36}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Axisymmetric growth rate for different pedestal widths}}{91}{figure.caption.36}
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Axisymmetric growth rate for different pedestal widths}}{91}{figure.caption.37}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.8}{\ignorespaces Mode structure and normal perturbation for A}}{92}{figure.caption.37}
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Mode structure and normal perturbation for A}}{92}{figure.caption.38}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.9}{\ignorespaces Mode structure and normal perturbation for B}}{92}{figure.caption.38}
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Mode structure and normal perturbation for B}}{92}{figure.caption.39}
 \defcounter {refsection}{0}\relax 
-\contentsline {figure}{\numberline {5.10}{\ignorespaces Growth rate for different ripples}}{93}{figure.caption.39}
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Growth rate for different ripples}}{93}{figure.caption.40}
 \defcounter {refsection}{0}\relax 
 \addvspace {10\p@ }
 \contentsfinish 
