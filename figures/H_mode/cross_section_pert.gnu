@@ -39,8 +39,8 @@ set style line 18 lc rgb "#A6EBB5" lt 1 lw 1.5 pt 7 ps 0.5;
 set style line 19 lc rgb "#F9B7B0" lt 1 lw 1.5 pt 7 ps 0.5;
 set style line 20 lc rgb "#F9E0B0" lt 1 lw 1.5 pt 7 ps 0.5;
 
-set xlabel "$R/R_0 \\left[\\hphantom{.} \\right]$"
-set ylabel "$Z/Z_0 \\left[\\hphantom{.} \\right]$"
+set xlabel '$R/R_0 \left[ \hphantom{.}\right]$'
+set ylabel '$Z/Z_0 \left[ \hphantom{.}\right]$'
 
 plot \
  "Data/cross_section_pert_inv.dat" using 1:38 with lines linestyle 1, \

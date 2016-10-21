@@ -1,0 +1,136 @@
+% GNUPLOT: LaTeX picture with Postscript
+\begingroup
+  \makeatletter
+  \providecommand\color[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package color not loaded in conjunction with
+      terminal option `colourtext'%
+    }{See the gnuplot documentation for explanation.%
+    }{Either use 'blacktext' in gnuplot or load the package
+      color.sty in LaTeX.}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\includegraphics[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package graphicx or graphics not loaded%
+    }{See the gnuplot documentation for explanation.%
+    }{The gnuplot epslatex terminal needs graphicx.sty or graphics.sty.}%
+    \renewcommand\includegraphics[2][]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \@ifundefined{ifGPcolor}{%
+    \newif\ifGPcolor
+    \GPcolorfalse
+  }{}%
+  \@ifundefined{ifGPblacktext}{%
+    \newif\ifGPblacktext
+    \GPblacktexttrue
+  }{}%
+  % define a \g@addto@macro without @ in the name:
+  \let\gplgaddtomacro\g@addto@macro
+  % define empty templates for all commands taking text:
+  \gdef\gplbacktext{}%
+  \gdef\gplfronttext{}%
+  \makeatother
+  \ifGPblacktext
+    % no textcolor at all
+    \def\colorrgb#1{}%
+    \def\colorgray#1{}%
+  \else
+    % gray or color?
+    \ifGPcolor
+      \def\colorrgb#1{\color[rgb]{#1}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color[rgb]{1,0,0}}%
+      \expandafter\def\csname LT1\endcsname{\color[rgb]{0,1,0}}%
+      \expandafter\def\csname LT2\endcsname{\color[rgb]{0,0,1}}%
+      \expandafter\def\csname LT3\endcsname{\color[rgb]{1,0,1}}%
+      \expandafter\def\csname LT4\endcsname{\color[rgb]{0,1,1}}%
+      \expandafter\def\csname LT5\endcsname{\color[rgb]{1,1,0}}%
+      \expandafter\def\csname LT6\endcsname{\color[rgb]{0,0,0}}%
+      \expandafter\def\csname LT7\endcsname{\color[rgb]{1,0.3,0}}%
+      \expandafter\def\csname LT8\endcsname{\color[rgb]{0.5,0.5,0.5}}%
+    \else
+      % gray
+      \def\colorrgb#1{\color{black}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color{black}}%
+      \expandafter\def\csname LT1\endcsname{\color{black}}%
+      \expandafter\def\csname LT2\endcsname{\color{black}}%
+      \expandafter\def\csname LT3\endcsname{\color{black}}%
+      \expandafter\def\csname LT4\endcsname{\color{black}}%
+      \expandafter\def\csname LT5\endcsname{\color{black}}%
+      \expandafter\def\csname LT6\endcsname{\color{black}}%
+      \expandafter\def\csname LT7\endcsname{\color{black}}%
+      \expandafter\def\csname LT8\endcsname{\color{black}}%
+    \fi
+  \fi
+    \setlength{\unitlength}{0.0500bp}%
+    \ifx\gptboxheight\undefined%
+      \newlength{\gptboxheight}%
+      \newlength{\gptboxwidth}%
+      \newsavebox{\gptboxtext}%
+    \fi%
+    \setlength{\fboxrule}{0.5pt}%
+    \setlength{\fboxsep}{1pt}%
+\begin{picture}(6236.00,4534.00)%
+    \gplgaddtomacro\gplbacktext{%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+      \csname LTb\endcsname%
+      \put(165,3547){\rotatebox{-270}{\makebox(0,0){\strut{}growth rate $\left[ \hphantom{.}\right]$}}}%
+      \csname LTb\endcsname%
+      \put(803,2607){\makebox(0,0)[r]{\strut{}$0$}}%
+      \put(803,3077){\makebox(0,0)[r]{\strut{}$0.1$}}%
+      \put(803,3547){\makebox(0,0)[r]{\strut{}$0.2$}}%
+      \put(803,4017){\makebox(0,0)[r]{\strut{}$0.3$}}%
+      \put(803,4487){\makebox(0,0)[r]{\strut{}$0.4$}}%
+      \put(935,2387){\makebox(0,0){\strut{}}}%
+      \put(1517,2387){\makebox(0,0){\strut{}}}%
+      \put(2099,2387){\makebox(0,0){\strut{}}}%
+      \put(2681,2387){\makebox(0,0){\strut{}}}%
+      \put(3263,2387){\makebox(0,0){\strut{}}}%
+      \put(3844,2387){\makebox(0,0){\strut{}}}%
+      \put(4426,2387){\makebox(0,0){\strut{}}}%
+      \put(5008,2387){\makebox(0,0){\strut{}}}%
+      \put(5590,2387){\makebox(0,0){\strut{}}}%
+      \put(6172,2387){\makebox(0,0){\strut{}}}%
+    }%
+    \gplgaddtomacro\gplbacktext{%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+      \csname LTb\endcsname%
+      \put(297,1665){\rotatebox{-270}{\makebox(0,0){\strut{}marg. unstable $n \left[ \hphantom{.}\right]$}}}%
+      \put(3553,175){\makebox(0,0){\strut{}pedestal pressure gradient [kPa]}}%
+      \csname LTb\endcsname%
+      \put(1951,3970){\makebox(0,0)[r]{\strut{}height}}%
+      \csname LTb\endcsname%
+      \put(1951,3750){\makebox(0,0)[r]{\strut{}width}}%
+      \csname LTb\endcsname%
+      \put(803,725){\makebox(0,0)[r]{\strut{}$0$}}%
+      \put(803,1101){\makebox(0,0)[r]{\strut{}$10$}}%
+      \put(803,1477){\makebox(0,0)[r]{\strut{}$20$}}%
+      \put(803,1854){\makebox(0,0)[r]{\strut{}$30$}}%
+      \put(803,2230){\makebox(0,0)[r]{\strut{}$40$}}%
+      \put(935,505){\makebox(0,0){\strut{}0}}%
+      \put(1517,505){\makebox(0,0){\strut{}20}}%
+      \put(2099,505){\makebox(0,0){\strut{}40}}%
+      \put(2681,505){\makebox(0,0){\strut{}60}}%
+      \put(3263,505){\makebox(0,0){\strut{}80}}%
+      \put(3844,505){\makebox(0,0){\strut{}100}}%
+      \put(4426,505){\makebox(0,0){\strut{}120}}%
+      \put(5008,505){\makebox(0,0){\strut{}140}}%
+      \put(5590,505){\makebox(0,0){\strut{}160}}%
+      \put(6172,505){\makebox(0,0){\strut{}180}}%
+    }%
+    \gplbacktext
+    \put(0,0){\includegraphics{grate_grad_axi}}%
+    \gplfronttext
+  \end{picture}%
+\endgroup
