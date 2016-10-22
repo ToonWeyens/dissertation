@@ -10,7 +10,8 @@ set xlabel '$s \left[ \hphantom{.}\right]$'
 set ylabel '$p \left[ \text{kpa} \right]$'
 set y2label '$q \left[ \hphantom{.}\right]$'
 
-scale_fac_pres=1000
+# scale factor to go from Pa to kPa and 1T to 2.1T (JET)
+scale_fac_pres=(1000/2.1**2)
 scale_fac_q_saf=1
 
 set style line 1 lc rgb "#7297E6" lt 1 lw 3.5 pt 7 ps 0.5;
@@ -34,12 +35,15 @@ set style line 18 lc rgb "#A6EBB5" lt 1 lw 3.5 pt 7 ps 0.5;
 set style line 19 lc rgb "#F9B7B0" lt 1 lw 3.5 pt 7 ps 0.5;
 set style line 20 lc rgb "#F9E0B0" lt 1 lw 3.5 pt 7 ps 0.5;
 
-stats "Data/pres_0.91.dat" using 2 nooutput name 'Y_91_'
-stats "Data/pres_0.92.dat" using 2 nooutput name 'Y_92_'
-stats "Data/pres_0.93.dat" using 2 nooutput name 'Y_93_'
-stats "Data/pres_0.94.dat" using 2 nooutput name 'Y_94_'
-stats "Data/pres_0.95.dat" using 2 nooutput name 'Y_95_'
-stats "Data/pres_0.96.dat" using 2 nooutput name 'Y_96_'
+stats "Data/pres_0.91.dat" using 2 name 'Y_91_'
+stats "Data/pres_0.92.dat" using 2 name 'Y_92_'
+stats "Data/pres_0.93.dat" using 2 name 'Y_93_'
+stats "Data/pres_0.94.dat" using 2 name 'Y_94_'
+stats "Data/pres_0.95.dat" using 2 name 'Y_95_'
+stats "Data/pres_0.96.dat" using 2 name 'Y_96_'
+stats "Data/pres_0.97.dat" using 2 name 'Y_97_'
+stats "Data/pres_0.98.dat" using 2 name 'Y_98_'
+stats "Data/pres_0.99.dat" using 2 name 'Y_99_'
 
 set xrange [-0.105:1]
 set label '{\color[RGB]{114,151,230} \footnotesize 0.14}' at -0.05,Y_96_max/scale_fac_pres center
@@ -50,8 +54,8 @@ set label '{\color[RGB]{114,151,230} \footnotesize 0.14}' at -0.05,Y_96_max/scal
 set label '{\color[RGB]{17,173,52} \footnotesize 0.19}' at -0.05,Y_91_max/scale_fac_pres center
 
 set xtics 0,0.2,1 nomirror
-set ytics 0,10,40 nomirror
-set yrange [0:43]
+set ytics 0,50,200 nomirror
+set yrange [0:200]
 
 set y2tics 1,1,5 nomirror
 set y2range [1:5.5]
@@ -63,7 +67,7 @@ set rmargin at screen 0.9;
 set bmargin at screen 0.15;
 set tmargin at screen 0.99;
 
-set arrow from 0,0 to 0,43 nohead lc "black" dashtype 2 linewidth 1
+set arrow from 0,0 to 0,200 nohead lc "black" dashtype 2 linewidth 1
 
 plot \
  "Data/q_saf_0.96.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.14" with lines linestyle 1 axes x1y2, \

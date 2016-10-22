@@ -5,16 +5,18 @@ set output "cross_section_pert_Hmode.tex"
 #set terminal pdf size 5cm,7.5cm;
 #set output "cross_section_pert_Hmode.pdf"
 
+R_0 = 2.96
+
 set lmargin at screen 0.1;
 set rmargin at screen 0.99;
 set bmargin at screen 0.15;
 set tmargin at screen 0.99;
 show margin
 
-set xrange [0.6:1.4]
-set yrange [-0.6:0.6]
-set xtics 0.6,0.2,1.4 nomirror
-set ytics -0.6,0.2,0.6 nomirror
+set xrange [1.8:4]
+set yrange [-1.8:1.8]
+set xtics 1.5,0.5,4.5 nomirror
+set ytics -2,0.5,2 nomirror
 
 set nokey;
 set size ratio -1
@@ -43,45 +45,45 @@ set xlabel '$R/R_0 \left[ \hphantom{.}\right]$'
 set ylabel '$Z/Z_0 \left[ \hphantom{.}\right]$'
 
 plot \
- "Data/cross_section_pert_inv.dat" using 1:38 with lines linestyle 1, \
- "Data/cross_section_pert_inv.dat" using 2:39 with lines linestyle 2, \
- "Data/cross_section_pert_inv.dat" using 3:40 with lines linestyle 3, \
- "Data/cross_section_pert_inv.dat" using 4:41 with lines linestyle 4, \
- "Data/cross_section_pert_inv.dat" using 5:42 with lines linestyle 5, \
- "Data/cross_section_pert_inv.dat" using 6:43 with lines linestyle 6, \
- "Data/cross_section_pert_inv.dat" using 7:44 with lines linestyle 7, \
- "Data/cross_section_pert_inv.dat" using 8:45 with lines linestyle 8, \
- "Data/cross_section_pert_inv.dat" using 9:46 with lines linestyle 9, \
- "Data/cross_section_pert_inv.dat" using 10:47 with lines linestyle 10, \
- "Data/cross_section_pert_inv.dat" using 11:48 with lines linestyle 11, \
- "Data/cross_section_pert_inv.dat" using 12:49 with lines linestyle 12, \
- "Data/cross_section_pert_inv.dat" using 13:50 with lines linestyle 13, \
- "Data/cross_section_pert_inv.dat" using 14:51 with lines linestyle 14, \
- "Data/cross_section_pert_inv.dat" using 15:52 with lines linestyle 15, \
- "Data/cross_section_pert_inv.dat" using 16:53 with lines linestyle 16, \
- "Data/cross_section_pert_inv.dat" using 17:54 with lines linestyle 17, \
- "Data/cross_section_pert_inv.dat" using 18:55 with lines linestyle 18, \
- "Data/cross_section_pert_inv.dat" using 19:56 with lines linestyle 19, \
- "Data/cross_section_pert_inv.dat" using 20:57 with lines linestyle 20, \
- "Data/cross_section_pert_inv.dat" using 21:58 with lines linestyle 1, \
- "Data/cross_section_pert_inv.dat" using 22:59 with lines linestyle 2, \
- "Data/cross_section_pert_inv.dat" using 23:60 with lines linestyle 3, \
- "Data/cross_section_pert_inv.dat" using 24:61 with lines linestyle 4, \
- "Data/cross_section_pert_inv.dat" using 25:62 with lines linestyle 5, \
- "Data/cross_section_pert_inv.dat" using 26:63 with lines linestyle 6, \
- "Data/cross_section_pert_inv.dat" using 27:64 with lines linestyle 7, \
- "Data/cross_section_pert_inv.dat" using 28:65 with lines linestyle 8, \
- "Data/cross_section_pert_inv.dat" using 29:66 with lines linestyle 9, \
- "Data/cross_section_pert_inv.dat" using 30:67 with lines linestyle 10, \
- "Data/cross_section_pert_inv.dat" using 31:68 with lines linestyle 11, \
- "Data/cross_section_pert_inv.dat" using 32:69 with lines linestyle 12, \
- "Data/cross_section_pert_inv.dat" using 33:70 with lines linestyle 13, \
- "Data/cross_section_pert_inv.dat" using 34:71 with lines linestyle 14, \
- "Data/cross_section_pert_inv.dat" using 35:72 with lines linestyle 15, \
- "Data/cross_section_pert_inv.dat" using 36:73 with lines linestyle 16, \
- "Data/cross_section_pert_inv.dat" using 37:74 with lines linestyle 17, \
- "Data/cross_section_pert.dat" using 1:3 with lines linestyle 11 dashtype 2 lw 2.5, \
- "Data/cross_section_pert.dat" using 2:4 with lines linestyle 11 dashtype 2 lw 2.5, \
- "Data/cross_section.dat" using 101:202 with lines linestyle 11 dashtype 1 lw 3.5, \
- "Data/cross_section.dat" using 101:(-$202) with lines linestyle 11 dashtype 1 lw 3.5, \
- "Data/cross_section.dat" using 1:102 with points linestyle 11 lw 3.5
+ "Data/cross_section_pert_inv.dat" using (R_0*$1):(R_0*$38) with lines linestyle 1, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$2):(R_0*$39) with lines linestyle 2, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$3):(R_0*$40) with lines linestyle 3, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$4):(R_0*$41) with lines linestyle 4, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$5):(R_0*$42) with lines linestyle 5, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$6):(R_0*$43) with lines linestyle 6, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$7):(R_0*$44) with lines linestyle 7, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$8):(R_0*$45) with lines linestyle 8, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$9):(R_0*$46) with lines linestyle 9, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$10):(R_0*$47) with lines linestyle 10, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$11):(R_0*$48) with lines linestyle 11, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$12):(R_0*$49) with lines linestyle 12, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$13):(R_0*$50) with lines linestyle 13, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$14):(R_0*$51) with lines linestyle 14, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$15):(R_0*$52) with lines linestyle 15, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$16):(R_0*$53) with lines linestyle 16, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$17):(R_0*$54) with lines linestyle 17, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$18):(R_0*$55) with lines linestyle 18, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$19):(R_0*$56) with lines linestyle 19, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$20):(R_0*$57) with lines linestyle 20, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$21):(R_0*$58) with lines linestyle 1, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$22):(R_0*$59) with lines linestyle 2, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$23):(R_0*$60) with lines linestyle 3, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$24):(R_0*$61) with lines linestyle 4, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$25):(R_0*$62) with lines linestyle 5, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$26):(R_0*$63) with lines linestyle 6, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$27):(R_0*$64) with lines linestyle 7, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$28):(R_0*$65) with lines linestyle 8, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$29):(R_0*$66) with lines linestyle 9, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$30):(R_0*$67) with lines linestyle 10, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$31):(R_0*$68) with lines linestyle 11, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$32):(R_0*$69) with lines linestyle 12, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$33):(R_0*$70) with lines linestyle 13, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$34):(R_0*$71) with lines linestyle 14, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$35):(R_0*$72) with lines linestyle 15, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$36):(R_0*$73) with lines linestyle 16, \
+ "Data/cross_section_pert_inv.dat" using (R_0*$37):(R_0*$74) with lines linestyle 17, \
+ "Data/cross_section_pert.dat" using (R_0*$1):(R_0*$3) with lines linestyle 11 dashtype 2 lw 2.5, \
+ "Data/cross_section_pert.dat" using (R_0*$2):(R_0*$4) with lines linestyle 11 dashtype 2 lw 2.5, \
+ "Data/cross_section.dat" using (R_0*$101):(R_0*$202) with lines linestyle 11 dashtype 1 lw 3.5, \
+ "Data/cross_section.dat" using (R_0*$101):(-R_0*$202) with lines linestyle 11 dashtype 1 lw 3.5, \
+ "Data/cross_section.dat" using (R_0*$1):(R_0*$102) with points linestyle 11 lw 3.5

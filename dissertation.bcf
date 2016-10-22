@@ -2218,8 +2218,11 @@
     <bcf:citekey order="157">saibene2007ripple</bcf:citekey>
     <bcf:citekey order="158">urano2006ripple</bcf:citekey>
     <bcf:citekey order="159">urano2006ripple</bcf:citekey>
-    <bcf:citekey order="160">turnbull2012responsemodels</bcf:citekey>
-    <bcf:citekey order="160">turnbull2013comparisons</bcf:citekey>
+    <bcf:citekey order="160">saibene2007ripple</bcf:citekey>
+    <bcf:citekey order="161">turnbull2012responsemodels</bcf:citekey>
+    <bcf:citekey order="161">turnbull2013comparisons</bcf:citekey>
+    <bcf:citekey order="162">saibene2007ripple</bcf:citekey>
+    <bcf:citekey order="163">urano2006ripple</bcf:citekey>
   </bcf:section>
   <bcf:sortlist section="0" name="anyt/global" type="entry" sortscheme="anyt" sortnamekeyscheme="global">
   <bcf:sorting>

@@ -10,7 +10,8 @@ set xlabel '$s \left[ \hphantom{.}\right]$'
 set ylabel '$p \left[ \text{kpa} \right]$'
 set y2label '$q \left[ \hphantom{.}\right]$'
 
-scale_fac_pres=1000
+# scale factor to go from Pa to kPa and 1T to 2.1T (JET)
+scale_fac_pres=(1000/2.1**2)
 scale_fac_q_saf=1
 
 set style line 1 lc rgb "#7297E6" lt 1 lw 3.5 pt 7 ps 0.5;
@@ -34,16 +35,16 @@ set style line 18 lc rgb "#A6EBB5" lt 1 lw 3.5 pt 7 ps 0.5;
 set style line 19 lc rgb "#F9B7B0" lt 1 lw 3.5 pt 7 ps 0.5;
 set style line 20 lc rgb "#F9E0B0" lt 1 lw 3.5 pt 7 ps 0.5;
 
-stats "Data/pres_4.0.dat" using 2 nooutput name 'Y_40_'
-stats "Data/pres_2.0.dat" using 2 nooutput name 'Y_20_'
-stats "Data/pres_1.5.dat" using 2 nooutput name 'Y_15_'
-stats "Data/pres_1.0.dat" using 2 nooutput name 'Y_10_'
-stats "Data/pres_0.8.dat" using 2 nooutput name 'Y_08_'
-stats "Data/pres_0.7.dat" using 2 nooutput name 'Y_07_'
-stats "Data/pres_0.6.dat" using 2 nooutput name 'Y_06_'
-stats "Data/pres_0.5.dat" using 2 nooutput name 'Y_05_'
-stats "Data/pres_0.4.dat" using 2 nooutput name 'Y_04_'
-stats "Data/pres_0.3.dat" using 2 nooutput name 'Y_03_'
+stats "Data/pres_4.0.dat" using 2 name 'Y_40_'
+stats "Data/pres_2.0.dat" using 2 name 'Y_20_'
+stats "Data/pres_1.5.dat" using 2 name 'Y_15_'
+stats "Data/pres_1.0.dat" using 2 name 'Y_10_'
+stats "Data/pres_0.8.dat" using 2 name 'Y_08_'
+stats "Data/pres_0.7.dat" using 2 name 'Y_07_'
+stats "Data/pres_0.6.dat" using 2 name 'Y_06_'
+stats "Data/pres_0.5.dat" using 2 name 'Y_05_'
+stats "Data/pres_0.4.dat" using 2 name 'Y_04_'
+stats "Data/pres_0.3.dat" using 2 name 'Y_03_'
 
 set xrange [-0.1:1]
 set label '{\color[RGB]{114,151,230} \footnotesize 4.0}' at -0.045,Y_40_max/scale_fac_pres center
@@ -58,8 +59,8 @@ set label '{\color[RGB]{47,63,96} \footnotesize 0.4}' at -0.045,Y_04_max/scale_f
 set label '{\color[RGB]{47,108,61} \footnotesize 0.3}' at -0.045,Y_03_max/scale_fac_pres center
 
 set xtics 0,0.2,1 nomirror
-set ytics 0,10,40 nomirror
-set yrange [0:43]
+set ytics 0,50,200 nomirror
+set yrange [0:200]
 
 set y2tics 1,1,5 nomirror
 set y2range [1:5.5]
@@ -71,7 +72,7 @@ set rmargin at screen 0.9;
 set bmargin at screen 0.15;
 set tmargin at screen 0.99;
 
-set arrow from 0,0 to 0,43 nohead lc "black" dashtype 2 linewidth 1
+set arrow from 0,0 to 0,200 nohead lc "black" dashtype 2 linewidth 1
 
 plot \
  "Data/q_saf_4.0.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "4.0" with lines linestyle 1 axes x1y2, \
