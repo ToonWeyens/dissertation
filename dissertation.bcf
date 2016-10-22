@@ -2209,18 +2209,17 @@
     <bcf:citekey order="148">wilson2002elite</bcf:citekey>
     <bcf:citekey order="149">mikhailovskii1997optimization</bcf:citekey>
     <bcf:citekey order="150">goedbloed2010advanced</bcf:citekey>
-    <bcf:citekey order="151">ikeda2007ITER</bcf:citekey>
-    <bcf:citekey order="152">weyens2014theory</bcf:citekey>
-    <bcf:citekey order="153">saibene2007dimensionless</bcf:citekey>
-    <bcf:citekey order="154">dewar1998stellaratorsymmetry</bcf:citekey>
-    <bcf:citekey order="155">hirshman1983vmec</bcf:citekey>
-    <bcf:citekey order="156">weyens2014theory</bcf:citekey>
-    <bcf:citekey order="157">sanchez2000cobra</bcf:citekey>
-    <bcf:citekey order="158">saibene2007ripple</bcf:citekey>
+    <bcf:citekey order="151">weyens2014theory</bcf:citekey>
+    <bcf:citekey order="152">saibene2007dimensionless</bcf:citekey>
+    <bcf:citekey order="153">dewar1998stellaratorsymmetry</bcf:citekey>
+    <bcf:citekey order="154">hirshman1983vmec</bcf:citekey>
+    <bcf:citekey order="155">weyens2014theory</bcf:citekey>
+    <bcf:citekey order="156">sanchez2000cobra</bcf:citekey>
+    <bcf:citekey order="157">saibene2007ripple</bcf:citekey>
+    <bcf:citekey order="158">urano2006ripple</bcf:citekey>
     <bcf:citekey order="159">urano2006ripple</bcf:citekey>
-    <bcf:citekey order="160">urano2006ripple</bcf:citekey>
-    <bcf:citekey order="161">turnbull2012responsemodels</bcf:citekey>
-    <bcf:citekey order="161">turnbull2013comparisons</bcf:citekey>
+    <bcf:citekey order="160">turnbull2012responsemodels</bcf:citekey>
+    <bcf:citekey order="160">turnbull2013comparisons</bcf:citekey>
   </bcf:section>
   <bcf:sortlist section="0" name="anyt/global" type="entry" sortscheme="anyt" sortnamekeyscheme="global">
   <bcf:sorting>

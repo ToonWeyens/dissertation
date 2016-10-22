@@ -25,10 +25,10 @@ set bmargin at screen 0.575;
 set tmargin at screen 0.99;
 
 set style rectangle back fc "green" fillstyle transparent solid 0.5 noborder
-set obj rect from 0, graph 0 to 90, graph 1
+set obj rect from 0, graph 0 to 80, graph 1
 set grid noxtics noytics noztics front 
 
-set arrow from 90,0 to 90,50 nohead lc "black" dashtype 2 linewidth 1
+set arrow from 80,0 to 80,80 nohead lc "black" dashtype 2 linewidth 1
 
 unset key
 
@@ -37,10 +37,10 @@ plot \
  'Data/grate_grad_width_axi.dat' using 2:(sqrt(-$3)) title 'width' with linespoints linestyle 2, \
 
 set xrange [0:180]
-set yrange [0:50]
+set yrange [0:80]
 set xtics 0,20,180 mirror
 set xtics format '%.0f'
-set ytics 0,10,40 nomirror
+set ytics 0,20,60 nomirror
 set ylabel 'marg. unstable $n \left[ \hphantom{.}\right]$'
 set xlabel 'pedestal pressure gradient [kPa]'
 

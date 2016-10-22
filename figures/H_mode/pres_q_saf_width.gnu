@@ -40,18 +40,14 @@ stats "Data/pres_0.93.dat" using 2 nooutput name 'Y_93_'
 stats "Data/pres_0.94.dat" using 2 nooutput name 'Y_94_'
 stats "Data/pres_0.95.dat" using 2 nooutput name 'Y_95_'
 stats "Data/pres_0.96.dat" using 2 nooutput name 'Y_96_'
-stats "Data/pres_0.97.dat" using 2 nooutput name 'Y_97_'
-stats "Data/pres_0.98.dat" using 2 nooutput name 'Y_98_'
 
 set xrange [-0.105:1]
-#set label '{\color[RGB]{114,151,230} \footnotesize 0.12}' at -0.05,Y_98_max/scale_fac_pres center
-#set label '{\color[RGB]{103,235,132} \footnotesize 0.13}' at -0.05,Y_97_max/scale_fac_pres center
-set label '{\color[RGB]{249,122,109} \footnotesize 0.14}' at -0.05,Y_96_max/scale_fac_pres center
-set label '{\color[RGB]{249,201,109} \footnotesize 0.15}' at -0.05,Y_95_max/scale_fac_pres center
-set label '{\color[RGB]{29,69,153} \footnotesize 0.16}' at -0.05,Y_94_max/scale_fac_pres center
-set label '{\color[RGB]{17,173,52} \footnotesize 0.17}' at -0.05,Y_93_max/scale_fac_pres center
-set label '{\color[RGB]{230,43,23} \footnotesize 0.18}' at -0.05,Y_92_max/scale_fac_pres center
-set label '{\color[RGB]{230,159,23} \footnotesize 0.19}' at -0.05,Y_91_max/scale_fac_pres center
+set label '{\color[RGB]{114,151,230} \footnotesize 0.14}' at -0.05,Y_96_max/scale_fac_pres center
+#set label '{\color[RGB]{103,235,132} \footnotesize 0.15}' at -0.05,Y_95_max/scale_fac_pres center
+#set label '{\color[RGB]{249,122,109} \footnotesize 0.16}' at -0.05,Y_94_max/scale_fac_pres center
+#set label '{\color[RGB]{249,201,109} \footnotesize 0.17}' at -0.05,Y_93_max/scale_fac_pres center
+#set label '{\color[RGB]{29,69,153} \footnotesize 0.18}' at -0.05,Y_92_max/scale_fac_pres center
+set label '{\color[RGB]{17,173,52} \footnotesize 0.19}' at -0.05,Y_91_max/scale_fac_pres center
 
 set xtics 0,0.2,1 nomirror
 set ytics 0,10,40 nomirror
@@ -83,10 +79,10 @@ plot \
  "Data/pres_0.92.dat" using (sqrt($1)):($2/scale_fac_pres) title "0.18" with lines linestyle 5 axes x1y1, \
  "Data/pres_0.91.dat" using (sqrt($1)):($2/scale_fac_pres) title "0.19" with lines linestyle 6 axes x1y1, \
 
- #"Data/q_saf_0.98.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.12" with lines linestyle 1 axes x1y2, \
- #"Data/q_saf_0.97.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.13" with lines linestyle 2 axes x1y2, \
- #"Data/pres_0.98.dat" using (sqrt($1)):($2/scale_fac_pres) title "0.12" with lines linestyle 1 axes x1y1, \
- #"Data/pres_0.97.dat" using (sqrt($1)):($2/scale_fac_pres) title "0.13" with lines linestyle 2 axes x1y1, \
+ #"Data/q_saf_0.99.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.11" with lines linestyle 6 axes x1y2, \
+ #"Data/q_saf_0.98.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.12" with lines linestyle 7 axes x1y2, \
+ #"Data/pres_0.99.dat" using (sqrt($1)):($2/scale_fac_pres) title "0.11" with lines linestyle 6 axes x1y1, \
+ #"Data/pres_0.98.dat" using (sqrt($1)):($2/scale_fac_pres) title "0.12" with lines linestyle 7 axes x1y1, \
 
 
 set origin 0.625,0.6
@@ -115,6 +111,5 @@ plot \
  "Data/q_saf_0.91.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.19" with lines linestyle 6 axes x1y2, \
 
  #"Data/q_saf_0.98.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.12" with lines linestyle 1 axes x1y2, \
- #"Data/q_saf_0.97.dat" using (sqrt($1)):($2/scale_fac_q_saf) title "0.13" with lines linestyle 2 axes x1y2, \
 
 unset multiplot
