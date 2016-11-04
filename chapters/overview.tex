@@ -3,9 +3,9 @@
 
 \startchap{To} describe the behavior of a hot plasma theoretically, many different degrees of abstraction can be used, each with its own assumptions and simplifications, which result in a certain complexity and domain of physical validity.
 
-Of interest to this work is the Magnetohydrodynamical (MHD) viewpoint, which treats plasma as a fluid in a way similar to that used in ordinary fluid dynamics. More specifically, the extended energy principle is used, which is built from MHD theory. This will therefore be the end point of this chapter. To get a more complete overview, however, the steps that lead to the theory of MHD are also worth having a look at, starting from the most elementary approach where the plasma particles are described individually, and building up abstraction step by step, making assumptions on the way, and necessarily shrinking the domain of validity. Note that, clearly, there is no pretention of rigor, as the only goal is to give an overview which can be helpful to understand the rest of this work.
+Of interest to this work is the Magnetohydrodynamical (MHD) viewpoint, which treats plasma as a fluid in a way similar to that used in ordinary fluid dynamics. More specifically, the extended energy principle is used, which is built from MHD theory. This will therefore be the end point of this chapter. To get a more complete overview, however, the steps that lead to the theory of MHD are also worth having a look at, starting from the most elementary approach where the plasma particles are described individually, and building up abstraction step by step, making assumptions on the way, and necessarily shrinking the domain of validity. Note that, clearly, there is no pretension of rigor, as the only goal is to give an overview which can be helpful to understand the rest of this work.
 
-In a first section, the steps leading from a fundamental particle picture of the plasma to a statistal one through the \textit{Boltzmann equation} are considered. Afterwards, in section \ref{sec:fluid}, the topic of interest is the mathematical procedure of taking moments to perform averaging of velocities in order to get to a \textit{fluid description} of the plasma. Subsequently, section \ref{sec:MHD} treats further simplifications that allow for a description of the plasma with a single fluid, such as the description with \textit{MHD}. Finally, using MHD, in section \ref{sec:energy_principle}, the extended energy principle is explained.
+In a first section, the steps leading from a fundamental particle picture of the plasma to a statistical one through the \textit{Boltzmann equation} are considered. Afterwards, in section \ref{sec:fluid}, the topic of interest is the mathematical procedure of taking moments to perform averaging of velocities in order to get to a \textit{fluid description} of the plasma. Subsequently, section \ref{sec:MHD} treats further simplifications that allow for a description of the plasma with a single fluid, such as the description with \textit{MHD}. Finally, using MHD, in section \ref{sec:energy_principle}, the extended energy principle is explained.
 
 
 \section{The Boltzmann equation}\label{sec:boltzmann}\index{Boltzmann equation}
@@ -34,7 +34,7 @@ To be of a practical form, therefore, this system needs to be cut at some point 
 \begin{equation}
     \dd{f}{t} + \vec{v} \cdot \nabla_{\vec{r}}f + \vec{a} \cdot \nabla_{\vec{v}}f = \left(\dd{f}{t}\right)_\text{coll}
 \end{equation}
-where now the subscript 1 is left out in $f$ and $\vec{a}$ is the acceleration. The right-hand side describes the force due to collisions and multiple forms of various exist of complexity are possible. This equation is called the \textit{Boltzmann equation}. Note that not considering higher orders of reduced distribution functions implies that the influence a particle has over another is limited, that they behave rather independently.
+where now the superscript 1 is left out in $f \equiv f^1$ and $\vec{a}$ is the acceleration. The right-hand side describes the force due to collisions and multiple forms of various exist of complexity are possible. This equation is called the \textit{Boltzmann equation}. Note that not considering higher orders of reduced distribution functions implies that the influence a particle has over another is limited, that they behave rather independently.
 
 Finally, if the system can be assumed to be collisionless, the Boltzmann equation reduces to the Vlasov equation:
 \begin{equation}
@@ -51,7 +51,7 @@ To further simplify the kinetic description of the plasma, where velocity is sti
     n_\alpha &= \int f \d{\vec{v}}  \ , \\
     \vec{u}_\alpha &= \int \vec{v} f \d{\vec{v}} \ ,
 \end{align}
-but there exist infinitely many. Not all, however, have clear physical meaning such as the two above. Note that the subscript $\alpha$ has been used to avoid confusion with the reduced distribution function terminology of order $i$: $\alpha$ refers to a particular species here, either a particular ion type or the electrons.
+but there exist infinitely many. Not all, however, have clear physical meaning such as the two above. Note that now the subscript $\alpha$ has been used to avoid confusion with the reduced distribution function terminology of order $i$: $\alpha$ refers to a particular species here, either a particular ion type or the electrons.
 
 Integrating the moments of the Boltzmann or Vlasov equation over velocity space, an infinite number of equations is yielded, each connecting a particular moment to moments of a higher order, similarly to the BBGKY hierarchy, where equations coupled reduced distribution functions of different orders. Again, to be practical, these equations have to be cut at some point, and closed using physical assumptions. The result is then a series of equations that describe the time-evolution of the different moments of the distribution function.
 
@@ -67,26 +67,26 @@ where $k$ is the Boltzmann constant and $m_\alpha$ is the mass and $T_\alpha$ th
 
 Since the Maxwellian distribution is the state of a system at thermal equilibrium, as is known from statistical physics, it is the state towards which a distribution function tends to evolve. Considering the deviations thereof are therefore of physical interest for closure. This is where the collision force comes into play, as appropriate expressions must be designed to link these to lower-order moments. The most known set of equations is called the {Braginskii equations}\index{Braginskii equations} \cite{braginskii1965transport}, and they are used often in numerical codes, such as B2 \cite{reiter2005eirene}. Note that in order for the plasma to evolve towards the Maxwellian equilibrium, its particles must experience sufficient collisions as a necessary relaxation process.\footnote{As stated in chapter \ref{cha:introduction}, this is not completely true: In the case of magnetic nuclear fusion plasmas, the  anisotropy introduced by the strong magnetic field tends to take the role of collisions to thermalize the plasma.} In other words: fluid descriptions imply slow time scales or high-collisionality.
 
-To recapitulate, the end result of taking moments of the Boltzmann or Vlasov equation, combined with appropriate closure to limit the number of equations, sets of equations can be become that describe the plasma in terms of its individual fluids or species, such as electrons and various ion types. These take the form of evolution equations that describe the time evolution of macroscopic plasma quantities such as density, momentum and temperature, depending on the closure. Often, however, having multiple species in the description of the plasma contains still a lot of information. In this case, there exists the possibility to simplify things and to go to a single-fluid description, of which MHD is one very often used possibility.
+To recapitulate, the end result of taking moments of the Boltzmann or Vlasov equation, combined with appropriate closure to limit the number of equations, sets of equations can be obtained that describe the plasma in terms of its individual fluids or species, such as electrons and various ion types. These take the form of evolution equations that describe the time evolution of macroscopic plasma quantities such as density, momentum and temperature, depending on the closure. Often, however, having multiple species in the description of the plasma contains still a lot of information. In this case, there exists the possibility to simplify things and to go to a single-fluid description, of which MHD is one very often used possibility.
 
 
 \section{Magnetohydrodynamics}\label{sec:MHD}\index{MHD}
-A single-fluid description can be derived from a multi-fluid description by making additional asumptions. More exactly, another assumptions is made considering the length scales in the plasma \cite{goedbloed2004principles}, on top of the assumptions of independent particles for the Boltzmann or Vlasov description of section \ref{sec:boltzmann} and of slow time scales or high-collisionality for the multi-fluid models of section \ref{sec:fluid}. 
+A single-fluid description can be derived from a multi-fluid description by making additional assumptions. More exactly, another assumptions is made considering the length scales in the plasma \cite{goedbloed2004principles}, on top of the assumptions of independent particles for the Boltzmann or Vlasov description of section \ref{sec:boltzmann} and of slow time scales or high-collisionality for the multi-fluid models of section \ref{sec:fluid}. 
 
 \subsection{Quasi-neutral ideal plasma}
-In MHD, the length scales considered must be of sufficient size for the plasma to be quasi-neutral; i.e. they must be \textit{macroscopical}. By this is meant that any local imbalance in the ratio between positive charges due to ions and negative charges due to electrons, at least for non-exotic plasmas, is quickly balanced by the movement of the agile small electrons. Furthermore, this also means that the cyclotron motion of charged particles around a magnetic field line, described in section \ref{sec:intro} is averaged out in time on MHD time- and length scales.
+In MHD, the length scales considered must be of sufficient size for the plasma to be quasi-neutral; i.e. they must be \textit{macroscopic}. By this is meant that any local imbalance in the ratio between positive charges due to ions and negative charges due to electrons, at least for non-exotic plasmas, is quickly balanced by the movement of the agile small electrons. Furthermore, this also means that the cyclotron motion of charged particles around a magnetic field line, described in section \ref{sec:intro} is averaged out in time on MHD time- and length scales.
 
 Subsequently, in this work \textit{ideal MHD} is used, which is a statement about the conductive properties of the plasma. It means that the plasma resistivity is so low that any resistive effect unfolds on time scales much slower than the ones interested in. At high temperatures, this is an easy condition to satisfy, as plasma resistivity drops to very low values.\footnote{So low, in fact, that it seems to be next to impossible to achieve plasma fusion with only Ohmic heating; i.e. heating that that occurs by driving a current through the plasma.}
 
 \subsection{MHD equations}
-The resulting system of ideal MHD equations now take the much more managable form:
+The resulting system of ideal MHD equations now take the much more manageable form:
 \begin{align}
     \label{eq:continuity} &\dd{\rho}{t} + \nabla \cdot \left(\rho \vec{v}\right) = 0 \ ,  \\
     \label{eq:momentum_evolution} &\rho \left( \dd{\vec{v}}{t} + \vec{v}\cdot\nabla\vec{v} \right) + \nabla p - \rho \nabla \Phi - \frac{1}{\mu_0} \left( \nabla \times \B\right) \times \B = 0 \ , \\
-    \label{eq:pressure_evolution} &\dd{p}{t} + \vec{v} \cdot \nabla p + \gamma p \nabla \cdot \vec{v} \ , \\
-    \label{eq:magn_field_evolution} &\dd{\B}{t} - \nabla \times \left(\vec{v}\times\B\right) \ ,
+    \label{eq:pressure_evolution} &\dd{p}{t} + \vec{v} \cdot \nabla p + \gamma p \nabla \cdot \vec{v} = 0 \ , \\
+    \label{eq:magn_field_evolution} &\dd{\B}{t} - \nabla \times \left(\vec{v}\times\B\right) = 0 \ ,
 \end{align}
-with $\Phi$ the gravitational potential, $\gamma$ the adiabatic constant and $\mu_0$ the vacuum permeability and $\B$ the magnetic field. Furthermore, the density $\rho$, momentum $\rho \vec{v}$ and pressure $p$ are average values of all the plasma species:
+with $\Phi$ the gravitational potential, $\gamma$ the adiabatic constant, $\mu_0$ the vacuum permeability and $\B$ the magnetic field. Furthermore, the density $\rho$, momentum $\rho \vec{v}$ and pressure $p$ are average values of all the plasma species:
 \begin{align}
     \rho &= \sum_\alpha n_\alpha m_\alpha \ , \\
     \rho \vec{v} &= \sum_\alpha \vec{u}_\alpha n_\alpha m_\alpha \ , \\
@@ -110,7 +110,7 @@ The linearization of the MHD equations then results from assuming the perturbed 
     &B_1 = \nabla \times \left( \vec{\xi}\times\B_0 \right) \ , \\
     &p_1 = - \vec{\xi} \cdot \nabla p_0 - \gamma p_0 \nabla \cdot \vec{\xi} \ , \\
 \end{align}
-which can be filled in into equation \ref{eq:magn_field_evolution}, yielding a form of Newton's second law, namely equation \ref{eq:Force} for normal modes:
+which can be filled in into the linearized version of equation \ref{eq:momentum_evolution}, yielding a form of Newton's second law, namely equation \ref{eq:Force} for normal modes:
 \begin{equation}
     -\rho_0 \omega^2 \vec{\xi} = \vec{F} \left( p_1\left(\vec{\xi}\right), \B_1\left(\vec{\xi}\right), \rho_1\left(\vec{\xi}\right) \vphantom{\frac{1}{2}} \right) \ ,
 \end{equation}

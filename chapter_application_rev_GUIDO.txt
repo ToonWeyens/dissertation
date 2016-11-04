@@ -1,0 +1,132 @@
+page 83:
+
+ELMs are not a cycling between ballooning and peeling modes (whatever that means).
+
+ELMs are peeling-ballooning instabilities. A peeling-ballooning mode is ONE instability with both pressure and current as driving forces.
+
+ELMS limit the maximum pressure at the top of the pedestal an H-mode plasma can obtain. 
+
+This is why the pressure at the top of the pedestal goes down with increased ripple (i.e. because the stability limit is lower).
+
+
+page84:
+
+It is not the D-shape that is essential, it is the x-point. The requirement to obtain an H-mode is sufficient heating power (i.e. power flux through the plasma boundary).
+
+The pedestal is formed due to the stabilisation of the turbulence in the region inside the separatrix.
+
+
+page84:
+
+All the pressures and pressure gradients you use are based on JET geometry with R=2.96m. I would not mention anywhere R0=1. You are not using this. Not even in the normalisation.
+
+The JET-like parameters you use are:
+
+R=2.96
+
+B0=2.1
+
+mu_0 I / a B = 1.3
+
+beta_poloidal = 1.0
+
+a/R = 0.32
+
+
+page 84:
+
+The formulas for the pressure profile are not correct. You can find the epxression in the helena source code at line 2116 (the routine inipres, with ipai=5)
+
+         DP = 1. + API * PSI + BPI * PSI**2 + CPI * PSI**3
+     >          + DPI * PSI**4
+          IF (HPI.LE.EPI) HPI=1.0
+ EHPI = (EPI+HPI)/2.
+          SS = SQRT(PSI)
+          IF ((SS.GT.EPI).AND.(SS.LE.EHPI)) THEN
+   CALL CUBFCT(SS,EPI,EHPI,DP1,DP2)
+            DP = DP + FPI*DP1**GPI
+ ELSEIF ((SS.GT.EHPI).AND.(SS.LT.HPI)) THEN
+   CALL CUBFCT(SS,EHPI,HPI,DP1,DP2)
+            DP = DP + FPI*DP2**GPI
+          ENDIF
+
+
+The basic profile is DP = 1 - PSI
+
+to which the local pedestal is added.
+
+Note that the cubic function is taken to the power GPI (=0.03).
+
+Thus the resulting addition for the pedestal is an almost square function between ss=EPI and ss=1.
+
+
+page 85
+
+The total pressure is not kept constant for normalisation. One has to make a choice. The choice is to keep the total thermal energy in the plasma constant, to avoid contributions of the main plasma to the stability limits.
+
+
+page 85
+
+I am not sure what the study of the width of the pedestal (as you have done here) makes sense. I think I would remove it.
+
+You should do the study of the width at fixed pedestal pressure at the top of the pedestal. Now you are changing the width and the height at the same time.
+
+This gives the confusing result that increasing the width is stabilising. Increasing the width is normally DEstabilising.
+
+
+Page 88
+
+Figure 5.4 is not really necessary.
+
+
+page 90
+
+The steep pressure gradient at the edge is a CONSEQUENCE of the H-mode (i.e. through the stabilisation of turbulence), not a condition to obtain it.
+
+
+page 92
+figure captions, I would say that the growth rates are normalised with the Alfven time at the axis (not R=1, B=1, this is confusing and not necessary). 
+
+
+page 92
+
+As mentioned above, figure 5.8 is very confusing. It gives the wrong message due to your choice of lowering the pressure at the top of the pedestal while increasing the width.
+
+Given the limited time, I would remove the results on the width variation.
+
+
+page 92
+
+I don't understand the discussion on the "unstable primary mode number". What is meant by this. From the results, I see that the highest n is always the most unstable mode.
+
+Thus at marginal stability it is the highest n mode which has just become stable. The highest n mode will be the first mode to become unstable when you increase the pressure gradient above the stability limit.
+
+
+page 93, fig 5.9
+
+Why does the growth rate not go to zero at marginal stability, i.e. at grad_P_ped = 90 kPa.
+
+I would express it in terms of pressure at the top of the pedestal. The gradient with respect to a normalised radius is a bit confusing.
+
+
+page 94, fig 5.11
+
+I did not find the COBRA results.
+
+Instead of using the helena parameters (0.5, 0.6,0.7), please use the physically relevant parameters, the pressure at the top of the pedestal.
+
+
+page 95
+
+I would mention the results from the Saibene paper which shows how much the pressure at the top of the pedestal is reduced when adding ripple.
+
+This can be almost directly compared to your results. The pressure at the top of the pedestal is determined by the MHD stability limit.
+
+I think you will find  that your results are in very good agreement!
+
+(assuming ripple can be translated to change in boundary, like you do).
+
+
+Can you not make a similar plot as 5.10 for the case with ripple?
+
+

@@ -34,8 +34,8 @@
 % positioning of nodes
 \tikzset{
   base/.style={draw, on chain, on grid, align=center, minimum height=4ex},
-  proc/.style={base, rectangle, text width=8em},
-  test/.style={base, diamond, aspect=1.5, text width=5em},
+  proc/.style={base, rectangle, text width=5.3em},
+  test/.style={base, diamond, aspect=1.8, text width=5em},
   term/.style={proc, rounded corners},
   % coord node style is used for placing corners of connecting lines
   coord/.style={coordinate, on chain, on grid, node distance=\boxheight and 0.3*\boxwidth},
@@ -104,7 +104,7 @@
   \draw [*->,lcnorm] (t0.east) -- (p2.west);
 \path (t0.west) to node [near start, yshift=1em] {\textit{R.A.}} (p5.east); 
   \draw [o->,lcnorm] (t0.west) -- (p5.east);
-\path (p2.south) to node [xshift=2.1em] {\textit{par. jobs}} (p3.north); 
+\path (p2.south) to node [xshift=-2.1em] {\textit{par. jobs}} (p3.north); 
   \draw [<->,lccong] (p2.south) -- (p3.north);
 % \path (p1.south) to node [near start, yshift=1em] {} (p2.north); 
   \draw [->,lcnorm] (p3.west) -- (p4.east);

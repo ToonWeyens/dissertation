@@ -6,8 +6,8 @@
 % Cannot put this in standardsetup
 \usetikzlibrary{shapes,arrows,chains}
 
-%%% FOR SPEEDIER COMPILATION
-%%\includeonly{chapters/titlepage}
+% FOR SPEEDIER COMPILATION
+%\includeonly{chapters/titlepage_UC3M}
 
 \begin{document}
 
@@ -17,7 +17,8 @@
 
 % FRONT MATTER
 \begin{frontenv}
-    \include{chapters/titlepage}
+    \include{chapters/titlepage_UC3M}
+    %\include{chapters/titlepage_Tue}
 
     \include{chapters/abstract}
 
@@ -38,8 +39,8 @@
     \addcontentsline{toc}{chapter}{\nameref{cha:lot}}
     \cleardoublepage
 
-    \include{chapters/symbollist}
-    \cleardoublepage
+    %\include{chapters/symbollist}
+    %\cleardoublepage
 \end{frontenv}
 
 % MAIN MATTER

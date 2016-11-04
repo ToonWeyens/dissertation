@@ -15,7 +15,7 @@
 \indexentry{high-$n$|hyperpage}{7}
 \indexentry{short wavelength|hyperindexformat{\see {high-$n$}}}{7}
 \indexentry{fluted perturbation|hyperpage}{7}
-\indexentry{Eikonal|hyperpage}{8}
+\indexentry{eikonal|hyperpage}{8}
 \indexentry{edge|hyperpage}{9}
 \indexentry{ballooning mode|hyperpage}{9}
 \indexentry{peeling mode|hyperpage}{9}
@@ -32,10 +32,11 @@
 \indexentry{low confinement|hyperindexformat{\see {L-mode}}}{11}
 \indexentry{TBM|hyperpage}{13}
 \indexentry{test blanket module|hyperindexformat{\see {TBM}}}{13}
+\indexentry{toroidal field ripple|hyperpage}{13}
 \indexentry{CASTOR|hyperpage}{14}
 \indexentry{MISHKA|hyperpage}{14}
 \indexentry{CAS3D|hyperpage}{14}
-\indexentry{TERPSICHORE|hyperpage}{14}
+\indexentry{TERPSICHORE|hyperpage}{15}
 \indexentry{JOREK|hyperpage}{15}
 \indexentry{Boltzmann equation|hyperpage}{18}
 \indexentry{hot plasma|hyperpage}{18}
