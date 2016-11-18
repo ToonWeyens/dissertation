@@ -17,8 +17,8 @@
 
 % FRONT MATTER
 \begin{frontenv}
-    \include{chapters/titlepage_UC3M}
-    %\include{chapters/titlepage_Tue}
+    %\include{chapters/titlepage_UC3M}
+    \include{chapters/titlepage_TUe}
 
     \include{chapters/abstract}
 
@@ -71,9 +71,14 @@
 
 % BACK MATTER
 \begin{backenv}
-    \printbibliography[heading=bibintoc,title=References]
+    \include{chapters/CV}
     \cleardoublepage
     
+    \printbibliography[heading=bibintoc,title=References]
+    \cleardoublepage
+
     \printindex
+    \markboth{Index}{}
+    \cleardoublepage
 \end{backenv}
 \end{document}

@@ -23,6 +23,7 @@ set style fill solid border -1
 set boxwidth 0.9
 set xtic scale 0
 set style fill pattern 1 border lt -1
+set xzeroaxis
 
 set ylabel "Energy fraction"
 

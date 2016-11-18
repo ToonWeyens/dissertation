@@ -1,87 +1,122 @@
 \begin{titlepage}
+    \newgeometry{top=2cm,bottom=2cm,right=2cm,left=2cm}
+    
     \pagestyle{empty}
-    \setmainfont{TUEScala.otf}[
-        BoldFont=TUEScala-Bold.otf,
-        ItalicFont=TUEScala-Italic.otf,
-        BoldItalicFont=TUEScala-BoldItalic.otf]
+    \setmainfont{Arial}
+    %\setmainfont{TUEScala.otf}[
+        %BoldFont=TUEScala-Bold.otf,
+        %ItalicFont=TUEScala-Italic.otf,
+        %BoldItalicFont=TUEScala-BoldItalic.otf]
     
     \begin{center}
-        \vspace*{1cm}
+        \vspace*{1.5cm}
         
-        {\Huge \textbf{\thetitle}}
+        \LARGE\bfseries \thetitle
+    \end{center}
+    
+    \newpage
+    
+    \vspace*{\fill}
+    
+    \noindent
+    \includegraphics[height=0.9cm]{figures/UC3M.png} \hfill
+    \includegraphics[height=0.9cm]{figures/TUe_text.png} \hfill
+    \includegraphics[height=0.9cm]{figures/ITER.jpg} \hfill
+    \includegraphics[height=0.9cm]{figures/fusion_dc.png} \hfill
+    \includegraphics[height=0.9cm]{figures/Erasmus_Mundus.png}
+    
+    \vspace{0.5cm}
+    
+    {\sloppy \noindent
+        This research was sponsored in part by DGICYT (Direcci\'on General de Investigaciones Cient\'ificas y Tecnol\'ogicas) of Spain under Project No. \mbox{ENE2012-38620-C02-02} and Project. No. \mbox{ENE2015-68265}, and also in part by \mbox{EUROFUSION-WP14-EDU} and through \mbox{FUSENET} mobility funding.  This work was carried out within the framework of the Erasmus Mundus International Doctoral College in Fusion Science and Engineering (FUSION-DC). ITER is the Nuclear Facility INB no. 174. The views and opinions expressed herein do not necessarily reflect those of the ITER Organization
+    \par}
+    
+    \vspace{0.09cm}
+    
+    \begin{flushleft}
+        A catalogue record is available from the Eindhoven University of Technology Library.
         
-        \vspace{2.5cm}
+        \vspace{0.5cm}
+        
+        Weyens, Toon \\
+        \textit{\thetitle} \\
+        Universidad Carlos III de Madrid, 2012--2016 \\
+        Technische Universiteit Eindhoven, 2016 \\
+        ISBN: \texttt{ISBN} \\
+        NUR: 928
+        
+        \vspace{0.32cm}
+        \begin{minipage}{.8\textwidth}
+            Cover: \textit{A perturbation of the ballooning kind} \\
+            Montage by \textit{Pictobot Studio} \\
+        \end{minipage}%
+        \begin{minipage}{.18\textwidth}
+            \hfill \includegraphics[height=1.4cm]{figures/pictobot.jpg} \\
+        \end{minipage}
+        
+        \vspace{0.6cm}
+        \copyright \ 2016 Toon Weyens
+    \end{flushleft}
+    
+    \newpage
+    
+    \begin{center}
+        \vspace*{1.5cm}
+        
+        % correct line spacing from http://tex.stackexchange.com/a/77912/78675
+        \begin{center}
+            \LARGE\bfseries \thetitle
+        \end{center}
+        
+        \vspace{1.6cm}
         
         PROEFSCHRIFT
         
-        \vspace{2.5cm}
+        \vspace{1.9cm}
         
-        ter verkrijging van de graad van doctor aan de \\
-        Technische Universiteit Eindhoven, op gezag van de \\
-        rector magnificus, prof.dr.ir. F.~P.~T. Baaijens, voor een \\
-        voor een commissie aangewezen door het College \\
-        voor Promoties in het openbaar te verdedigen op \\
-        \texttt{dayname} \texttt{day} \texttt{month} \texttt{year} om \texttt{hour}.\texttt{minute} uur
+        ter verkrijging van de graad van doctor aan de Technische Universiteit \\
+        Eindhoven, op gezag van de rector magnificus, prof.dr.ir. F.~P.~T. Baaijens, \\
+        voor een commissie aangewezen door het College voor Promoties, in het \\
+        openbaar te verdedigen op woensdag 1 februari 2017 om 16:00 uur
         
-        \vspace{2.5cm}
+        \vspace{1.4cm}
         
         door
         
-        \vspace{1.5cm}
+        \vspace{1.76cm}
         
         \theauthor
         
-        \vfill
+        \vspace{2.23cm}
         
-        geboren te België
+        geboren te Heusden-Zolder, België
+        
+        \vfill
     \end{center}
     
     \newpage
     
     \begin{flushleft}
-        %Dit proefschrift is goedgekeurd door de promotoren:
-        Dit proefschrift wordt hopelijk gauw goedgekeurd door de promoteren:
+        Dit proefschrift is goedgekeurd door de promotoren en de samenstelling van de promotiecommissie is als volgt:
         
         \vspace{1cm}
         
-        prof. dr. ir. Guido Huijsmans\footnote{\label{foot:TUe}Eindhoven University of Technology}\footsep\footnote{\label{foot:cea}IRFM, CEA-Cadarache}
-        en \\
-        prof. dr. Luís Raúl Sánchez Fernandez\footnote{\label{foot:UC3M}Universidad Carlos III de Madrid} \\
-        
-        \vspace{1cm}
-        
-        \vspace{2cm}
-        
-        A catalogue record is available from the Eindhoven University of Technology Library
-        
-        \vspace{0.5cm}
-        \theauthor\cref{foot:UC3M}\footsep\cref{foot:TUe} \\
-        \thetitle \\
-        ISBN \texttt{number} \\
-        NUR \texttt{number}
-        
-        \vspace{1cm}
-        
-        \texttt{LOGOs}
-        
-        \vspace{0.5cm}
-        
-        \texttt{this work was sponsered, blabla}
+        \begin{tabular}{p{3.8cm} p{9cm}}
+            voorzitter: & prof.~dr.~ir.~G.M.W.~Kroesen \\
+            $1^\text{e}$ promoter: & prof.~dr.~ir.~G.T.A.~Huijsmans \\
+            $2^\text{e}$ promoter: & {\RaggedRight prof.~dr.~L.R.~Sánchez~Fernández (Universidad \mbox{Carlos} III de Madrid)} \\
+            leden: & {\RaggedRight dr.~A.~Loarte (ITER Organization)} \\
+                   & {\RaggedRight prof.~dr.~L.~García~Gonzalo (Universidad Carlos III de Madrid)} \\
+                   & {\RaggedRight prof.~dr.~N.J.~Lopes~Cardozo} \\
+                   & {\RaggedRight dr.~J.R.~Martín~Solís (Universidad Carlos III de Madrid)} \\
+                   & {\RaggedRight prof.~dr.~ir.~B.~Koren}
+        \end{tabular}
         
         \vfill
         
-        \textregistered \ Copyright 2016 Toon Weyens \\
-        Typeset in \LaTeX \\
-        Printed by \texttt{printer name} \\
-        Cover graphics \texttt{information}
+        Het onderzoek dat in dit proefschrift wordt beschreven is uitgevoerd in \\
+        overeenstemming met de TU/e Gedragscode Wetenschapsbeoefening.
     \end{flushleft}
-    
-    \newpage
-    
-    \begin{flushright}
-%        This page was unintentionally left blank.
-        This page was intentionally left blank.
-    \end{flushright}
     
     \cleardoublepage
 \end{titlepage}
