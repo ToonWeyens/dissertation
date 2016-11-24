@@ -11,15 +11,42 @@
 \end{displayquote}
 \vspace{1cm}
 
-\startchap{Nuclear fusion} is the fundamental process that generates heat and light in the stars, and is therefore a promising potential candidate for the generation of energy on earth. However, where in the stars the extreme pressure in their center is the process that drives light elements close enough together for them to fuse and release part of their combined energy as energy, on earth extreme temperatures are employed. Matter at these temperatures exists in the state of plasma, where the atoms are stripped clean of their electrons, which makes for a system that can react very violently. Therefore, the general question of confining it in a stable way through strong magnetic fields is of great importance and this work is about a particular class of particularly important instabilities, called high-$n$ instabilities.
+\startchap{Nuclear fusion} is the fundamental process that generates heat and light in the stars but it is also a promising potential candidate for the generation of energy by man.
+However, where in the center of stars the combination of extreme temperatures with extreme pressure is what drives light elements close enough together for them to fuse and release part of their combined mass as energy, on earth only extreme temperatures can be employed.
+Matter at these temperatures exists in the state of plasma, where the atoms are stripped clean of their electrons.
+In the resulting physical system the presence of long term electromechanical forces between the charged particles can lead to violent collective behavior.
+Therefore, the general question of confining hot plasma in a stable way is crucial in order to achieve fusion.
+One strategy of doing this is by employing powerful magnetic fields to guide the charged particles around a toroidal configuration.
+This work is about a class of instabilities that these configurations are susceptible to, called high-$n$ instabilities.
 
-High-$n$ instabilities are instabilities that have strong localization around the magnetic field lines that confine the plasma, and they have previously been identified as possible culprits for important processes that occur in magnetic configurations, such as the periodic release of energy through Edge-Localized Modes (ELMs), or the disastrous complete loss of confinement during disruptions. However, the analysis of high-$n$ instabilities in realistic \D{3} geometries, including the important effects of the deformation of the plasma edge, has not been done yet in a systematic and dedicated manner. Therefore, in the first part of this work a suitable theoretic framework is developed that allows for this. Here, an important simplification can be made by considering the high-$n$ nature of the modes, while at the same time not posing any limitations on the \D{3} aspects of the instabilities.
+High-$n$ instabilities are instabilities that have strong localization around the magnetic field lines that confine the plasma, and they have previously been identified as possible culprits for some significant processes that occur in magnetic configurations, such as the periodic release of energy through Edge-Localized Modes (ELMs), or even the complete loss of confinement during disruptions, during which a large amount of energy is released to the reactor walls, damaging them.
 
-One of the results of the theoretical framework is a system of coupled ordinary differential equations that contain an eigenvalue, whose sign determines whether the mode formed by the corresponding eigenvector is unstable or not. The solution of these equations, however, is something that has to be done using numerical techniques, so to this end the numerical code PB3D is developed. This stands for \textbf{P}eeling-\textbf{B}allooning in \textbf{3}-\textbf{D}, which are two important modes that are described well through high-$n$ theory. PB3D can treat the stability of various equilibrium codes such a VMEC and HELENA in a modular way, is parallelized making use of the message-passing interface (MPI) and is optimized for speed. The code is verified making use of other, established numerical codes, as well as physical criteria.
+\newpage
+However, whereas much work has been performed in this field, the analysis of high-$n$ instabilities in realistic \D{3} geometries, including the effects of the deformation of the plasma edge, has not yet been done yet in a systematic and dedicated manner.
+Therefore, in the first part of this work a suitable theoretical framework is developed.
+Here, the simplification can be made that only modes pertaining to the same field line couple, through their high-$n$ nature.
+This reduces the dimensionality of the problem by one, but at the same time does not pose any limitations on the \D{3} aspects of the instabilities.
 
-The successful introduction of PB3D paves the way for a multitude of potential applications concerning \D{3} effects. It can be investigated, for example, how the many previous findings concerning peeling-ballooning modes in axisymmetric configurations change or not when \D{3} effects are introduced, or whether there may be new regions of stability in the parameter space that opens up when considering these \D{3} effects. These are all important considerations. To start with something, as a first concrete application, in this work the modification of the stability boundary by a toroidal field ripple is considered, due to the discreteness of the toroidal field coils. Good qualitative agreement is found with experimental results.
+One of the results of the theory is a system of coupled ordinary differential equations that can be solved for an eigenvalue, the sign of which determines whether the mode formed by the corresponding eigenvector is unstable or not.
+The solution of these equations, however, is something that has to be done using numerical techniques, so to this end the numerical code PB3D is developed.
+This stands for \textbf{P}eeling-\textbf{B}allooning in \textbf{3}-\textbf{D}, two modes that are described well through high-$n$ theory.
+PB3D can treat the stability of various equilibrium codes such a VMEC and HELENA in a modular way, is parallelized making use of the message-passing interface (MPI) and is optimized for speed.
+The code is verified making use of physical criteria and by comparisons with two other, well-established numerical codes that have ranges of applicability bordering on that of PB3D.
+The first one, MISHKA, is a general-$n$ stability code for axisymmetric equilibria, whereas the second one, COBRA, can treat general \D{3} cases, but only in the $n \rightarrow \infty$ limit, with a static edge.
 
-PB3D will be used in the future to provide answers to the other questions posed above.
+The successful introduction of PB3D paves the way for a multitude of potential applications concerning \D{3} edge effects.
+It can be investigated, for example, how many previous findings concerning peeling-ballooning modes in axisymmetric configurations change or not when \D{3} effects are introduced.
+The theory of high-$n$ stability of axisymmetric equilibria, for example, in the past has shed light on the dynamics of ELMs, and how this changes by including \D{3} effects is a topic of interest.
+This is true even more so as recently the relevance of ELM control has risen due to the potentially dangerous behavior of ELMs in the next generation nuclear fusion reactors.
+A strategy for controlling them also intrinsically relies on applying \D{3} resonant magnetic perturbations.
+The study of these effects with PB3D is planned in the near future in the ITER Organization.
+
+Before that, in this work, as a first concrete application, the modification of the stability of the pedestal of a High-confinement plasma equilibrium configuration by a toroidal field ripple is considered.
+These so-called H-mode configurations are characterized by a steep pressure gradient near the plasma edge, called the pedestal, which increases the temperature and pressure attainable in the core.
+Therefore, they are often seen as vital in order to achieve fusion.
+In practice, however, a degradation of the pedestal size is often observed, due to \D{3} modifications of the equilibrium, such as the periodic ripple in the toroidal magnetic field due to the discreteness of the toroidal field coils.
+It was observed here that the application of a toroidal ripple in the shape of the poloidal cross section in the order of a percent, lead to a substantial decrease in the highest possible pedestal pressure, in the order of 30-40\%.
+This substantiates good qualitative agreement with experimental results, where degradations of similar magnitude were observed.
 
 
 \vspace{0.5cm}

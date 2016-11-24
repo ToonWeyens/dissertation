@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="2.0">
+<Domain>
+<Information Name="Description">
+Geodesic compoment of solution vector U for Eigenvalue 1 with omega = 6.4598011859251139E-11
+</Information>
+<Grid Name="default_grid_name" GridType="Uniform">
+<Topology TopologyType="3DSMesh" NumberOfElements=" 93 50 300"/>
+<Geometry GeometryType="X_Y_Z">
+<DataItem Dimensions=" 300 50 93" NumberType="Float" Precision="8" Format="HDF">
+1_sol_U_RE.h5:/X_1
+</DataItem>
+<DataItem Dimensions=" 300 50 93" NumberType="Float" Precision="8" Format="HDF">
+1_sol_U_RE.h5:/Y_1
+</DataItem>
+<DataItem Dimensions=" 300 50 93" NumberType="Float" Precision="8" Format="HDF">
+1_sol_U_RE.h5:/Z_1
+</DataItem>
+</Geometry>
+<Attribute Name="Geodesic comp. of EV" AttributeType="Scalar" Center="Node">
+<DataItem Dimensions=" 300 50 93" NumberType="Float" Precision="8" Format="HDF">
+1_sol_U_RE.h5:/var_1
+</DataItem>
+</Attribute>
+</Grid>
+</Domain>
+</Xdmf>

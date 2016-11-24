@@ -1,0 +1,74 @@
+\documentclass{article}
+
+% absolute placement
+\usepackage[paperwidth=24cm,paperheight=6cm,
+    hmargin={1cm,1cm},top=0.7cm,bottom=0.7cm,nofoot,nohead%
+    %,showframe,showcrop%
+    ]{geometry}% to define margins, etc.
+\setlength{\parindent}{0pt}
+
+\usepackage[absolute,%
+%showboxes,%
+%overlay%
+]{textpos}
+
+\usepackage{tikz}
+\usetikzlibrary{fadings}
+\usetikzlibrary{calc}
+\definecolor{stylecolor}{rgb}{0.00, 0.00, 0.40} 
+\definecolor{mygray}{gray}{0.8}
+
+\RequirePackage{graphicx}% for graphics
+
+\RequirePackage{amsmath}
+
+\RequirePackage[no-math]{fontspec}
+    \pdfprotrudechars=2
+    \pdfadjustspacing=2
+    \newfontfeature{Microtype}{protrusion=default;expansion=default}
+    \directlua{fonts.protrusions.setups.default.factor=.5}
+    \defaultfontfeatures{Ligatures=TeX}
+    \setmainfont[Microtype,Scale=MatchLowercase]{Myriad Pro}
+
+\RequirePackage{titling}
+
+\begin{document}
+\pagestyle{empty}
+
+\title{3D Ideal Linear Peeling Ballooning Theory in Magnetic Fusion Devices}
+\author{Toon Weyens}
+
+\begin{textblock*}{\pagewidth}[0,0.5](0cm,0.5\pageheight)
+    \begin{tikzpicture}
+    \path (0,0) rectangle (\paperwidth,\paperheight);
+    \node[scope fading=east,inner sep=0pt,outer sep=0pt,anchor=north east] at(0,\paperheight) {\includegraphics[width=\pagewidth]{cover_page_450.png}};
+    \end{tikzpicture}
+\end{textblock*}
+
+\begin{textblock*}{14cm}[0,0](9cm,0.9cm)
+    {\fontspec{CronosPro-BoldCapt} \fontsize{28}{28}\selectfont \thetitle}
+    \vspace{0.1cm}
+    
+    {\hfill \fontsize{15}{15}\selectfont by \ \theauthor}
+\end{textblock*}
+
+\begin{textblock*}{14cm}[0,1](9cm,5.1cm)
+    \makebox[\linewidth][s]{\fontsize{15}{15}\selectfont Ph.D. defence 16:00, February $\text{1}^\text{st}$, 2017 --- TU/e Auditorium 5}
+\end{textblock*}
+
+\begin{tikzpicture}[overlay,remember picture]
+\draw [line width=2pt, color=stylecolor]
+    ($ (current page.north west) + (1pt,-1pt) $)
+    rectangle
+    ($ (current page.south east) + (-1pt,1pt) $);       
+\draw [line width=2pt,rounded corners=2pt, color=stylecolor]
+    ($ (current page.north west) + (1pt,-1pt) $)
+    rectangle
+    ($ (current page.south east) + (-1pt,1pt) $);       
+\draw [line width=1pt,rounded corners=2pt, color=mygray]
+    ($ (current page.north west) + (2pt,-2pt) $)
+    rectangle
+    ($ (current page.south east) + (-2pt,2pt) $);       
+\end{tikzpicture}
+
+\end{document}

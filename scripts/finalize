@@ -1,0 +1,10 @@
+if [[ $# -lt 1 ]]; then
+    echo "ERROR: Need to provide the name of the file (without .pdf)"
+    exit 1
+fi
+
+pdftk $1.pdf output $1_TEMP.pdf owner_pw PB3Dpeelingballooning allow printing
+qpdf --linearize $1_TEMP.pdf $1_FINALIZED.pdf
+rm $1_TEMP.pdf
+
+echo "Finalized version stored in $1_FINALIZED.pdf"

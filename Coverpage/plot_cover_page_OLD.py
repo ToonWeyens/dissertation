@@ -75,7 +75,7 @@ print
 print "Creating plots"
 print
 for id in range(0,n_slices):
-    OpenDatabase("localhost:/home/toon/Documents/PHD/PB3D/Run/PLOT_CBM18/PLOT_"+repr(file_id[id])+"/Data/1_sol_pert.xmf", 0)
+    OpenDatabase("localhost:/home/toon/Documents/PHD/Dissertation/Coverpage/HDF5/"+repr(file_id[id])+"/1_sol_pert.xmf", 0)
     AddPlot("Pseudocolor","total perturbation")
     SetActivePlots(id)
     AddOperator("IndexSelect", 0)

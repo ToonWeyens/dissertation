@@ -1,19 +1,33 @@
 \documentclass[11pt,openright]{book}
 %\documentclass[11pt,openright,draft]{book}
 
+% FOR PRINTING:
+% - uncomment "hidelinks'
+% - comment the COVER PAGE and BACK PAGE
+
 \usepackage{standardsetup}
+\hypersetup{pdfauthor={Toon Weyens},%
+    baseurl=https://pb3d.github.io/,%
+    pdftitle={3D Ideal Linear Peeling Ballooning Theory in Magnetic Fusion Devices},%
+    pdfsubject={Ph.D. dissertation},%
+    pdfkeywords={PB3D, Magnetohydrodynamics, MHD, nuclear, fusion, plasma, stability, ideal, linear, peeling-ballooning, peeling, ballooning, 3D, 3-D, three-dimensional},%
+    pdfproducer={Toon Weyens},%
+    pdfcreator={Toon Weyens},%
+    %hidelinks,% for printing
+    pdfduplex=DuplexFlipLongEdge
+}
 
 % Cannot put this in standardsetup
 \usetikzlibrary{shapes,arrows,chains}
 
-% FOR SPEEDIER COMPILATION
-%\includeonly{chapters/titlepage_UC3M}
-
 \begin{document}
 
-\title{Three-dimensional peeling-ballooning theory in magnetic fusion devices}
+\title{3D Ideal Linear Peeling Ballooning Theory in Magnetic Fusion Devices}
 \date{2013-2016}
 \author{Toon Weyens}
+
+% COVER PAGE
+\includepdf{Coverpage/cover_FRONT.pdf}
 
 % FRONT MATTER
 \begin{frontenv}
@@ -81,4 +95,8 @@
     \markboth{Index}{}
     \cleardoublepage
 \end{backenv}
+
+% BACK PAGE
+\includepdf[openright]{Coverpage/cover_BACK.pdf}
+
 \end{document}

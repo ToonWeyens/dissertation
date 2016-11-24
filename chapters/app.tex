@@ -1,10 +1,10 @@
-\chapter{Modification of Stability by \\ Toroidal Field Ripple}
+\chapter{Modification of Stability by \texorpdfstring{\\}{} Toroidal Field Ripple}
 \label{cha:app}
 
-\begin{displayquote}\itshape
+%\begin{displayquote}\itshape
 
-This chapter is the draft version of a paper that is to be submitted to Physics of Plasmas, or Plasma Physics and Controlled Fusion. The typography has been adapted to the style of this document
-\end{displayquote}
+%This chapter is the draft version of a paper that is to be submitted to Physics of Plasmas, or Plasma Physics and Controlled Fusion. The typography has been adapted to the style of this document
+%\end{displayquote}
 
 \startchap{Chapter} \ref{cha:PB3D} presented the new numerical code PB3D, dedicated to the study of \D{3} edge high-$n$ stability through ideal linear MHD. For verification by comparison with other, established numerical codes, a test case was used that is accepted by the community. With PB3D now functional and verified, more realistic applications can be treated.
 
@@ -21,7 +21,7 @@ Comparisons with the COBRA numerical code \cite{sanchez2000cobra} are provided, 
 The new numerical code \textbf{PB3D} (\textbf{P}eeling-\textbf{B}allooning in \textbf{3}-\textbf{D}) presented in \cite{weyens2016PB3D} is used to investigate the influence of the toroidal field ripple on the stability properties of high-confinement equilibria.
 From axisymmetric studies it has been shown that often the stability limits of the pressure in the H-mode pedestal in tokamaks are dictated by the peeling-ballooning stability boundaries \cite{snyder2002peelingballooning}. However, from experience it is also known that a toroidal field ripple, resulting from the discreteness of the toroidal field coils, can have a strong destabilizing influence on these equilibria \cite{saibene2007ripple}.
 Therefore, the \D{3} high-$n$ philosophy of PB3D make it suitable for investigating this topic.
-It is found here that toroidal ripple effects are indeed important, and that there is qualitative agreement with the same trends observed as in the experimental results from the previous reference. Also, comparisons with $n\rightarrow \infty$ results from COBRA \cite{sanchez2000cobra} are done, which are similar but slightly more unstable.
+It is found here that toroidal ripple effects are indeed important, and that there is qualitative agreement with the same trends observed as in the experimental results from the previous reference. Also, comparisons with $n\rightarrow \infty$ results from COBRA \cite{sanchez2000cobra} are done. The COBRA results are similar but slightly more unstable.
 \end{displayquote}
 
 \section{Introduction}
@@ -141,12 +141,12 @@ for the axisymmetric case, indeed relating $\frac{\d{p}}{\d{\psi}}$ to $\frac{\d
 \begin{figure}[h!]
     \Centering
     \input{figures/pres_q_saf_Hmode.tex}
-    \caption[Axisymmetric H-mode pressure profiles for different pedestal heights]{(left) Pressure profiles decreasing as a function of the flux label $s$ for different pedestal heights indicated by factors $H_\text{ped}$. (right) the corresponding safety factors increasing as a function of $s$ with the same color code and there is an inset at top. The total integrated pressure is the same for all the cases.}
+    \caption[Axisymmetric H-mode pressure profiles for different pedestal heights]{(left) Pressure profiles decreasing as a function of the flux label $s$ for different pedestal heights indicated by factors $H_\text{ped}$. (right) the corresponding safety factors increasing as a function of $s$ with the same color code and there is an inset at top. The \D{3} integral of the pressure is the same for all the cases.}
     \label{fig:pres_q_saf_Hmode}
 \end{figure}
 \begin{figure}[h!]
     \input{figures/pres_q_saf_width_Hmode.tex}
-    \caption[Axisymmetric H-mode pressure profiles for different pedestal widths]{(left) Pressure profiles decreasing as a function of the flux label $s$ for different pedestal widths indicated by $\left(s_b-s_a\right)$. (right) the corresponding safety factors increasing as a function of $s$ with the same color code and there is an inset on top. Only the labels for 0.14 and 0.19 have been included for clarity. The total integrated pressure is the same for all the cases.}
+    \caption[Axisymmetric H-mode pressure profiles for different pedestal widths]{(left) Pressure profiles decreasing as a function of the flux label $s$ for different pedestal widths indicated by $\left(s_b-s_a\right)$. (right) the corresponding safety factors increasing as a function of $s$ with the same color code and there is an inset on top. Only the labels for 0.14 and 0.19 have been included for clarity. The \D{3} integral of the pressure is the same for all the cases.}
     \label{fig:pres_q_saf_width_Hmode}
 \end{figure}
 
@@ -261,7 +261,7 @@ The two cases shown also indicated to by circles in figures \ref{fig:grate_heigh
 \begin{figure}[h!]
     \Centering
     \input{figures/1_EV_midplane_RE_H_mode.tex}
-    \caption[Mode structure for cases A and B]{Mode structure of normal component of perturbation at the midplane $\theta=$ \ 0 \ for cases A with $H_\text{ped} =$ 4.0, $\left(s_b-s_a\right) =$ 0.15 (top) and B with $H_\text{ped} =$ 2.5, $\left(s_b-s_a\right) =$ 0.14 (bottom). Also shown are the normalized pressure profiles.}
+    \caption[Mode structure for cases A and B]{Mode structure of normal component of perturbation at the midplane $\theta=$ \ 0 \ for cases A with $H_\text{ped} =$ 4.0, $\left(s_b-s_a\right) =$ 0.15 (top) and B with $H_\text{ped} =$ 2.5, $\left(s_b-s_a\right) =$ 0.14 (bottom). The different colors serve to tell apart the different Fourier modes. Also shown are the normalized pressure profiles.}
     \label{fig:1_EV_midplane_RE_H_mode}
 \end{figure}
 This can also be verified in figure \ref{fig:comp_EN_H_mode}, which shows the fraction of energy carried by the different terms in the plasma potential energy. The normal ballooning term dominates.
@@ -319,7 +319,7 @@ Furthermore, in figure \ref{fig:1_EV_midplane_RE_H_mode_pert} it can be seen tha
     \Centering
     \begin{subfigure}[t]{\textwidth}
         \input{figures/1_EV_midplane_RE_H_mode_pert.tex}
-        \caption*{(\textit{continued caption}) \CaptionFont Also shown are the normalized pressure profiles. By comparing this with figure \ref{fig:1_EV_midplane_RE_H_mode}, the influence of the ripple can be noted.}
+        \caption*{(\textit{continued caption}) \CaptionFont The different colors serve to tell apart the different Fourier modes. Also shown are the normalized pressure profiles. By comparing this with figure \ref{fig:1_EV_midplane_RE_H_mode}, the influence of the ripple can be noted.}
     \end{subfigure}
     \caption[Mode structure for ripple case]{Mode structure of normal component of perturbation at the midplane $\theta=$ \ 0 with primary mode number $n=$ 50 for a case perturbed by a toroidal ripple of amplitude 3cm with $H_\text{ped} =$ 0.7, $\left(s_b-s_a\right) =$ 0.15.}
     \label{fig:1_EV_midplane_RE_H_mode_pert}
@@ -366,7 +366,7 @@ The proportionality factor between $\frac{\delta B_\text{tor}}{B_\text{tor}}$ an
 \begin{figure}[h!]
     \Centering
     \input{figures/prop_B_tor.tex}
-    \caption[Proportionality between toroidal field ripple and plasma ripple]{Proportionality factor between toroidal field ripple $\frac{\delta B_\text{tor}}{B_\text{tor}}$ and normal plasma displacement $\delta r$, with the factor -1 left out. Also shown is the modulation of the plasma displacement from equation \ref{eq:delta_modulation}. Note the jump in profiles when crossing the pedestal top at $s=$0.95.}
+    \caption[Proportionality between toroidal field ripple and plasma ripple]{Proportionality factor between toroidal field ripple $\frac{\delta B_\text{tor}}{B_\text{tor}}$ and normal plasma displacement $\delta r$, with the factor -1 left out. Also shown is the modulation of the plasma displacement from equation \ref{eq:delta_modulation}.}
     \label{fig:prop_B_tor}
 \end{figure}
 
@@ -376,7 +376,7 @@ Assuming now a direct correspondence between the displacement of the plasma boun
 \begin{figure}[h!]
     \Centering
     \input{figures/pres_vs_ripple.tex}
-    \caption[Pedestal pressure as function of ripple]{Maximum stable pedestal top pressure for various ripple amplitudes. The pedestal width is about 5cm. Can be compared to \cite[fig. 7]{saibene2007ripple} keeping in mind the reservations described above.}
+    \caption[Pedestal pressure as function of ripple]{Maximum stable pedestal top pressure for various ripple amplitudes. The pedestal width is about 5cm. Can be compared to the scatter plot of \cite[fig. 7]{saibene2007ripple} keeping in mind the reservations described in the text.}
     \label{fig:pres_vs_ripple}
 \end{figure}
 The situation that was marginally stable before applying a ripple had a pedestal top pressure of $19$kPa and a pressure gradient of about $4.0\frac{\text{kPa}}{\text{cm}}$ ($H_\text{ped} = 0.7$ in table \ref{tab:params_Hmode_axi}), whereas for a ripple $\delta r = 3$cm, the first configuration that is stable has a pedestal top pressure $14$kPa and pressure gradient $2.9\frac{\text{kPa}}{\text{cm}}$ ($H_\text{ped} = 0.4$). This is a reduction of about $30\%$, comparable to experimental results to within a factor of maybe 2, if the conversion between plasma displacement and toroidal magnetic field ripple is taken to be $70\frac{\%}{m}$, from figure \ref{fig:prop_B_tor}.
@@ -386,10 +386,10 @@ Also, as stated above, this was the conclusion drawn from figure 2 in \cite{uran
 \section{Conclusions}
 \label{sec:conclusions_app}
 
-In this work the focus was on the interplay between pedestal top pressure and stability and the modification of this stability by applying a toroidal ripple. This is of interest as toroidal ripples are unavoidable due to tokamak construction limitations.
+In this work the focus was on the interplay between pedestal top pressure and stability and the modification of this stability by applying a toroidal ripple. This is of interest as toroidal ripples are unavoidable due to construction limitations for tokamak toroidal field coils.
 
-By using the new high-$n$ stability code PB3D, which is capable of treating fully \D{3} situations while taking into account the effects of a possibly perturbed plasma surface, first the influence of the pedestal pressure gradient steepness was investigated for configurations that represented an axisymmetric H-mode equilibrium. This was done by considering configurations with varying pedestal height and constant width, and others with varying width and constant height. The conclusions that could be drawn from this were that the pedestal pressure gradient is indeed the driving factor behind the instabilities that can occur, which are of the ballooning type.
+By using the new high-$n$ stability code PB3D, which is capable of treating fully \D{3} situations while taking into account the effects of a possibly perturbed plasma surface, first the influence of the pedestal pressure gradient steepness was investigated for configurations that represented an axisymmetric H-mode equilibrium. This was done by considering equilibrium configurations with varying pedestal height and constant width, and others with varying width and constant height. The results from these simulations indicated that the pedestal pressure gradient is indeed the driving factor behind the instabilities that can occur and that these instabilities are of the ballooning type, in accordance with the standard picture.
 
-Afterwards, the influence of a toroidal ripple was shown by calculating the stability of H-mode configurations with different pedestal heights that had been modified by a \D{3} toroidal ripple of a somewhat realistic shape and with different ripple amplitudes. It was seen that, indeed, even small ripples are of importance, and that employing an axisymmetric approximation is not really justified, however often done. Furthermore, qualitative agreement with experimental results with varying ripple intensities from both the JET and JT-60U tokamaks was found.
+Next, the influence of a toroidal ripple was shown by calculating the stability of H-mode configurations with different pedestal heights that had been modified by a \D{3} toroidal ripple of a somewhat realistic shape and with different ripple amplitudes. It was seen that, indeed, even small ripples (i.e. of a few centimeters in JET dimensions) are of importance, and that employing an axisymmetric approximation is not really justified, however often done. Furthermore, qualitative agreement with experimental results from both the JET and JT-60U tokamak was found, where the varying level of degradation of the maximum attainable pedestal pressure gradient by a varying intensity of toroidal field ripple was also observed.
 
-This gives some confidence that peeling-ballooning stability considerations are indeed of importance in the determination of pedestal height and gradient, implying that these are limited by the high-$n$ MHD stability. Finally, it also also serves as a good demonstration of the computational capabilities of the PB3D code.
+This confirms the view that peeling-ballooning stability considerations are indeed of importance in the determination of pedestal height and gradient, implying that these are limited by the high-$n$ MHD stability.

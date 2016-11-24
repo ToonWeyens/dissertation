@@ -2,7 +2,9 @@
 \label{cha:PB3D}
 
 \begin{displayquote}\itshape
-This paper has been accepted for publication in the Journal of Computational Physics \cite{weyens2016PB3D} under the terms of the Creative Commons Attribution-NonCommercial-No Derivatives License (CC BY NC ND) and the pre-print is reproduced here. The typography has been adapted to the style of this document
+The content of this chapter was published in the \textbf{Journal of Computational Physics} by T. Weyens, R. Sánchez, L. García and A. Loarte under the name \textbf{PB3D: A new code for edge 3-D ideal linear peeling-ballooning stability} \cite{weyens2016PB3D}.
+The terms of the Creative Commons Attribution - Non Commercial - No Derivatives License (CC BY NC ND) apply.
+The typography has been adapted to the style of this document.
 \end{displayquote}
 
 \startchap{In} chapter \ref{cha:theory}, ideal linear high-n theory for \D{3} edge toroidal magnetic configurations has been created, with the end result being a coupled set of second-order ordinary linear differential equations in the normal components of the Fourier modes, containing an eigenvalue. The solution of this system of equations has to be done through numerical means. This is where the new numerical code \textbf{PB3D} (\textbf{P}eeling-\textbf{B}allooning in \textbf{3}-\textbf{D}) comes into play.
@@ -266,9 +268,9 @@ Figure \ref{fig:flowchart} explains this general structure.
 \begin{figure}[h!]
  \begin{subfigure}[t]{\textwidth}
   \input{figures/flowchart}
-  \caption*{(\textit{continued caption}) \CaptionFont If so, Richardson extrapolation (\textit{R.A.}) is applied to get an approximation of higher precision. An explanation for the double arrow labeled \textit{par. jobs} is given below, in the paragraph concerning the equilibrium driver. PB3D outputs the relevant variables using HDF5 at completion of each driver, and reads them in the subsequent drivers, but this is not portrayed here.}
+  \caption*{(\textit{continued caption}) \CaptionFont If so, Richardson extrapolation ({\fontspec[Scale=MatchLowercase]{MyriadPro-LightCondIt} R.A.}) is applied to get an approximation of higher precision. An explanation for the double arrow labeled {\fontspec[Scale=MatchLowercase]{MyriadPro-LightCondIt}par. jobs} is given below, in the paragraph concerning the equilibrium driver. PB3D outputs the relevant variables using HDF5 at completion of each driver, and reads them in the subsequent drivers, but this is not portrayed here.}
  \end{subfigure}
- \caption[PB3D general flowchart]{PB3D general flowchart. In every Richardson level, it is checked whether the relative error between successive levels falls below a threshold. If not, the parallel grid is \textit{refined};}
+ \caption[PB3D general flowchart]{PB3D general flowchart. In every Richardson level, it is checked whether the relative error between successive levels falls below a threshold. If not, the parallel grid is {\fontspec[Scale=MatchLowercase]{MyriadPro-LightCondIt}refined};}
  \label{fig:flowchart}
 \end{figure}
 

@@ -68,10 +68,16 @@ print "file id:      ", file_id
 print "opacity:      ", opacity
 print
 
+###ilo = [1,1,1,1,1,1]
+###ihi = [50,50,50,50,50,50]
+###file_id = [1,2,3,4,5,6]
+###opacity = [1.0,1.0,1.0,1.0,1.0,1.0]
+###n_slices = 6
+
 print "Creating plots"
 print
 for id in range(0,n_slices):
-    OpenDatabase("localhost:/home/toon/Documents/PHD/PB3D/Run/PLOT_CBM18/PLOT_"+repr(file_id[id])+"/Data/1_sol_pert.xmf", 0)
+    OpenDatabase("localhost:/home/toon/Documents/PHD/Dissertation/Coverpage/HDF5/"+repr(file_id[id])+"/1_sol_pert.xmf", 0)
     AddPlot("Pseudocolor","total perturbation")
     SetActivePlots(id)
     AddOperator("IndexSelect", 0)
@@ -123,12 +129,16 @@ View3DAtts = View3DAttributes()
 View3DAtts.viewNormal = (0.351334, 0.884044, 0.30827)
 View3DAtts.focus = (0, 0, 0)
 View3DAtts.viewUp = (-0.126559, -0.281394, 0.95121)
+View3DAtts.imageZoom = 2.8
 View3DAtts.viewAngle = 45
 View3DAtts.parallelScale = 1
 View3DAtts.nearPlane = -3
 View3DAtts.farPlane = 5
 View3DAtts.imagePan = (0, 0.025)
-View3DAtts.imageZoom = 2.8
+##View3DAtts.viewNormal = (0.707,0.707, 0.0)
+##View3DAtts.focus = (0, 0, 0)
+##View3DAtts.viewUp = (0.0,0.0,-1.0)
+##View3DAtts.imageZoom = 2.7
 View3DAtts.perspective = 1
 SetView3D(View3DAtts)
 
@@ -144,8 +154,8 @@ SaveWindowAtts.outputDirectory = "."
 SaveWindowAtts.fileName = "cover_page"
 SaveWindowAtts.family = 1
 SaveWindowAtts.format = SaveWindowAtts.PNG  # BMP, CURVE, JPEG, OBJ, PNG, POSTSCRIPT, POVRAY, PPM, RGB, STL, TIFF, ULTRA, VTK, PLY
-SaveWindowAtts.width = 18000
-SaveWindowAtts.height = 9000
+SaveWindowAtts.width = 1000
+SaveWindowAtts.height = 500
 SaveWindowAtts.screenCapture = 0
 SaveWindowAtts.saveTiled = 0
 SaveWindowAtts.quality = 80
