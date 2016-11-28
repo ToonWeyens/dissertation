@@ -1,4 +1,4 @@
-This is LuaTeX, Version beta-0.80.0 (TeX Live 2015/Debian) (rev 5238)  (format=lualatex 2016.4.22)  24 NOV 2016 23:27
+This is LuaTeX, Version beta-0.80.0 (TeX Live 2015/Debian) (rev 5238)  (format=lualatex 2016.4.22)  28 NOV 2016 11:33
  restricted \write18 enabled.
 **dissertation
 (./dissertation.tex
@@ -475,7 +475,7 @@ Inserting `luaotfload.aux.set_capheight' at position 3 in `luaotfload.patch_font
 '.
 Inserting `luaotfload.rewrite_fontname' at position 4 in `luaotfload.patch_font'
 .
-luaotfload | main : initialization completed in 0.062 seconds)
+luaotfload | main : initialization completed in 0.074 seconds)
 Lua module: fontspec 2016/02/01 2.5a Advanced font selection for LuaLaTeX.
 (/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
 Package: fontspec-luatex 2016/02/01 v2.5a Font selection for XeLaTeX and LuaLaTe
@@ -2395,7 +2395,7 @@ Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package caption Info: We need package `ragged2e' on input line 23.
 \AtBeginShipoutBox=\box113
-Package hyperref Info: Link coloring OFF on input line 23.
+Package hyperref Info: Link coloring ON on input line 23.
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2012/10/27 v2.43 Cross-referencing by name of section
 
@@ -2421,6 +2421,54 @@ Package: lscape 2000/10/22 v3.01 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 80.
 )
+<Coverpage/cover_FRONT.pdf, id=364, 483.6971pt x 682.86618pt>
+File: Coverpage/cover_FRONT.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_FRONT.pdf>
+Package pdftex.def Info: Coverpage/cover_FRONT.pdf used on input line 30.
+(pdftex.def)             Requested size: 483.69592pt x 682.8645pt.
+File: Coverpage/cover_FRONT.pdf Graphic file (type pdf)
+ <use Coverpage/cover_FRONT.pdf>
+Package pdftex.def Info: Coverpage/cover_FRONT.pdf used on input line 30.
+(pdftex.def)             Requested size: 483.69592pt x 682.8645pt.
+
+<Coverpage/cover_FRONT.pdf, id=367, page=1, 483.6971pt x 682.86618pt>
+File: Coverpage/cover_FRONT.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_FRONT.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_FRONT.pdf, page1 used on input line 30.
+
+(pdftex.def)             Requested size: 483.69592pt x 682.8645pt.
+File: Coverpage/cover_FRONT.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_FRONT.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_FRONT.pdf, page1 used on input line 30.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+File: Coverpage/cover_FRONT.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_FRONT.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_FRONT.pdf, page1 used on input line 30.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+File: Coverpage/cover_FRONT.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_FRONT.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_FRONT.pdf, page1 used on input line 30.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+File: Coverpage/cover_FRONT.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_FRONT.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_FRONT.pdf, page1 used on input line 30.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+ [1
+
+<./Coverpage/cover_FRONT.pdf>]
+[2
+
+]
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: custom
@@ -2456,8 +2504,7 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 80.
 
 
 \openout2 = chapters/titlepage_TUe.aux
-
-(./chapters/titlepage_TUe.tex
+ (./chapters/titlepage_TUe.tex
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: custom
@@ -2552,131 +2599,137 @@ luaotfload | load : Lookup/name: "Arial" -> "Arial_Bold.ttf" [1
 
 
 
-
-
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-<figures/UC3M.png, id=370, 720.291pt x 211.0284pt>
+<figures/UC3M.png, id=407, 720.291pt x 211.0284pt>
 File: figures/UC3M.png Graphic file (type png)
  <use figures/UC3M.png>
 Package pdftex.def Info: figures/UC3M.png used on input line 22.
-(pdftex.def)             Requested size: 87.39836pt x 25.6073pt.
+(pdftex.def)             Requested size: 89.34373pt x 26.17648pt.
 
-<figures/TUe_text.png, id=371, 2007.5pt x 1050.92625pt>
+<figures/TUe_text.png, id=408, 2007.5pt x 1050.92625pt>
 File: figures/TUe_text.png Graphic file (type png)
 
 <use figures/TUe_text.png>
 Package pdftex.def Info: figures/TUe_text.png used on input line 23.
-(pdftex.def)             Requested size: 48.88858pt x 25.6073pt.
- <figures/ITER.jpg, id=372, 3212.0pt x 1530.71875pt>
+(pdftex.def)             Requested size: 49.99133pt x 26.17648pt.
+ <figures/ITER.jpg, id=409, 3212.0pt x 1530.71875pt>
 File: figures/ITER.jpg Graphic file (type jpg)
 
 <use figures/ITER.jpg>
 Package pdftex.def Info: figures/ITER.jpg used on input line 24.
-(pdftex.def)             Requested size: 53.71617pt x 25.6073pt.
+(pdftex.def)             Requested size: 54.89244pt x 26.17648pt.
 
-<figures/fusion_dc.png, id=373, 292.09125pt x 155.58125pt>
+<figures/chihuahua-624924.png, id=410, 255.95625pt x 401.5pt>
+File: figures/chihuahua-624924.png Graphic file (type png)
+
+<use figures/chihuahua-624924.png>
+Package pdftex.def Info: figures/chihuahua-624924.png used on input line 26.
+(pdftex.def)             Requested size: 16.6846pt x 26.17648pt.
+
+<figures/fusion_dc.png, id=411, 292.09125pt x 155.58125pt>
 File: figures/fusion_dc.png Graphic file (type png)
 
 <use figures/fusion_dc.png>
-Package pdftex.def Info: figures/fusion_dc.png used on input line 26.
-(pdftex.def)             Requested size: 48.07263pt x 25.6073pt.
+Package pdftex.def Info: figures/fusion_dc.png used on input line 27.
+(pdftex.def)             Requested size: 49.1423pt x 26.17648pt.
 
-<figures/Erasmus_Mundus.png, id=374, 551.4201pt x 162.3666pt>
+<figures/Erasmus_Mundus.png, id=412, 551.4201pt x 162.3666pt>
 File: figures/Erasmus_Mundus.png Graphic file (type png)
 
 <use figures/Erasmus_Mundus.png>
-Package pdftex.def Info: figures/Erasmus_Mundus.png used on input line 27.
-(pdftex.def)             Requested size: 86.9585pt x 25.6073pt.
+Package pdftex.def Info: figures/Erasmus_Mundus.png used on input line 28.
+(pdftex.def)             Requested size: 88.89372pt x 26.17648pt.
 
-Underfull \hbox (badness 1533) in paragraph at lines 31--33
+Underfull \hbox (badness 1533) in paragraph at lines 32--34
 \EU2/Arial(0)/m/n/10.95 In-ves-ti-ga-ciones Cien-tí-fi-cas y Tec-nológ-i-cas)
  of Spain un-der Project No.
  []
 
-<figures/pictobot_NEW.jpeg, id=375, 142.131pt x 85.2786pt>
+<figures/pictobot_NEW.jpeg, id=413, 142.131pt x 85.2786pt>
 File: figures/pictobot_NEW.jpeg Graphic file (type jpg)
 
 <use figures/pictobot_NEW.jpeg>
-Package pdftex.def Info: figures/pictobot_NEW.jpeg used on input line 41.
+Package pdftex.def Info: figures/pictobot_NEW.jpeg used on input line 42.
 (pdftex.def)             Requested size: 71.13188pt x 42.67952pt.
 
-<figures/FSC.pdf, id=376, 128.48pt x 58.2175pt>
+<figures/FSC.pdf, id=414, 128.48pt x 58.2175pt>
 File: figures/FSC.pdf Graphic file (type pdf)
  <use figures/FSC.pdf>
-Package pdftex.def Info: figures/FSC.pdf used on input line 46.
+Package pdftex.def Info: figures/FSC.pdf used on input line 47.
 (pdftex.def)             Requested size: 85.35826pt x 38.6786pt.
 luaotfload | load : Lookup/name: "Arial" -> "Arial_Italic.ttf" [2<./figures/UC3M
-.png><./figures/TUe_text.png><./figures/ITER.jpg><./figures/fusion_dc.png><./fig
-ures/Erasmus_Mundus.png><./figures/pictobot_NEW.jpeg><./figures/FSC.pdf>]
-[3]
-LaTeX Font Info:    Try loading font information for U+zeur on input line 112.
- (/usr/share/texlive/texmf-dist/tex/latex/eulervm/uzeur.fd
+.png><./figures/TUe_text.png><./figures/ITER.jpg><./figures/chihuahua-624924.png
+><./figures/fusion_dc.png><./figures/Erasmus_Mundus.png><./figures/pictobot_NEW.
+jpeg><./figures/FSC.pdf>] [3]
+LaTeX Font Info:    Try loading font information for U+zeur on input line 113.
+
+(/usr/share/texlive/texmf-dist/tex/latex/eulervm/uzeur.fd
 File: uzeur.fd 2005/01/11 v4.0 (WaS)
 )
 LaTeX Font Info:    Font shape `U/zeur/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 112.
+(Font)              scaled to size 10.40245pt on input line 113.
 LaTeX Font Info:    Font shape `U/zeur/m/n' will be
-(Font)              scaled to size 7.59998pt on input line 112.
+(Font)              scaled to size 7.59998pt on input line 113.
 LaTeX Font Info:    Font shape `U/zeur/m/n' will be
-(Font)              scaled to size 5.69998pt on input line 112.
-LaTeX Font Info:    Try loading font information for U+zeus on input line 112.
+(Font)              scaled to size 5.69998pt on input line 113.
+LaTeX Font Info:    Try loading font information for U+zeus on input line 113.
 
 (/usr/share/texlive/texmf-dist/tex/latex/eulervm/uzeus.fd
 File: uzeus.fd 2005/01/11 v4.0 (WaS)
 )
 LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 112.
+(Font)              scaled to size 10.40245pt on input line 113.
 LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 7.59998pt on input line 112.
+(Font)              scaled to size 7.59998pt on input line 113.
 LaTeX Font Info:    Font shape `U/zeus/m/n' will be
-(Font)              scaled to size 5.69998pt on input line 112.
-LaTeX Font Info:    Try loading font information for U+zeuex on input line 112.
+(Font)              scaled to size 5.69998pt on input line 113.
+LaTeX Font Info:    Try loading font information for U+zeuex on input line 113.
 
 (/usr/share/texlive/texmf-dist/tex/latex/eulervm/uzeuex.fd
 File: uzeuex.fd 2005/01/11 v4.0 (WaS)
 )
 LaTeX Font Info:    Font shape `U/zeuex/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 112.
+(Font)              scaled to size 10.40245pt on input line 113.
 LaTeX Font Info:    Font shape `U/zeuex/m/n' will be
-(Font)              scaled to size 7.59998pt on input line 112.
+(Font)              scaled to size 7.59998pt on input line 113.
 LaTeX Font Info:    Font shape `U/zeuex/m/n' will be
-(Font)              scaled to size 5.69998pt on input line 112.
+(Font)              scaled to size 5.69998pt on input line 113.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 112.
+(Font)              scaled to size 10.40245pt on input line 113.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.59998pt on input line 112.
+(Font)              scaled to size 7.59998pt on input line 113.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 5.69998pt on input line 112.
+(Font)              scaled to size 5.69998pt on input line 113.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 112.
+(Font)              scaled to size 10.40245pt on input line 113.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.59998pt on input line 112.
+(Font)              scaled to size 7.59998pt on input line 113.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 5.69998pt on input line 112.
-LaTeX Font Info:    Try loading font information for U+stmry on input line 112.
+(Font)              scaled to size 5.69998pt on input line 113.
+LaTeX Font Info:    Try loading font information for U+stmry on input line 113.
 
 (/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/Ustmry.fd)
 luaotfload | load : Lookup/name: "Arial" -> "Arial.ttf"
 luaotfload | load : Lookup/name: "Arial" -> "Arial.ttf"
-Underfull \hbox (badness 10000) in paragraph at lines 115--116
+Underfull \hbox (badness 10000) in paragraph at lines 116--117
 [][]|\EU2/Arial(0)/m/n/10.95 prof. dr. L.R. Sánchez Fer-nán-dez (Uni-ver-si-d
 ad
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--118
+Underfull \hbox (badness 10000) in paragraph at lines 118--119
 [][]|\EU2/Arial(0)/m/n/10.95 prof. dr. L. Gar-cía Gon-zalo (Uni-ver-si-dad Car
 -los III de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 119--120
+Underfull \hbox (badness 10000) in paragraph at lines 120--121
 [][]|\EU2/Arial(0)/m/n/10.95 dr. J.R. Martín Solís (Uni-ver-si-dad Car-los II
 I de
  []
 
 
-Overfull \hbox (18.30951pt too wide) in paragraph at lines 112--122
+Overfull \hbox (18.30951pt too wide) in paragraph at lines 113--123
 [][][]  
  []
 
@@ -2778,14 +2831,14 @@ Overfull \hbox (4.72461pt too wide) detected at line 213
 \openout9 = dissertation.toc
  [14] (./dissertation.lof
 Overfull \hbox (13.148pt too wide) in paragraph at lines 37--37
- [][]|| [][]\EU2/MyriadPro(0)/m/n/10.95 Axi-sym-metric H-mode pres-sure pro-fil
-es for dif-fer-ent pedestal 
+ [][]|| [][][]\EU2/MyriadPro(0)/m/n/10.95 Axi-sym-metric H-mode pres-sure pro-f
+iles for dif-fer-ent pedestal 
  []
 
 
 Overfull \hbox (13.148pt too wide) in paragraph at lines 39--39
- [][]|| [][]\EU2/MyriadPro(0)/m/n/10.95 Axi-sym-metric H-mode pres-sure pro-fil
-es for dif-fer-ent pedestal 
+ [][]|| [][][]\EU2/MyriadPro(0)/m/n/10.95 Axi-sym-metric H-mode pres-sure pro-f
+iles for dif-fer-ent pedestal 
  []
 
 )
@@ -2853,7 +2906,13 @@ LaTeX Font Info:    Font shape `EU2/MyriadPro(0)/bx/n' will be
 luaotfload | load : Lookup/name: "MyriadPro" -> "MyriadPro-Bold.otf"
 LaTeX Font Info:    Font shape `EU2/MyriadPro(0)/bx/it' will be
 (Font)              scaled to size 9.04953pt on input line 4.
-luaotfload | load : Lookup/name: "MyriadPro" -> "MyriadPro-BoldIt.otf" [1
+luaotfload | load : Lookup/name: "MyriadPro" -> "MyriadPro-BoldIt.otf"LuaTeX war
+ning (ext4): destination with the same identifier (name{page.1}) has been alread
+y used, duplicate ignored
+<to be read again> 
+\relax 
+l.18 \begin{equation}
+                    [1
 
 
 
@@ -2878,7 +2937,13 @@ luaotfload | load : Lookup/name: "MinionPro" -> "MinionPro-Capt.otf"
 luaotfload | load : Lookup/name: "MinionPro" -> "MinionPro-It.otf"
 LaTeX Font Info:    Font shape `EU2/MyriadPro(0)/m/it' will be
 (Font)              scaled to size 9.90923pt on input line 30.
-luaotfload | load : Lookup/name: "MyriadPro" -> "MyriadPro-It.otf" [2]
+luaotfload | load : Lookup/name: "MyriadPro" -> "MyriadPro-It.otf"LuaTeX warning
+ (ext4): destination with the same identifier (name{page.2}) has been already us
+ed, duplicate ignored
+<to be read again> 
+\relax 
+l.30 
+    [2]
 luaotfload | load : Lookup/name: "MinionPro" -> "MinionPro-Subh.otf"(compiling l
 uc: /var/lib/texmf/luatex-cache/generic/fonts/otf/minionpro-subh.luc)(load luc: 
 /home/toon/.texmf-var/luatex-cache/generic/fonts/otf/minionpro-subh.luc)
@@ -2891,7 +2956,7 @@ luaotfload | load : Lookup/name: "MyriadPro" -> "MyriadPro-Bold.otf"
 LaTeX Font Info:    Font shape `EU2/MyriadPro-BoldCond(0)/m/n' will be
 (Font)              scaled to size 9.90923pt on input line 38.
 luaotfload | load : Lookup/name: "MyriadPro-BoldCond" -> "MyriadPro-BoldCond.otf
-" <figures/Tokamak3D.png, id=786, 1219.55624pt x 640.3925pt>
+" <figures/Tokamak3D.png, id=824, 1219.55624pt x 640.3925pt>
 File: figures/Tokamak3D.png Graphic file (type png)
 
 <use figures/Tokamak3D.png>
@@ -2924,7 +2989,7 @@ LaTeX Font Info:    Font shape `U/zeur/b/n' will be
 LaTeX Font Info:    Font shape `U/zeur/b/n' will be
 (Font)              scaled to size 4.74998pt on input line 60.
  [5] [6]
-<figures/last_fs_pert_circ.png, id=844, 1129.21875pt x 631.35875pt>
+<figures/last_fs_pert_circ.png, id=880, 1129.21875pt x 631.35875pt>
 File: figures/last_fs_pert_circ.png Graphic file (type png)
 
 <use figures/last_fs_pert_circ.png>
@@ -3007,7 +3072,7 @@ Overfull \hbox (0.75626pt too wide) in paragraph at lines 48--48
  []
 
 [29] [30] [31] [32]
-<figures/spectra-1.pdf, id=1198, 175.65625pt x 123.46124pt>
+<figures/spectra-1.pdf, id=1235, 175.65625pt x 123.46124pt>
 File: figures/spectra-1.pdf Graphic file (type pdf)
 
 <use figures/spectra-1.pdf>
@@ -3271,7 +3336,7 @@ Package epstopdf Info: Source file: <figures/q_saf.eps>
 (epstopdf)             \includegraphics on input line 104.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/q_saf-eps-converted-to.pdf, id=1701, 150.5625pt x 141.52875pt>
+<figures/q_saf-eps-converted-to.pdf, id=1738, 150.5625pt x 141.52875pt>
 File: figures/q_saf-eps-converted-to.pdf Graphic file (type pdf)
 
 <use figures/q_saf-eps-converted-to.pdf>
@@ -3291,7 +3356,7 @@ onverted-to.pdf figures/cross_section.eps>
 (epstopdf)             \includegraphics on input line 106.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/cross_section-eps-converted-to.pdf, id=1702, 170.6375pt x 141.52875pt>
+<figures/cross_section-eps-converted-to.pdf, id=1739, 170.6375pt x 141.52875pt>
 File: figures/cross_section-eps-converted-to.pdf Graphic file (type pdf)
 <use figures/cross_section-eps-converted-to.pdf>
 Package pdftex.def Info: figures/cross_section-eps-converted-to.pdf used on inpu
@@ -3329,7 +3394,7 @@ converted-to.pdf figures/PB3D_vs_MISHKA.eps>
 (epstopdf)             \includegraphics on input line 104.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/PB3D_vs_MISHKA-eps-converted-to.pdf, id=1705, 312.16624pt x 113.42375p
+<figures/PB3D_vs_MISHKA-eps-converted-to.pdf, id=1742, 312.16624pt x 113.42375p
 t>
 File: figures/PB3D_vs_MISHKA-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/PB3D_vs_MISHKA-eps-converted-to.pdf>
@@ -3351,7 +3416,7 @@ onverted-to.pdf figures/1_EV_midplane.eps>
 (epstopdf)             \includegraphics on input line 105.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/1_EV_midplane-eps-converted-to.pdf, id=1736, 312.16624pt x 113.42375pt
+<figures/1_EV_midplane-eps-converted-to.pdf, id=1772, 312.16624pt x 113.42375pt
 >
 File: figures/1_EV_midplane-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/1_EV_midplane-eps-converted-to.pdf>
@@ -3363,14 +3428,14 @@ Overfull \hbox (7.52144pt too wide) in paragraph at lines 107--389
  [][][] 
  []
 
-<figures/X_vec_crop.jpeg, id=1737, 1805.74625pt x 1670.24pt>
+<figures/X_vec_crop.jpeg, id=1773, 1805.74625pt x 1670.24pt>
 File: figures/X_vec_crop.jpeg Graphic file (type jpg)
 
 <use figures/X_vec_crop.jpeg>
 Package pdftex.def Info: figures/X_vec_crop.jpeg used on input line 395.
 (pdftex.def)             Requested size: 146.60962pt x 135.58434pt.
 
-<figures/X_vec_MISHKA.jpg, id=1738, 922.44624pt x 856.19875pt>
+<figures/X_vec_MISHKA.jpg, id=1774, 922.44624pt x 856.19875pt>
 File: figures/X_vec_MISHKA.jpg Graphic file (type jpg)
 
 <use figures/X_vec_MISHKA.jpg>
@@ -3392,7 +3457,7 @@ erted-to.pdf figures/ver_n_r_eq.eps>
 (epstopdf)             \includegraphics on input line 119.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/ver_n_r_eq-eps-converted-to.pdf, id=1742, 175.65625pt x 141.52875pt>
+<figures/ver_n_r_eq-eps-converted-to.pdf, id=1778, 175.65625pt x 141.52875pt>
 File: figures/ver_n_r_eq-eps-converted-to.pdf Graphic file (type pdf)
 
 <use figures/ver_n_r_eq-eps-converted-to.pdf>
@@ -3419,7 +3484,7 @@ verted-to.pdf figures/ver_n_r_sol.eps>
 (epstopdf)             \includegraphics on input line 116.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/ver_n_r_sol-eps-converted-to.pdf, id=1743, 175.65625pt x 141.52875pt>
+<figures/ver_n_r_sol-eps-converted-to.pdf, id=1779, 175.65625pt x 141.52875pt>
 File: figures/ver_n_r_sol-eps-converted-to.pdf Graphic file (type pdf)
 
 <use figures/ver_n_r_sol-eps-converted-to.pdf>
@@ -3461,7 +3526,7 @@ onverted-to.pdf figures/PB3D_vs_COBRA.eps>
 (epstopdf)             \includegraphics on input line 108.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/PB3D_vs_COBRA-eps-converted-to.pdf, id=1746, 312.16624pt x 113.42375pt
+<figures/PB3D_vs_COBRA-eps-converted-to.pdf, id=1782, 312.16624pt x 113.42375pt
 >
 File: figures/PB3D_vs_COBRA-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/PB3D_vs_COBRA-eps-converted-to.pdf>
@@ -3476,7 +3541,7 @@ Underfull \vbox (badness 5008) has occurred while \output is active []
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [75<./figures/1_EV_midplane-eps-converted-to.pdf><./figures/X_vec_crop.jpeg><./f
-igures/X_vec_MISHKA.jpg>] <figures/comp_EN.pdf, id=1765, 361.35pt x 144.54pt>
+igures/X_vec_MISHKA.jpg>] <figures/comp_EN.pdf, id=1801, 361.35pt x 144.54pt>
 File: figures/comp_EN.pdf Graphic file (type pdf)
 
 <use figures/comp_EN.pdf>
@@ -3497,7 +3562,7 @@ converted-to.pdf figures/alpha_study_3D.eps>
 (epstopdf)             \includegraphics on input line 112.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/alpha_study_3D-eps-converted-to.pdf, id=1783, 218.8175pt x 187.70125pt
+<figures/alpha_study_3D-eps-converted-to.pdf, id=1820, 218.8175pt x 187.70125pt
 >
 File: figures/alpha_study_3D-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/alpha_study_3D-eps-converted-to.pdf>
@@ -3522,7 +3587,7 @@ og-eps-converted-to.pdf figures/alpha_study_sigma_log.eps>
 (epstopdf)             \includegraphics on input line 106.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/alpha_study_sigma_log-eps-converted-to.pdf, id=1784, 150.5625pt x 170.
+<figures/alpha_study_sigma_log-eps-converted-to.pdf, id=1821, 150.5625pt x 170.
 6375pt>
 File: figures/alpha_study_sigma_log-eps-converted-to.pdf Graphic file (type pdf)
 
@@ -3572,7 +3637,7 @@ s-converted-to.pdf figures/pres_q_saf_Hmode.eps>
 (epstopdf)             \includegraphics on input line 137.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/pres_q_saf_Hmode-eps-converted-to.pdf, id=1992, 341.275pt x 240.9pt>
+<figures/pres_q_saf_Hmode-eps-converted-to.pdf, id=2028, 341.275pt x 240.9pt>
 File: figures/pres_q_saf_Hmode-eps-converted-to.pdf Graphic file (type pdf)
 
 <use figures/pres_q_saf_Hmode-eps-converted-to.pdf>
@@ -3600,7 +3665,7 @@ ode-eps-converted-to.pdf figures/pres_q_saf_width_Hmode.eps>
 (epstopdf)             \includegraphics on input line 129.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/pres_q_saf_width_Hmode-eps-converted-to.pdf, id=1993, 341.275pt x 240.
+<figures/pres_q_saf_width_Hmode-eps-converted-to.pdf, id=2029, 341.275pt x 240.
 9pt>
 File: figures/pres_q_saf_width_Hmode-eps-converted-to.pdf Graphic file (type pdf
 )
@@ -3629,7 +3694,7 @@ o.pdf>
 (epstopdf)             \includegraphics on input line 104.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/cross_section_Hmode-eps-converted-to.pdf, id=1995, 141.52875pt x 212.7
+<figures/cross_section_Hmode-eps-converted-to.pdf, id=2031, 141.52875pt x 212.7
 95pt>
 File: figures/cross_section_Hmode-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/cross_section_Hmode-eps-converted-to.pdf>
@@ -3665,7 +3730,7 @@ Hmode-eps-converted-to.pdf figures/cross_section_pert_Hmode.eps>
 (epstopdf)             \includegraphics on input line 104.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/cross_section_pert_Hmode-eps-converted-to.pdf, id=2034, 141.52875pt x 
+<figures/cross_section_pert_Hmode-eps-converted-to.pdf, id=2071, 141.52875pt x 
 212.795pt>
 File: figures/cross_section_pert_Hmode-eps-converted-to.pdf Graphic file (type p
 df)
@@ -3678,7 +3743,7 @@ Underfull \hbox (badness 6842) in paragraph at lines 106--213
  [][][] 
  []
 
-<figures/last_fs_pert_Hmode.png, id=2035, 884.30376pt x 583.17876pt>
+<figures/last_fs_pert_Hmode.png, id=2072, 884.30376pt x 583.17876pt>
 File: figures/last_fs_pert_Hmode.png Graphic file (type png)
 
 <use figures/last_fs_pert_Hmode.png>
@@ -3709,7 +3774,7 @@ s-converted-to.pdf figures/grate_height_axi.eps>
 (epstopdf)             \includegraphics on input line 114.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/grate_height_axi-eps-converted-to.pdf, id=2055, 312.16624pt x 113.4237
+<figures/grate_height_axi-eps-converted-to.pdf, id=2092, 312.16624pt x 113.4237
 5pt>
 File: figures/grate_height_axi-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/grate_height_axi-eps-converted-to.pdf>
@@ -3730,7 +3795,7 @@ f>
 (epstopdf)             \includegraphics on input line 114.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/grate_width_axi-eps-converted-to.pdf, id=2056, 312.16624pt x 113.42375
+<figures/grate_width_axi-eps-converted-to.pdf, id=2093, 312.16624pt x 113.42375
 pt>
 File: figures/grate_width_axi-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/grate_width_axi-eps-converted-to.pdf>
@@ -3754,7 +3819,7 @@ converted-to.pdf figures/grate_grad_axi.eps>
 (epstopdf)             \includegraphics on input line 130.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/grate_grad_axi-eps-converted-to.pdf, id=2058, 312.16624pt x 226.8475pt
+<figures/grate_grad_axi-eps-converted-to.pdf, id=2095, 312.16624pt x 226.8475pt
 >
 File: figures/grate_grad_axi-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/grate_grad_axi-eps-converted-to.pdf>
@@ -3775,7 +3840,7 @@ mode-eps-converted-to.pdf figures/1_EV_midplane_RE_H_mode.eps>
 (epstopdf)             \includegraphics on input line 123.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/1_EV_midplane_RE_H_mode-eps-converted-to.pdf, id=2070, 312.16624pt x 2
+<figures/1_EV_midplane_RE_H_mode-eps-converted-to.pdf, id=2107, 312.16624pt x 2
 55.95625pt>
 File: figures/1_EV_midplane_RE_H_mode-eps-converted-to.pdf Graphic file (type pd
 f)
@@ -3784,7 +3849,7 @@ Package pdftex.def Info: figures/1_EV_midplane_RE_H_mode-eps-converted-to.pdf us
 ed on input line 123.
 (pdftex.def)             Requested size: 312.16548pt x 255.95561pt.
 )
-<figures/comp_EN_H_mode.pdf, id=2072, 361.35pt x 144.54pt>
+<figures/comp_EN_H_mode.pdf, id=2109, 361.35pt x 144.54pt>
 File: figures/comp_EN_H_mode.pdf Graphic file (type pdf)
 
 <use figures/comp_EN_H_mode.pdf>
@@ -3820,7 +3885,7 @@ mode_pert-eps-converted-to.pdf figures/1_EV_midplane_RE_H_mode_pert.eps>
 (epstopdf)             \includegraphics on input line 104.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/1_EV_midplane_RE_H_mode_pert-eps-converted-to.pdf, id=2137, 312.16624p
+<figures/1_EV_midplane_RE_H_mode_pert-eps-converted-to.pdf, id=2173, 312.16624p
 t x 141.52875pt>
 File: figures/1_EV_midplane_RE_H_mode_pert-eps-converted-to.pdf Graphic file (ty
 pe pdf)
@@ -3852,7 +3917,7 @@ erted-to.pdf figures/prop_B_tor.eps>
 (epstopdf)             \includegraphics on input line 110.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/prop_B_tor-eps-converted-to.pdf, id=2181, 312.16624pt x 170.6375pt>
+<figures/prop_B_tor-eps-converted-to.pdf, id=2217, 312.16624pt x 170.6375pt>
 File: figures/prop_B_tor-eps-converted-to.pdf Graphic file (type pdf)
 
 <use figures/prop_B_tor-eps-converted-to.pdf>
@@ -3872,7 +3937,7 @@ converted-to.pdf figures/pres_vs_ripple.eps>
 (epstopdf)             \includegraphics on input line 105.
 Package epstopdf Info: Output file is already uptodate.
 
-<figures/pres_vs_ripple-eps-converted-to.pdf, id=2195, 312.16624pt x 141.52875p
+<figures/pres_vs_ripple-eps-converted-to.pdf, id=2231, 312.16624pt x 141.52875p
 t>
 File: figures/pres_vs_ripple-eps-converted-to.pdf Graphic file (type pdf)
  <use figures/pres_vs_ripple-eps-converted-to.pdf>
@@ -3961,7 +4026,7 @@ LaTeX Font Info:    Font shape `U/zeur/b/n' will be
 
 \openout2 = chapters/CV.aux
  (./chapters/CV.tex
-<figures/pasfoto_6_cutout.jpg, id=2256, 1722.435pt x 2254.4225pt>
+<figures/pasfoto_6_cutout.jpg, id=2292, 1722.435pt x 2254.4225pt>
 File: figures/pasfoto_6_cutout.jpg Graphic file (type jpg)
 
 <use figures/pasfoto_6_cutout.jpg>
@@ -4028,13 +4093,70 @@ Underfull \hbox (badness 10000) in paragraph at lines 1--1
 [117
 
 
-]) [118]
+]) [118] <Coverpage/cover_BACK.pdf, id=2450, 483.6971pt x 682.86618pt>
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_BACK.pdf>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf used on input line 100.
+(pdftex.def)             Requested size: 483.69592pt x 682.8645pt.
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+ <use Coverpage/cover_BACK.pdf>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf used on input line 100.
+(pdftex.def)             Requested size: 483.69592pt x 682.8645pt.
+
+<Coverpage/cover_BACK.pdf, id=2453, page=1, 483.6971pt x 682.86618pt>
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_BACK.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf, page1 used on input line 100.
+
+(pdftex.def)             Requested size: 483.69592pt x 682.8645pt.
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+ <use Coverpage/cover_BACK.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf, page1 used on input line 100.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_BACK.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf, page1 used on input line 100.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+ <use Coverpage/cover_BACK.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf, page1 used on input line 100.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+
+[119
+
+
+]
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+ <use Coverpage/cover_BACK.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf, page1 used on input line 100.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+
+<use Coverpage/cover_BACK.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf, page1 used on input line 100.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+File: Coverpage/cover_BACK.pdf Graphic file (type pdf)
+ <use Coverpage/cover_BACK.pdf, page 1>
+Package pdftex.def Info: Coverpage/cover_BACK.pdf, page1 used on input line 100.
+
+(pdftex.def)             Requested size: 484.3085pt x 683.72932pt.
+
+[120<./Coverpage/cover_BACK.pdf>]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 102.
 Package atveryend Info: Empty hook `AfterLastShipout' on input line 102.
- (./dissertation.aux (./chapters/titlepage_TUe.aux)
-(./chapters/abstract.aux) (./chapters/ack.aux) (./chapters/introduction.aux)
-(./chapters/overview.aux) (./chapters/theory.aux) (./chapters/PB3D.aux)
-(./chapters/app.aux) (./chapters/conclusions.aux) (./chapters/CV.aux))
+ (./dissertation.aux
+(./chapters/titlepage_TUe.aux) (./chapters/abstract.aux) (./chapters/ack.aux)
+(./chapters/introduction.aux) (./chapters/overview.aux) (./chapters/theory.aux)
+(./chapters/PB3D.aux) (./chapters/app.aux) (./chapters/conclusions.aux)
+(./chapters/CV.aux))
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 102.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 102.
 Package rerunfilecheck Info: File `dissertation.out' has not changed.
@@ -4049,14 +4171,14 @@ Package logreq Info: Writing requests to 'dissertation.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 53141 strings out of 495004
+ 53275 strings out of 495004
  100000,1648299 words of node,token memory allocated
- 4443 words of node memory still in use:
-   8 hlist, 2 vlist, 2 rule, 2 glue, 136 kern, 9 sub_mlist, 153 attribute, 70 gl
-ue_spec, 153 attribute_list, 13 action, 4 write nodes
-   avail lists: 1:5,2:1790,3:2816,4:2777,5:2014,6:4924,7:384,8:56,9:1227,10:406,
+ 4428 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 2 glue, 136 kern, 9 sub_mlist, 151 attribute, 69 gl
+ue_spec, 151 attribute_list, 13 action, 2 write nodes
+   avail lists: 1:5,2:1818,3:2820,4:2794,5:2014,6:4924,7:384,8:56,9:1227,10:406,
 11:7
- 52348 multiletter control sequences out of 65536+600000
+ 52366 multiletter control sequences out of 65536+600000
  298 fonts using 27341191 bytes
  62i,27n,129p,1463b,3422s stack positions out of 5000i,500n,10000p,200000b,100000s
 </usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/texm
@@ -4091,10 +4213,10 @@ ype1/public/amsfonts/euler/eusm10.pfb><</usr/share/texlive/texmf-dist/fonts/type
 blic/amsfonts/symbols/msam10.pfb><</usr/share/texlive/texmf-dist/fonts/type1/pub
 lic/amsfonts/symbols/msbm10.pfb><</usr/share/texlive/texmf-dist/fonts/type1/publ
 ic/stmaryrd/stmary10.pfb>
-Output written on dissertation.pdf (136 pages, 6784225 bytes).
+Output written on dissertation.pdf (140 pages, 7517691 bytes).
 
-PDF statistics: 2613 PDF objects out of 2984 (max. 8388607)
- 2155 compressed objects within 22 object streams
- 550 named destinations out of 1000 (max. 131072)
+PDF statistics: 2674 PDF objects out of 2984 (max. 8388607)
+ 2188 compressed objects within 22 object streams
+ 552 named destinations out of 1000 (max. 131072)
  728 words of extra memory for PDF output out of 10000 (max. 10000000)
 
